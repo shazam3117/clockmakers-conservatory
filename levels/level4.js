@@ -156,56 +156,102 @@
       <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="The Glass Dome Observatory">
         <defs>
           <linearGradient id="r4Sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3c6782"/>
-            <stop offset="55%" stop-color="#6fa2b8"/>
-            <stop offset="100%" stop-color="#cbe0dc"/>
+            <stop offset="0%" stop-color="#2e5973"/>
+            <stop offset="52%" stop-color="#6fa2b8"/>
+            <stop offset="100%" stop-color="#d6e8e3"/>
           </linearGradient>
           <linearGradient id="r4Floor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4e5854"/>
-            <stop offset="100%" stop-color="#2f3633"/>
+            <stop offset="0%" stop-color="#4e5b57"/>
+            <stop offset="100%" stop-color="#28302e"/>
           </linearGradient>
+          <linearGradient id="r4Brass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f5d996"/>
+            <stop offset="50%" stop-color="#cc943b"/>
+            <stop offset="100%" stop-color="#784f15"/>
+          </linearGradient>
+          <radialGradient id="r4SunHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.92"/>
+            <stop offset="45%" stop-color="#ffd578" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#ffd578" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="r4Vignette" cx="50%" cy="46%" r="74%">
+            <stop offset="58%" stop-color="#0f1d24" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#0f1d24" stop-opacity="0.44"/>
+          </radialGradient>
         </defs>
 
-        <!-- Glass Dome Sky -->
+        <!-- Glass Dome Sky & Sun Halo -->
         <rect width="960" height="404" fill="url(#r4Sky)"/>
-        <g fill="#f6f1e4" opacity="0.55">
-          <ellipse cx="260" cy="112" rx="88" ry="28"/>
-          <ellipse cx="322" cy="100" rx="54" ry="24"/>
-          <ellipse cx="670" cy="134" rx="96" ry="28"/>
-          <ellipse cx="738" cy="122" rx="56" ry="22"/>
+        <circle cx="204" cy="96" r="108" fill="url(#r4SunHalo)" class="anim-glow-pulse" pointer-events="none"/>
+        <circle cx="204" cy="96" r="24" fill="#fff6cc" opacity="0.88" pointer-events="none"/>
+
+        <!-- Gently drifting clouds -->
+        <g pointer-events="none" opacity="0.62">
+          <g transform="translate(310, 114)">
+            <g class="anim-cloud">
+              <ellipse cx="0" cy="0" rx="84" ry="26" fill="#f8f2e6"/>
+              <ellipse cx="58" cy="-12" rx="54" ry="22" fill="#f8f2e6"/>
+            </g>
+          </g>
+          <g transform="translate(680, 134)">
+            <g class="anim-cloud" style="animation-delay:4s">
+              <ellipse cx="0" cy="0" rx="92" ry="27" fill="#f8f2e6"/>
+              <ellipse cx="64" cy="-12" rx="56" ry="21" fill="#f8f2e6"/>
+            </g>
+          </g>
         </g>
 
-        <!-- Distant Weathervane visible outside dome -->
-        <g opacity="0.6" pointer-events="none">
+        <!-- Distant Weathervane silhouette outside dome -->
+        <g opacity="0.62" pointer-events="none">
           <rect x="654" y="186" width="5" height="90" fill="#2c3d3f"/>
           <rect x="660" y="196" width="24" height="14" rx="2" fill="#e9d29c"/>
           <rect x="660" y="216" width="24" height="14" rx="2" fill="#77b085"/>
           <rect x="660" y="236" width="24" height="14" rx="2" fill="#f2cf74"/>
         </g>
 
+        <!-- Glass sheen highlights -->
+        <g fill="#ffffff" opacity="0.12" pointer-events="none">
+          <polygon points="150,20 205,20 110,270 65,270"/>
+          <polygon points="560,12 612,12 520,260 475,260"/>
+        </g>
+
         <!-- Curved Dome Iron Ribs -->
-        <g fill="none" stroke="#22362d" stroke-width="8">
+        <g fill="none" stroke="#1f3229" stroke-width="8">
           <path d="M0 240 Q480 -90 960 240"/>
           <path d="M120 404 Q200 100 480 34"/>
           <path d="M840 404 Q760 100 480 34"/>
           <line x1="0" y1="296" x2="960" y2="296"/>
         </g>
-        <rect y="330" width="960" height="74" fill="#283d32"/>
-        <rect y="324" width="960" height="9" fill="#b88435"/>
+        <rect y="330" width="960" height="74" fill="#24382d"/>
+        <rect y="324" width="960" height="9" fill="url(#r4Brass)"/>
 
-        <!-- Stone Floor -->
+        <!-- Stone Floor with Brass Compass Rose Inlay -->
         <rect y="404" width="960" height="136" fill="url(#r4Floor)"/>
-        <circle cx="480" cy="466" r="180" fill="none" stroke="#d9a756" stroke-width="2" opacity="0.32"/>
+        <rect y="404" width="960" height="14" fill="#0d1412" opacity="0.3"/>
+        <g pointer-events="none" opacity="0.38">
+          <ellipse cx="480" cy="468" rx="220" ry="52" fill="none" stroke="#d9a756" stroke-width="2.2"/>
+          <ellipse cx="480" cy="468" rx="164" ry="38" fill="none" stroke="#d9a756" stroke-width="1.2" stroke-dasharray="6 5"/>
+          <line x1="260" y1="468" x2="700" y2="468" stroke="#d9a756" stroke-width="1.2"/>
+          <line x1="480" y1="416" x2="480" y2="520" stroke="#d9a756" stroke-width="1.2"/>
+        </g>
+
+        <!-- Contact Shadows -->
+        <g fill="rgba(10,16,14,0.34)" pointer-events="none">
+          <ellipse cx="209" cy="412" rx="46" ry="9"/>
+          <ellipse cx="420" cy="436" rx="146" ry="12"/>
+          <ellipse cx="636" cy="416" rx="54" ry="10"/>
+          <ellipse cx="732" cy="422" rx="64" ry="10"/>
+        </g>
 
         <!-- Stained-Glass Star Chart (Hotspot) -->
         <g class="hotspot" data-hotspot="star_chart" aria-label="Stained-glass star chart">
-          <path d="M40 286 L40 162 Q94 108 148 162 L148 286 Z" fill="#1e3640" stroke="#b88435" stroke-width="5"/>
-          <circle cx="94" cy="186" r="24" fill="none" stroke="#f0c869" stroke-width="2" stroke-dasharray="4 3"/>
-          <!-- Snowflake emblem -->
-          <g stroke="#b7e2f4" stroke-width="2.5" stroke-linecap="round" transform="translate(94, 186)">
-            <line x1="0" y1="-15" x2="0" y2="15"/>
-            <line x1="-13" y1="-7.5" x2="13" y2="7.5"/>
-            <line x1="13" y1="-7.5" x2="-13" y2="7.5"/>
+          <path d="M40 286 L40 162 Q94 108 148 162 L148 286 Z" fill="#18303a" stroke="url(#r4Brass)" stroke-width="5"/>
+          <path d="M48 278 L48 166 Q94 120 140 166 L140 278 Z" fill="none" stroke="#477a8c" stroke-width="1.6"/>
+          <circle cx="94" cy="186" r="26" fill="rgba(183,226,244,0.12)" stroke="#f0c869" stroke-width="2" stroke-dasharray="4 3"/>
+          <g stroke="#b7e2f4" stroke-width="2.6" stroke-linecap="round" transform="translate(94, 186)">
+            <line x1="0" y1="-16" x2="0" y2="16"/>
+            <line x1="-14" y1="-8" x2="14" y2="8"/>
+            <line x1="14" y1="-8" x2="-14" y2="8"/>
           </g>
           <text x="94" y="242" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#ebd08f">WINTER · 4</text>
           <text x="94" y="258" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#cbe5ef">Star Chart</text>
@@ -217,12 +263,12 @@
         <g class="hotspot" data-hotspot="sun_projector" aria-label="Brass Sun Projector">
           <rect x="176" y="294" width="66" height="114" rx="5" fill="#463f36" stroke="#24201b" stroke-width="3"/>
           <rect x="168" y="286" width="82" height="12" rx="3" fill="#6b5e4c"/>
-          <!-- Projector Barrel -->
-          <polygon points="184,264 252,250 252,284 184,274" fill="#d9a756" stroke="#6f4812" stroke-width="2.5"/>
+          <polygon points="184,264 252,250 252,284 184,274" fill="url(#r4Brass)" stroke="#5c3b10" stroke-width="2.5"/>
+          <rect x="234" y="252" width="7" height="30" rx="2" fill="#8f6422"/>
           ${prismIn ? `
-            <polygon points="212,244 226,266 198,266" fill="#ffcf5c" stroke="#fff3c4" stroke-width="2"/>
-            <line x1="252" y1="267" x2="366" y2="300" stroke="#ffe48f" stroke-width="7" opacity="0.65"/>
-            <line x1="252" y1="267" x2="366" y2="300" stroke="#fffbe0" stroke-width="2.5"/>
+            <polygon points="212,242 226,266 198,266" fill="#ffcf5c" stroke="#fff3c4" stroke-width="2"/>
+            <line x1="252" y1="267" x2="366" y2="300" stroke="#ffe48f" stroke-width="11" opacity="0.42" class="anim-glow-pulse"/>
+            <line x1="252" y1="267" x2="366" y2="300" stroke="#fffbe0" stroke-width="3"/>
           ` : `
             <polygon points="212,244 226,266 198,266" fill="none" stroke="#ebd08f" stroke-width="2" stroke-dasharray="3 2"/>
           `}
@@ -232,19 +278,18 @@
 
         <!-- Mirror Relay Optical Table (Hotspot) -->
         <g class="hotspot" data-hotspot="mirror_bench" aria-label="Optical mirror relay table">
-          <!-- Brass legs -->
           <rect x="296" y="346" width="16" height="86" fill="#6d4815"/>
           <rect x="528" y="346" width="16" height="86" fill="#6d4815"/>
-          <!-- Tabletop -->
-          <polygon points="268,348 572,348 536,282 304,282" fill="#233d33" stroke="#d9a756" stroke-width="4"/>
-          <!-- Mini mirrors & receiver -->
-          <circle cx="420" cy="298" r="10" fill="${mirrorsDone ? '#ffe994' : '#7cb8c9'}" stroke="#fff5cf" stroke-width="2"/>
+          <polygon points="268,348 572,348 536,282 304,282" fill="#1e362d" stroke="url(#r4Brass)" stroke-width="4.5"/>
+          <circle cx="420" cy="298" r="11" fill="${mirrorsDone ? '#ffe994' : '#7cb8c9'}" stroke="#fff5cf" stroke-width="2"/>
+          ${mirrorsDone ? `<circle cx="420" cy="298" r="24" fill="url(#r4SunHalo)" class="anim-glow-pulse"/>` : ''}
           <line x1="340" y1="306" x2="358" y2="322" stroke="#dceef2" stroke-width="4" stroke-linecap="round"/>
           <line x1="344" y1="328" x2="362" y2="338" stroke="#dceef2" stroke-width="4" stroke-linecap="round"/>
           <line x1="482" y1="338" x2="500" y2="326" stroke="#dceef2" stroke-width="4" stroke-linecap="round"/>
           <line x1="488" y1="304" x2="506" y2="318" stroke="#dceef2" stroke-width="4" stroke-linecap="round"/>
           ${mirrorsDone ? `
-            <polyline points="304,312 348,312 352,334 492,334 498,310 420,298" fill="none" stroke="#ffea99" stroke-width="3.5" opacity="0.9"/>
+            <polyline points="304,312 348,312 352,334 492,334 498,310 420,298" fill="none" stroke="rgba(255,226,120,0.45)" stroke-width="8"/>
+            <polyline points="304,312 348,312 352,334 492,334 498,310 420,298" fill="none" stroke="#fff9d6" stroke-width="3"/>
           ` : ''}
           <text x="420" y="370" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="#ebd08f">${mirrorsDone ? 'Crystal Lit (4 Mirrors)' : 'Mirror Relay Table'}</text>
           <rect class="hit-area" x="262" y="274" width="316" height="162" rx="12"/>
@@ -253,15 +298,15 @@
 
         <!-- Great Brass Telescope (Hotspot) -->
         <g class="hotspot" data-hotspot="telescope" aria-label="Great brass telescope">
-          <!-- Tripod -->
           <line x1="636" y1="274" x2="594" y2="412" stroke="#5e3a1f" stroke-width="8" stroke-linecap="round"/>
           <line x1="636" y1="274" x2="678" y2="412" stroke="#5e3a1f" stroke-width="8" stroke-linecap="round"/>
           <line x1="636" y1="274" x2="636" y2="404" stroke="#462b16" stroke-width="6" stroke-linecap="round"/>
-          <!-- Telescope Tube -->
           <g transform="rotate(-24 636 266)">
-            <rect x="576" y="250" width="128" height="28" rx="6" fill="#d9a756" stroke="#6f4812" stroke-width="3"/>
-            <rect x="688" y="244" width="24" height="40" rx="4" fill="#b88435" stroke="#6f4812" stroke-width="2.5"/>
+            <rect x="576" y="250" width="128" height="28" rx="6" fill="url(#r4Brass)" stroke="#5c3b10" stroke-width="3"/>
+            <rect x="614" y="241" width="44" height="7" rx="3" fill="#b88435" stroke="#5c3b10" stroke-width="1.5"/>
+            <rect x="688" y="244" width="24" height="40" rx="4" fill="url(#r4Brass)" stroke="#5c3b10" stroke-width="2.5"/>
             <rect x="562" y="256" width="18" height="16" rx="3" fill="#4f330d"/>
+            <circle cx="592" cy="283" r="6" fill="#d9a756" stroke="#5c3b10" stroke-width="1.5"/>
           </g>
           <rect class="hit-area" x="566" y="196" width="154" height="222" rx="12"/>
           <circle class="hotspot-pulse-ring" cx="636" cy="260" r="46"/>
@@ -271,8 +316,10 @@
         <g class="hotspot" data-hotspot="celestial_chest" aria-label="Celestial Chest with emblem lock">
           <rect x="678" y="346" width="108" height="72" rx="6" fill="#543723" stroke="#26170d" stroke-width="3.5"/>
           <path d="M674 346 Q732 ${chestOpen ? 290 : 316} 790 346 Z" fill="${chestOpen ? '#3a2415' : '#6b4425'}" stroke="#26170d" stroke-width="3.5"/>
-          <rect x="678" y="366" width="108" height="6" fill="#b88435"/>
-          <rect x="716" y="352" width="32" height="24" rx="5" fill="#d9a756" stroke="#5b3a12" stroke-width="2"/>
+          <rect x="678" y="366" width="108" height="6" fill="url(#r4Brass)"/>
+          <rect x="690" y="346" width="6" height="72" fill="#8f6422"/>
+          <rect x="768" y="346" width="6" height="72" fill="#8f6422"/>
+          <rect x="716" y="352" width="32" height="24" rx="5" fill="url(#r4Brass)" stroke="#5b3a12" stroke-width="2"/>
           ${chestOpen ? `
             <text x="732" y="398" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#ebd08f">Opened</text>
           ` : `
@@ -286,10 +333,10 @@
 
         <!-- Garden Gate Steps to Room 5 (Hotspot) -->
         <g class="hotspot" data-hotspot="garden_steps" aria-label="Steps to the Grand Garden Gate">
-          <path d="M808 408 L808 176 Q876 122 944 176 L944 408 Z" fill="#8f6422" stroke="#472f10" stroke-width="4"/>
+          <path d="M808 408 L808 176 Q876 122 944 176 L944 408 Z" fill="url(#r4Brass)" stroke="#472f10" stroke-width="4"/>
           <path d="M820 408 L820 184 Q876 138 932 184 L932 408 Z" fill="${gateUnlocked ? '#3f5a59' : '#1b2621'}"/>
           ${gateUnlocked ? `
-            <circle cx="876" cy="240" r="38" fill="#f7cb74" opacity="0.45"/>
+            <circle cx="876" cy="240" r="46" fill="url(#r4SunHalo)" class="anim-glow-pulse"/>
             <rect x="826" y="388" width="100" height="20" fill="#a89e8c"/>
             <rect x="836" y="370" width="80" height="18" fill="#bfb6a4"/>
             <text x="876" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#fff0c4">ENTER →</text>
@@ -300,6 +347,8 @@
           <rect class="hit-area" x="802" y="132" width="146" height="284" rx="12"/>
           <circle class="hotspot-pulse-ring" cx="876" cy="286" r="48"/>
         </g>
+
+        <rect width="960" height="540" fill="url(#r4Vignette)" pointer-events="none"/>
       </svg>`;
     },
 
@@ -346,6 +395,7 @@
           if (selected === 'amber_prism') {
             api.removeItem('amber_prism');
             api.setFlag('r4_prism_placed', true);
+            api.play('playPrismBeam');
             api.play('playUnlock');
             api.setMessage('The Amber Prism snaps into place! A golden sunbeam hits the Mirror Relay Table.', 'success');
             return;

@@ -68,6 +68,18 @@
     <main class="stage-wrapper">
       <div id="scene-stage" class="scene-stage" role="region" aria-label="Current room scene">
         <div id="scene-canvas" class="scene-canvas"></div>
+        <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+        <span class="stage-corner corner-tl" aria-hidden="true"></span>
+        <span class="stage-corner corner-tr" aria-hidden="true"></span>
+        <span class="stage-corner corner-bl" aria-hidden="true"></span>
+        <span class="stage-corner corner-br" aria-hidden="true"></span>
+        <div id="hover-plaque" class="hover-plaque" aria-hidden="true"></div>
+        <button id="btn-prev-room" type="button" class="stage-nav-btn nav-prev" hidden aria-label="Previous room">
+          <span aria-hidden="true">‹</span> <span id="prev-room-label">Room 1</span>
+        </button>
+        <button id="btn-next-room" type="button" class="stage-nav-btn nav-next" hidden aria-label="Next room">
+          <span id="next-room-label">Room 2</span> <span aria-hidden="true">›</span>
+        </button>
         <div id="room-transition-overlay" class="room-transition-overlay" aria-hidden="true"></div>
         <div id="message-bar" class="message-bar" role="status" aria-live="polite">
           <span id="message-text">Welcome to Grandfather Aurelian's conservatory. Click or tap objects in the room to investigate.</span>

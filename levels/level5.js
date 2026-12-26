@@ -85,45 +85,75 @@
       <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="The Grand Garden Gate">
         <defs>
           <linearGradient id="r5Sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3c545e"/>
-            <stop offset="48%" stop-color="#c9955e"/>
-            <stop offset="100%" stop-color="#f7da9c"/>
+            <stop offset="0%" stop-color="#2c4352"/>
+            <stop offset="46%" stop-color="#c98e57"/>
+            <stop offset="100%" stop-color="#fae0a2"/>
           </linearGradient>
           <linearGradient id="r5Meadow" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f9df9c"/>
-            <stop offset="42%" stop-color="#b9d696"/>
-            <stop offset="100%" stop-color="#4e7c51"/>
+            <stop offset="0%" stop-color="#fae2a2"/>
+            <stop offset="38%" stop-color="#b4d48e"/>
+            <stop offset="100%" stop-color="#406b45"/>
+          </linearGradient>
+          <linearGradient id="r5Brass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f7dca0"/>
+            <stop offset="50%" stop-color="#cc943b"/>
+            <stop offset="100%" stop-color="#784f15"/>
           </linearGradient>
           <radialGradient id="r5Glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff4bf" stop-opacity="0.9"/>
+            <stop offset="0%" stop-color="#fff6c7" stop-opacity="0.94"/>
+            <stop offset="50%" stop-color="#f2b84b" stop-opacity="0.32"/>
             <stop offset="100%" stop-color="#f0b953" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="r5Vignette" cx="50%" cy="48%" r="74%">
+            <stop offset="56%" stop-color="#0d1512" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#0d1512" stop-opacity="0.48"/>
           </radialGradient>
         </defs>
 
-        <!-- Twilight-Gold Sky & Atrium -->
+        <!-- Twilight-Gold Sky & Distant Meadow Vista -->
         <rect width="960" height="420" fill="url(#r5Sky)"/>
-        <path d="M0 420 L0 120 Q480 -20 960 120 L960 420 Z" fill="none" stroke="#24382d" stroke-width="18"/>
-
-        <!-- Meadow visible through the iron gate -->
         <path d="M276 420 L276 178 Q480 86 684 178 L684 420 Z" fill="url(#r5Meadow)"/>
-        <circle cx="480" cy="240" r="${gateOpen ? 105 : 64}" fill="url(#r5Glow)"/>
-        <path d="M402 420 L452 292 L508 292 L558 420 Z" fill="#efe0bc" opacity="0.88"/>
-        <!-- Soft meadow blossoms -->
-        <g fill="#e67e5e" opacity="0.8">
-          <circle cx="348" cy="368" r="5"/>
-          <circle cx="378" cy="382" r="4.5"/>
-          <circle cx="592" cy="376" r="5"/>
-          <circle cx="622" cy="366" r="4.5"/>
+        <!-- Distant layered hills & cypress trees -->
+        <path d="M276 318 Q390 264 495 304 Q595 270 684 310 L684 420 L276 420 Z" fill="#688f5f" opacity="0.48"/>
+        <circle cx="480" cy="240" r="${gateOpen ? 128 : 74}" fill="url(#r5Glow)" class="anim-glow-pulse"/>
+        <ellipse cx="366" cy="282" rx="9" ry="26" fill="#35573c" opacity="0.65"/>
+        <ellipse cx="598" cy="276" rx="10" ry="30" fill="#35573c" opacity="0.65"/>
+        <path d="M402 420 L452 292 L508 292 L558 420 Z" fill="#f3e5c3" opacity="0.9"/>
+        <!-- Meadow wildflowers -->
+        <g>
+          <circle cx="348" cy="368" r="5" fill="#e67e5e"/>
+          <circle cx="378" cy="382" r="4.5" fill="#f7d560"/>
+          <circle cx="592" cy="376" r="5" fill="#f7d560"/>
+          <circle cx="622" cy="366" r="4.5" fill="#e67e5e"/>
+          <circle cx="326" cy="390" r="3.8" fill="#fff4d6"/>
+          <circle cx="642" cy="392" r="3.8" fill="#fff4d6"/>
         </g>
 
-        <!-- Side Stone Pillars & Climbing Jasmine -->
-        <rect x="0" y="0" width="276" height="426" fill="#2d3b34"/>
-        <rect x="684" y="0" width="276" height="426" fill="#2d3b34"/>
-        <rect x="252" y="138" width="32" height="288" fill="#6f6a5e" stroke="#36332c" stroke-width="3"/>
-        <rect x="676" y="138" width="32" height="288" fill="#6f6a5e" stroke="#36332c" stroke-width="3"/>
+        <!-- Ashlar Stone Masonry Side Pillars -->
+        <rect x="0" y="0" width="276" height="426" fill="#293630"/>
+        <rect x="684" y="0" width="276" height="426" fill="#293630"/>
+        <g stroke="#1b2420" stroke-width="2" opacity="0.45">
+          <line x1="0" y1="86" x2="276" y2="86"/>
+          <line x1="0" y1="172" x2="276" y2="172"/>
+          <line x1="0" y1="258" x2="276" y2="258"/>
+          <line x1="0" y1="344" x2="276" y2="344"/>
+          <line x1="684" y1="86" x2="960" y2="86"/>
+          <line x1="684" y1="172" x2="960" y2="172"/>
+          <line x1="684" y1="258" x2="960" y2="258"/>
+          <line x1="684" y1="344" x2="960" y2="344"/>
+        </g>
+        <path d="M0 420 L0 120 Q480 -20 960 120 L960 420 Z" fill="none" stroke="#1e2e25" stroke-width="18"/>
+        <rect x="252" y="138" width="32" height="288" fill="#726c5f" stroke="#36332c" stroke-width="3"/>
+        <rect x="676" y="138" width="32" height="288" fill="#726c5f" stroke="#36332c" stroke-width="3"/>
+        <!-- Subtle moss patches -->
+        <g fill="#4f7a55" opacity="0.42" pointer-events="none">
+          <ellipse cx="268" cy="186" rx="10" ry="5"/>
+          <ellipse cx="692" cy="242" rx="11" ry="6"/>
+        </g>
 
         <!-- Flagstone Floor -->
         <rect y="420" width="960" height="120" fill="#595348"/>
+        <rect y="420" width="960" height="14" fill="#181c18" opacity="0.32"/>
         <g stroke="#3b362e" stroke-width="2" opacity="0.5">
           <line x1="0" y1="458" x2="960" y2="458"/>
           <line x1="0" y1="500" x2="960" y2="500"/>
@@ -135,29 +165,42 @@
 
         <!-- Climbing jasmine garlands -->
         <g pointer-events="none">
-          <path d="M18 14 Q140 94 256 164 M942 14 Q820 94 704 164" fill="none" stroke="#4d7a5e" stroke-width="6"/>
-          <circle cx="90" cy="60" r="6" fill="#f9f3e3"/>
-          <circle cx="152" cy="100" r="6" fill="#f9f3e3"/>
-          <circle cx="212" cy="138" r="6" fill="#f9f3e3"/>
-          <circle cx="870" cy="60" r="6" fill="#f9f3e3"/>
-          <circle cx="808" cy="100" r="6" fill="#f9f3e3"/>
-          <circle cx="748" cy="138" r="6" fill="#f9f3e3"/>
+          <path d="M18 14 Q140 94 256 164 M942 14 Q820 94 704 164" fill="none" stroke="#457054" stroke-width="6.5"/>
+          <circle cx="90" cy="60" r="6" fill="#fcf7ea"/>
+          <circle cx="152" cy="100" r="6" fill="#fcf7ea"/>
+          <circle cx="212" cy="138" r="6" fill="#fcf7ea"/>
+          <circle cx="870" cy="60" r="6" fill="#fcf7ea"/>
+          <circle cx="808" cy="100" r="6" fill="#fcf7ea"/>
+          <circle cx="748" cy="138" r="6" fill="#fcf7ea"/>
         </g>
 
-        <!-- Stone Lanterns -->
+        <!-- Warm Glowing Stone Lanterns -->
         <g pointer-events="none">
+          <circle cx="213" cy="332" r="46" fill="url(#r5Glow)" class="anim-glow-pulse"/>
           <rect x="200" y="348" width="26" height="72" fill="#7c7567"/>
-          <rect x="192" y="318" width="42" height="30" rx="4" fill="#ffe79e" stroke="#4f4a3f" stroke-width="4"/>
+          <rect x="192" y="318" width="42" height="30" rx="4" fill="#ffe9a6" stroke="#4f4a3f" stroke-width="4"/>
           <polygon points="184,318 213,296 242,318" fill="#5b564c"/>
+
+          <circle cx="747" cy="332" r="46" fill="url(#r5Glow)" class="anim-glow-pulse"/>
           <rect x="734" y="348" width="26" height="72" fill="#7c7567"/>
-          <rect x="726" y="318" width="42" height="30" rx="4" fill="#ffe79e" stroke="#4f4a3f" stroke-width="4"/>
+          <rect x="726" y="318" width="42" height="30" rx="4" fill="#ffe9a6" stroke="#4f4a3f" stroke-width="4"/>
           <polygon points="718,318 747,296 776,318" fill="#5b564c"/>
+        </g>
+
+        <!-- Drifting Twilight Golden Fireflies -->
+        <g pointer-events="none">
+          <g transform="translate(132, 146)"><g class="anim-firefly" style="animation-delay:0s"><circle r="3.4" fill="#fff09c"/><circle r="8" fill="#f7c84d" opacity="0.28"/></g></g>
+          <g transform="translate(244, 240)"><g class="anim-firefly" style="animation-delay:1.2s"><circle r="2.8" fill="#fff09c"/><circle r="7" fill="#f7c84d" opacity="0.25"/></g></g>
+          <g transform="translate(722, 188)"><g class="anim-firefly" style="animation-delay:2.4s"><circle r="3.2" fill="#fff09c"/><circle r="8" fill="#f7c84d" opacity="0.28"/></g></g>
+          <g transform="translate(838, 134)"><g class="anim-firefly" style="animation-delay:0.8s"><circle r="2.8" fill="#fff09c"/><circle r="7" fill="#f7c84d" opacity="0.25"/></g></g>
+          <g transform="translate(480, 122)"><g class="anim-firefly" style="animation-delay:1.8s"><circle r="3" fill="#fff09c"/><circle r="7.5" fill="#f7c84d" opacity="0.26"/></g></g>
         </g>
 
         <!-- Carved Stone Plaque (Hotspot) -->
         <g class="hotspot" data-hotspot="gate_plaque" aria-label="Carved stone plaque with final gate instructions">
+          <rect x="49" y="201" width="142" height="178" rx="10" fill="rgba(10,14,12,0.34)"/>
           <rect x="44" y="196" width="142" height="178" rx="10" fill="#7a7365" stroke="#464137" stroke-width="4"/>
-          <rect x="56" y="208" width="118" height="154" rx="6" fill="#cfc7b4" stroke="#99917e" stroke-width="2"/>
+          <rect x="56" y="208" width="118" height="154" rx="6" fill="#d4ccb8" stroke="#99917e" stroke-width="2"/>
           <text x="115" y="234" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="#2b241c">FINAL SEALS</text>
           <line x1="72" y1="246" x2="158" y2="246" stroke="#857b66" stroke-width="1.5"/>
           <text x="115" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#3a3126">I. Sun &amp; Moon Crest</text>
@@ -169,17 +212,15 @@
 
         <!-- Grand Garden Gate Doors -->
         ${gateOpen ? `
-          <!-- Open Gate Leaves -->
           <g class="hotspot" data-hotspot="garden_gate" aria-label="Open Grand Garden Gate to Victory">
-            <path d="M276 420 L318 190 L318 420 Z" fill="#1e2d25" stroke="#b88435" stroke-width="4"/>
-            <path d="M684 420 L642 190 L642 420 Z" fill="#1e2d25" stroke="#b88435" stroke-width="4"/>
-            <rect x="372" y="290" width="216" height="46" rx="12" fill="rgba(26,46,35,0.88)" stroke="#ebd08f" stroke-width="2.5"/>
+            <path d="M276 420 L318 190 L318 420 Z" fill="#1e2d25" stroke="url(#r5Brass)" stroke-width="4"/>
+            <path d="M684 420 L642 190 L642 420 Z" fill="#1e2d25" stroke="url(#r5Brass)" stroke-width="4"/>
+            <rect x="372" y="290" width="216" height="46" rx="12" fill="rgba(24,44,34,0.9)" stroke="#ebd08f" stroke-width="2.5"/>
             <text x="480" y="319" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#fff2be">Garden Open! Summary</text>
             <rect class="hit-area" x="280" y="150" width="400" height="274" rx="16"/>
           </g>
         ` : `
-          <!-- Closed Ornate Wrought-Iron Gate -->
-          <g stroke="#222a26" stroke-width="7" fill="none">
+          <g stroke="#1e2622" stroke-width="7" fill="none">
             <path d="M280 420 L280 180 Q480 94 680 180 L680 420"/>
             <line x1="330" y1="166" x2="330" y2="420"/>
             <line x1="380" y1="146" x2="380" y2="420"/>
@@ -189,6 +230,16 @@
             <line x1="580" y1="146" x2="580" y2="420"/>
             <line x1="630" y1="166" x2="630" y2="420"/>
             <line x1="280" y1="292" x2="680" y2="292"/>
+          </g>
+          <!-- Gilded finials along iron gate curve -->
+          <g fill="url(#r5Brass)" pointer-events="none">
+            <circle cx="330" cy="166" r="4.5"/>
+            <circle cx="380" cy="146" r="4.5"/>
+            <circle cx="430" cy="136" r="4.5"/>
+            <circle cx="480" cy="132" r="5.5"/>
+            <circle cx="530" cy="136" r="4.5"/>
+            <circle cx="580" cy="146" r="4.5"/>
+            <circle cx="630" cy="166" r="4.5"/>
           </g>
 
           <!-- Seal 1: 4-Season Arch Lock (Hotspot) -->
@@ -202,6 +253,7 @@
 
           <!-- Seal 2: Center Conservatory Crest Socket (Hotspot) -->
           <g class="hotspot" data-hotspot="gate_crest_slot" aria-label="Center Conservatory Crest Socket">
+            ${crestIn ? `<circle cx="480" cy="284" r="56" fill="url(#r5Glow)" class="anim-glow-pulse"/>` : ''}
             <circle cx="480" cy="284" r="42" fill="${crestIn ? '#284a37' : '#1e2521'}" stroke="${crestIn ? '#8be0a2' : '#d9a756'}" stroke-width="5"/>
             ${crestIn ? `
               <path d="M480 250 A34 34 0 0 1 480 318 Z" fill="#f0b953"/>
@@ -224,6 +276,8 @@
             <circle class="hotspot-pulse-ring" cx="480" cy="377" r="44"/>
           </g>
         `}
+
+        <rect width="960" height="540" fill="url(#r5Vignette)" pointer-events="none"/>
       </svg>`;
     },
 
@@ -268,6 +322,7 @@
           if (selected === 'full_crest') {
             api.removeItem('full_crest');
             api.setFlag('r5_crest_placed', true);
+            api.play('playGearTurn');
             api.play('playUnlock');
             const won = api.checkVictory();
             if (!won) {

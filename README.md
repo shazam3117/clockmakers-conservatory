@@ -13,11 +13,16 @@ No backend, no installs, no external assets or CDN dependencies — runs straigh
 ### Architecture (Modular SPA + Single-File Build)
 - `index.html` — Shared HUD, stage, inventory dock, and modal shell
 - `styles.css` — Responsive parchment-and-brass design system (desktop & mobile)
-- `js/audio.js` — Pure Web Audio API synthesizer (clicks, chimes, musical bells scaled by size, victory fanfare)
-- `js/engine.js` — State engine, `localStorage` auto-save, item combining, 3-tier contextual hints, and 5 interactive puzzle widgets
-- `levels/level1.js` … `levels/level5.js` — One self-contained file per room (SVG artwork, hotspots, items, recipes, journal notes, and hints)
+- `js/audio.js` — Pure Web Audio API acoustic foley & per-room ambient soundscape engine (hall reverb, rain on glass, escapement tick-tock, match strike, water pour, parchment rustle, brass ratchets, cast-bronze bells)
+- `js/engine.js` — State engine, `localStorage` auto-save, item combining, 3-tier contextual hints, tactile FX ripples/sparkles, hover plaque, quick-nav room buttons, and 5 interactive puzzle widgets
+- `levels/level1.js` … `levels/level5.js` — One self-contained file per room (layered SVG artwork with ambient life, hotspots, items, recipes, journal notes, and hints)
 - `scripts/build-single.mjs` — Zero-dependency bundler producing a portable single-file HTML version (`dist/clockmakers-conservatory.html`)
 - `tests/verify-game.mjs` — Automated Node playthrough, ray-tracer, anti-softlock, persistence, and bundle check
+
+### Atmosphere & Tactile Feel (v2)
+- **Visual Craft:** Per-room backdrop lighting moods, subtle paper-grain parchment panels, brass corner filigree, volumetric sunbeams with drifting dust motes/pollen, glass reflections & animated rain streaks, drifting clouds, swinging brass pendulum, compass-rose floor inlay, glowing lantern halos, twilight fireflies, and grounded contact shadows.
+- **Tactile Feedback:** Floating hotspot hover plaque, on-scene `‹ Room / Room ›` quick-nav edge pills, expanding click ripples & sparkle bursts, gentle error shakes, item pop-in animations, mobile haptics, and `prefers-reduced-motion` support.
+- **Acoustic Foley & Ambience:** Warm low-pass slapback reverb bus, crossfading per-room procedural soundscapes (hall tick-tock, rain patter + barrel drops, escapement clockwork, dome wind + crystal shimmer, twilight breeze), and bespoke interaction foley (paper rustle, match strike, water pour, gear ratchets, door creak, prism shimmer, muted wood knock on error, cast-bronze bells).
 
 ### Puzzle Dependency Table
 

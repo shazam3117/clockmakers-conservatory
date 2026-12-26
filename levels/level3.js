@@ -144,18 +144,31 @@
       <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="The Horology Workshop">
         <defs>
           <linearGradient id="r3Wall" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3c2b20"/>
-            <stop offset="100%" stop-color="#271c15"/>
+            <stop offset="0%" stop-color="#453022"/>
+            <stop offset="60%" stop-color="#312117"/>
+            <stop offset="100%" stop-color="#1e140e"/>
           </linearGradient>
           <linearGradient id="r3Floor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5d422d"/>
-            <stop offset="100%" stop-color="#3a281b"/>
+            <stop offset="0%" stop-color="#664830"/>
+            <stop offset="100%" stop-color="#332215"/>
           </linearGradient>
+          <linearGradient id="r3Brass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f5d996"/>
+            <stop offset="50%" stop-color="#cc943b"/>
+            <stop offset="100%" stop-color="#784f15"/>
+          </linearGradient>
+          <linearGradient id="r3Sunbeam" x1="0" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#ffe7a6" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#ffe7a6" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="r3Vignette" cx="50%" cy="46%" r="72%">
+            <stop offset="52%" stop-color="#120b06" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#120b06" stop-opacity="0.52"/>
+          </radialGradient>
         </defs>
 
         <rect width="960" height="408" fill="url(#r3Wall)"/>
-        <!-- Subtle wood panel ribs -->
-        <g stroke="#513b2b" stroke-width="2" opacity="0.45">
+        <g stroke="#593f2e" stroke-width="2" opacity="0.4">
           <line x1="120" y1="0" x2="120" y2="408"/>
           <line x1="240" y1="0" x2="240" y2="408"/>
           <line x1="360" y1="0" x2="360" y2="408"/>
@@ -164,23 +177,57 @@
           <line x1="720" y1="0" x2="720" y2="408"/>
         </g>
 
-        <!-- High warm workshop window -->
-        <rect x="64" y="42" width="166" height="98" rx="6" fill="#e9d29c" opacity="0.8" stroke="#8f6422" stroke-width="5"/>
+        <!-- High Warm Workshop Window & Sunbeam -->
+        <rect x="64" y="42" width="166" height="98" rx="6" fill="#eed69d" opacity="0.88" stroke="url(#r3Brass)" stroke-width="5"/>
         <line x1="147" y1="42" x2="147" y2="140" stroke="#8f6422" stroke-width="4"/>
         <line x1="64" y1="91" x2="230" y2="91" stroke="#8f6422" stroke-width="4"/>
+        <polygon points="68,140 228,140 340,420 24,420" fill="url(#r3Sunbeam)" pointer-events="none"/>
+
+        <!-- Background Craftsman Shelf -->
+        <g pointer-events="none" opacity="0.88">
+          <rect x="34" y="218" width="212" height="10" rx="2" fill="#6e482b" stroke="#2c1c12" stroke-width="1.5"/>
+          <circle cx="72" cy="202" r="14" fill="none" stroke="#c9933c" stroke-width="4" stroke-dasharray="5 3"/>
+          <rect x="108" y="192" width="22" height="26" rx="4" fill="#825e42" stroke="#3b2618" stroke-width="1.5"/>
+          <rect x="114" y="186" width="10" height="6" rx="2" fill="#c9933c"/>
+          <circle cx="170" cy="200" r="16" fill="#523724" stroke="#b88435" stroke-width="2.5"/>
+          <circle cx="170" cy="200" r="11" fill="#f5ebd5"/>
+          <line x1="170" y1="200" x2="170" y2="192" stroke="#241c15" stroke-width="2"/>
+        </g>
+
+        <!-- Floating Warm Dust Motes -->
+        <g pointer-events="none" fill="#ffecb8">
+          <g transform="translate(110, 175)"><g class="anim-mote" style="animation-delay:0.2s"><circle r="2"/></g></g>
+          <g transform="translate(182, 232)"><g class="anim-mote-alt" style="animation-delay:1.4s"><circle r="2.2"/></g></g>
+          <g transform="translate(262, 286)"><g class="anim-mote" style="animation-delay:2.6s"><circle r="1.8"/></g></g>
+        </g>
 
         <!-- Plank Floor -->
         <rect y="408" width="960" height="132" fill="url(#r3Floor)"/>
+        <rect y="408" width="960" height="16" fill="#140c07" opacity="0.3"/>
+        <g stroke="#291a10" stroke-width="1.6" opacity="0.45">
+          <line x1="0" y1="444" x2="960" y2="444"/>
+          <line x1="0" y1="484" x2="960" y2="484"/>
+          <line x1="180" y1="408" x2="140" y2="540"/>
+          <line x1="420" y1="408" x2="405" y2="540"/>
+          <line x1="680" y1="408" x2="700" y2="540"/>
+        </g>
         <line x1="0" y1="408" x2="960" y2="408" stroke="#1f140d" stroke-width="5"/>
+
+        <!-- Contact Shadows -->
+        <g fill="rgba(12,7,3,0.36)" pointer-events="none">
+          <ellipse cx="170" cy="436" rx="142" ry="12"/>
+          <ellipse cx="451" cy="414" rx="112" ry="10"/>
+          <ellipse cx="662" cy="422" rx="74" ry="10"/>
+        </g>
 
         <!-- Hanging Pocket Watch Hook (Hotspot) -->
         <g class="hotspot" data-hotspot="pocket_watch_hook" aria-label="Hanging brass pocket watch">
-          <rect x="268" y="138" width="52" height="106" rx="8" fill="#593a24" stroke="#2c1c12" stroke-width="3"/>
-          <circle cx="294" cy="158" r="5" fill="#d9a756"/>
+          <rect x="268" y="138" width="52" height="106" rx="8" fill="#5e2420" stroke="#c9933c" stroke-width="3"/>
+          <rect x="274" y="144" width="40" height="94" rx="5" fill="#702b26" opacity="0.8"/>
+          <circle cx="294" cy="158" r="5" fill="url(#r3Brass)"/>
           <path d="M294 158 L294 178" stroke="#d9a756" stroke-width="2.5"/>
-          <circle cx="294" cy="204" r="24" fill="#d9a756" stroke="#704914" stroke-width="3"/>
+          <circle cx="294" cy="204" r="24" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="3"/>
           <circle cx="294" cy="204" r="19" fill="#fbf6ec"/>
-          <!-- Fixed hands at 1:45 -->
           <line x1="294" y1="204" x2="303" y2="195" stroke="#1f362b" stroke-width="2.8" stroke-linecap="round"/>
           <line x1="294" y1="204" x2="278" y2="204" stroke="#934529" stroke-width="2.2" stroke-linecap="round"/>
           <circle cx="294" cy="204" r="2.2" fill="#241c15"/>
@@ -190,49 +237,55 @@
 
         <!-- Walnut Workbench & Regulator Blueprint (Hotspot) -->
         <g class="hotspot" data-hotspot="blueprint_desk" aria-label="Regulator blueprint on workbench">
-          <rect x="26" y="300" width="288" height="22" rx="4" fill="#7c5230" stroke="#2c1c12" stroke-width="3"/>
+          <rect x="26" y="300" width="288" height="22" rx="4" fill="#825632" stroke="#2c1c12" stroke-width="3"/>
+          <rect x="32" y="303" width="276" height="4" fill="#ad784c" opacity="0.45"/>
           <rect x="44" y="322" width="18" height="112" fill="#52351f"/>
           <rect x="278" y="322" width="18" height="112" fill="#52351f"/>
-          <!-- Blueprint sheet -->
-          <polygon points="62,300 248,300 232,262 82,262" fill="#3a5e6b" stroke="#d9c7a8" stroke-width="2"/>
+          <!-- Cyanotype Blueprint -->
+          <polygon points="62,300 248,300 232,262 82,262" fill="#325866" stroke="#e3d2b3" stroke-width="2"/>
           <circle cx="155" cy="281" r="11" fill="none" stroke="#dcebf0" stroke-width="1.5" stroke-dasharray="3 2"/>
           <line x1="94" y1="274" x2="128" y2="274" stroke="#dcebf0" stroke-width="1.5"/>
           <line x1="184" y1="286" x2="218" y2="286" stroke="#dcebf0" stroke-width="1.5"/>
-          <!-- Brass magnifying glass on desk -->
-          <circle cx="272" cy="292" r="11" fill="#b7d8e0" opacity="0.65" stroke="#d9a756" stroke-width="3"/>
+          <!-- Brass Magnifying Glass -->
+          <line x1="280" y1="298" x2="296" y2="306" stroke="#52351f" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="272" cy="292" r="11" fill="#b7d8e0" opacity="0.72" stroke="url(#r3Brass)" stroke-width="3"/>
           <rect class="hit-area" x="24" y="250" width="290" height="120" rx="10"/>
           <circle class="hotspot-pulse-ring" cx="156" cy="286" r="46"/>
         </g>
 
-        <!-- Chime Tuning Rack with 4 Different-Sized Bells (Hotspot) -->
+        <!-- Chime Tuning Rack with 4 Cast-Bronze Bells (Hotspot) -->
         <g class="hotspot" data-hotspot="chime_rack" aria-label="Four-bell chime tuning rack">
-          <!-- Frame -->
-          <rect x="348" y="128" width="206" height="12" rx="4" fill="#7c5230" stroke="#2d1a0d" stroke-width="2.5"/>
+          <rect x="348" y="128" width="206" height="12" rx="4" fill="#825632" stroke="#2d1a0d" stroke-width="2.5"/>
           <rect x="356" y="140" width="10" height="156" fill="#5d3a1f"/>
           <rect x="536" y="140" width="10" height="156" fill="#5d3a1f"/>
-          <!-- Lower cabinet & secret drawer -->
           <rect x="346" y="290" width="210" height="120" rx="5" fill="#6b4425" stroke="#2d1a0d" stroke-width="3"/>
           <rect x="366" y="${chimeSolved ? 326 : 312}" width="170" height="36" rx="4" fill="${chimeSolved ? '#8f6038' : '#58371e'}" stroke="#b88435" stroke-width="2"/>
-          <circle cx="451" cy="${chimeSolved ? 344 : 330}" r="5" fill="#ebd08f"/>
+          <circle cx="451" cy="${chimeSolved ? 344 : 330}" r="5.5" fill="url(#r3Brass)"/>
 
           <!-- Bell I: Med-Large -->
           <g transform="translate(372, 140)">
-            <path d="M8 20 C8 6, 30 6, 30 20 L34 52 L4 52 Z" fill="#d9a756" stroke="#7d5318" stroke-width="2"/>
+            <path d="M8 20 C8 6, 30 6, 30 20 L34 52 L4 52 Z" fill="url(#r3Brass)" stroke="#6d4815" stroke-width="2"/>
+            <path d="M12 22 C12 14, 18 12, 18 12" stroke="#fff2c2" stroke-width="2.2" fill="none" opacity="0.65" stroke-linecap="round"/>
+            <circle cx="19" cy="54" r="3.5" fill="#5c3b10"/>
             <text x="19" y="72" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ebd08f">I</text>
           </g>
           <!-- Bell II: Smallest -->
           <g transform="translate(418, 140)">
-            <path d="M10 14 C10 4, 24 4, 24 14 L27 32 L7 32 Z" fill="#e8be6c" stroke="#7d5318" stroke-width="2"/>
+            <path d="M10 14 C10 4, 24 4, 24 14 L27 32 L7 32 Z" fill="url(#r3Brass)" stroke="#6d4815" stroke-width="2"/>
+            <circle cx="17" cy="34" r="2.8" fill="#5c3b10"/>
             <text x="17" y="52" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ebd08f">II</text>
           </g>
           <!-- Bell III: Largest -->
           <g transform="translate(448, 140)">
-            <path d="M8 24 C8 6, 40 6, 40 24 L45 66 L3 66 Z" fill="#c9933b" stroke="#6d4815" stroke-width="2"/>
+            <path d="M8 24 C8 6, 40 6, 40 24 L45 66 L3 66 Z" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="2"/>
+            <path d="M13 28 C13 16, 22 13, 22 13" stroke="#fff2c2" stroke-width="2.6" fill="none" opacity="0.65" stroke-linecap="round"/>
+            <circle cx="24" cy="68" r="4.5" fill="#5c3b10"/>
             <text x="24" y="86" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ebd08f">III</text>
           </g>
           <!-- Bell IV: Med-Small -->
           <g transform="translate(500, 140)">
-            <path d="M8 17 C8 5, 26 5, 26 17 L29 42 L5 42 Z" fill="#e0b25d" stroke="#7d5318" stroke-width="2"/>
+            <path d="M8 17 C8 5, 26 5, 26 17 L29 42 L5 42 Z" fill="url(#r3Brass)" stroke="#6d4815" stroke-width="2"/>
+            <circle cx="17" cy="44" r="3" fill="#5c3b10"/>
             <text x="17" y="62" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ebd08f">IV</text>
           </g>
           <rect class="hit-area" x="342" y="122" width="220" height="292" rx="12"/>
@@ -241,14 +294,13 @@
 
         <!-- Grandfather Regulator Clock (Hotspot) -->
         <g class="hotspot" data-hotspot="regulator_clock" aria-label="Grandfather Regulator Clock">
-          <!-- Tall Wooden Case -->
           <rect x="596" y="126" width="132" height="292" rx="6" fill="#543620" stroke="#24150b" stroke-width="4"/>
           <path d="M588 126 Q662 66 736 126 Z" fill="#6b4425" stroke="#24150b" stroke-width="4"/>
+          <circle cx="662" cy="70" r="8" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="1.5"/>
           <!-- Clock Dial -->
-          <circle cx="662" cy="178" r="42" fill="#b88435" stroke="#4f330d" stroke-width="3"/>
+          <circle cx="662" cy="178" r="42" fill="url(#r3Brass)" stroke="#4f330d" stroke-width="3"/>
           <circle cx="662" cy="178" r="35" fill="#fbf6ec"/>
           ${clockSolved ? `
-            <!-- Hands frozen at 7:15 -->
             <line x1="662" y1="178" x2="651" y2="195" stroke="#1f362b" stroke-width="4" stroke-linecap="round"/>
             <line x1="662" y1="178" x2="688" y2="178" stroke="#934529" stroke-width="3" stroke-linecap="round"/>
           ` : `
@@ -258,8 +310,15 @@
           <circle cx="662" cy="178" r="4" fill="#b88435"/>
 
           <!-- Glass Escapement Window -->
-          <rect x="618" y="236" width="88" height="148" rx="4" fill="#1e2a24" stroke="#b88435" stroke-width="3"/>
+          <rect x="618" y="236" width="88" height="148" rx="4" fill="#1b2620" stroke="url(#r3Brass)" stroke-width="3"/>
+          <line x1="628" y1="248" x2="646" y2="306" stroke="#ffffff" stroke-width="3" opacity="0.16"/>
           ${gearsIn ? `
+            <g transform="translate(662, 240)">
+              <g class="${clockSolved ? 'anim-pendulum' : ''}">
+                <line x1="0" y1="0" x2="0" y2="112" stroke="#d9a756" stroke-width="3"/>
+                <circle cx="0" cy="116" r="14" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="2"/>
+              </g>
+            </g>
             <g transform="translate(652, 286)">
               <g class="${clockSolved ? 'anim-spin' : ''}">
                 <circle cx="0" cy="0" r="22" fill="none" stroke="#d9a756" stroke-width="6" stroke-dasharray="7 5"/>
@@ -286,13 +345,12 @@
           <path d="M766 410 L766 168 Q842 106 918 168 L918 410 Z" fill="#3a4540" stroke="#1e2421" stroke-width="4"/>
           <path d="M780 410 L780 176 Q842 126 904 176 L904 410 Z" fill="${clockSolved ? '#c5e2e8' : '#1b2421'}"/>
           ${clockSolved ? `
-            <!-- Bright sky steps up to dome -->
-            <circle cx="842" cy="236" r="40" fill="#fff0bf" opacity="0.65"/>
+            <circle cx="842" cy="236" r="46" fill="#fff0bf" opacity="0.68" class="anim-glow-pulse"/>
             <path d="M792 406 L810 382 L874 382 L892 406 Z" fill="#b8aa90"/>
             <path d="M806 382 L820 360 L864 360 L878 382 Z" fill="#cbbda4"/>
-            <text x="842" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f362b">ENTER →</text>
+            <path d="M820 360 L832 340 L852 340 L864 360 Z" fill="#dbd0ba"/>
+            <text x="842" y="324" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f362b">ENTER →</text>
           ` : `
-            <!-- Locked wrought-iron bars -->
             <g stroke="#292d2b" stroke-width="6">
               <line x1="802" y1="158" x2="802" y2="410"/>
               <line x1="828" y1="146" x2="828" y2="410"/>
@@ -300,11 +358,13 @@
               <line x1="882" y1="158" x2="882" y2="410"/>
               <line x1="780" y1="276" x2="904" y2="276"/>
             </g>
-            <circle cx="842" cy="276" r="14" fill="#d9a756" stroke="#5b3a12" stroke-width="2"/>
+            <circle cx="842" cy="276" r="14" fill="url(#r3Brass)" stroke="#5b3a12" stroke-width="2"/>
           `}
           <rect class="hit-area" x="760" y="114" width="164" height="302" rx="12"/>
           <circle class="hotspot-pulse-ring" cx="842" cy="276" r="52"/>
         </g>
+
+        <rect width="960" height="540" fill="url(#r3Vignette)" pointer-events="none"/>
       </svg>`;
     },
 
@@ -397,6 +457,7 @@
             if (selected === 'gear_pair') {
               api.removeItem('gear_pair');
               api.setFlag('r3_gears_installed', true);
+              api.play('playGearTurn');
               api.play('playUnlock');
               api.setMessage('You slip the Meshed Gear Pair into the escapement! Click the Regulator again to set the chime time.', 'success');
               return;

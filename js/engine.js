@@ -48,6 +48,8 @@
   let modalDismissHandler = null;
   let initialized = false;
   let messageTimer = null;
+  let newlyAddedItemId = null;
+  let lastPointer = null;
 
   function createFreshState() {
     return {
@@ -187,6 +189,71 @@
     }
   }
 
+  function vibrate(pattern) {
+    try {
+      if (root.navigator && typeof root.navigator.vibrate === 'function') {
+        root.navigator.vibrate(pattern);
+      }
+    } catch (_err) {
+      /* ignore */
+    }
+  }
+
+  function triggerShake(targetEl) {
+    if (!targetEl || !targetEl.classList) return;
+    targetEl.classList.remove('is-shaking');
+    void targetEl.offsetWidth;
+    targetEl.classList.add('is-shaking');
+  }
+
+  function spawnFx(clientX, clientY, kind) {
+    const layer = el('fx-layer');
+    const stage = el('scene-stage');
+    if (!layer || !stage || typeof stage.getBoundingClientRect !== 'function') return;
+    const rect = stage.getBoundingClientRect();
+    let x = rect.width * 0.5;
+    let y = rect.height * 0.45;
+    if (typeof clientX === 'number' && typeof clientY === 'number') {
+      x = Math.max(12, Math.min(rect.width - 12, clientX - rect.left));
+      y = Math.max(12, Math.min(rect.height - 12, clientY - rect.top));
+    }
+
+    const ripple = root.document.createElement('span');
+    ripple.className = 'fx-ripple kind-' + (kind || 'click');
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    layer.appendChild(ripple);
+    setTimeout(function () { if (ripple.parentNode) ripple.parentNode.removeChild(ripple); }, 560);
+
+    if (kind === 'success') {
+      for (let i = 0; i < 6; i++) {
+        const sp = root.document.createElement('span');
+        const ang = (i / 6) * Math.PI * 2 + Math.random() * 0.4;
+        const dist = 26 + Math.random() * 26;
+        sp.className = 'fx-sparkle';
+        sp.style.left = x + 'px';
+        sp.style.top = y + 'px';
+        sp.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        sp.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+        layer.appendChild(sp);
+        setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 660);
+      }
+    }
+  }
+
+  function showHoverPlaque(label) {
+    const plaque = el('hover-plaque');
+    if (!plaque || !label) return;
+    plaque.textContent = label;
+    plaque.classList.add('visible');
+  }
+
+  function hideHoverPlaque() {
+    const plaque = el('hover-plaque');
+    if (!plaque) return;
+    plaque.classList.remove('visible');
+  }
+
   function setMessage(text, kind) {
     state.lastMessage = text;
     state.lastMessageKind = kind || 'info';
@@ -197,6 +264,13 @@
     if (bar && txt) {
       txt.textContent = text;
       bar.className = 'message-bar kind-' + state.lastMessageKind;
+      if (kind === 'error') {
+        triggerShake(bar);
+        vibrate([18, 30, 18]);
+      } else if (kind === 'success' && lastPointer) {
+        spawnFx(lastPointer.x, lastPointer.y, 'success');
+        vibrate(14);
+      }
       if (messageTimer) clearTimeout(messageTimer);
       messageTimer = null;
     }
@@ -209,9 +283,13 @@
   function addItem(id, silent) {
     if (hasItem(id)) return false;
     state.inventory.push(id);
+    newlyAddedItemId = id;
     if (!silent) playSfx('playPickup');
     saveState();
     renderInventory();
+    setTimeout(function () {
+      if (newlyAddedItemId === id) newlyAddedItemId = null;
+    }, 600);
     return true;
   }
 
@@ -281,15 +359,23 @@
     state.selectedItem = null;
     saveState();
 
-    if (!silent) playSfx('playClick');
+    if (!silent) playSfx('playDoorCreak');
+    playSfx('setRoomAmbience', roomId);
+    hideHoverPlaque();
 
     const overlay = el('room-transition-overlay');
+    const canvas = el('scene-canvas');
     if (overlay) {
       overlay.classList.add('active');
       setTimeout(function () {
         renderAll();
+        if (canvas) {
+          canvas.classList.remove('entering');
+          void canvas.offsetWidth;
+          canvas.classList.add('entering');
+        }
         overlay.classList.remove('active');
-      }, 140);
+      }, 150);
     } else {
       renderAll();
     }
@@ -626,7 +712,7 @@
 
   /* Inspection Modal */
   function openInspectModal(opts) {
-    playSfx('playClick');
+    playSfx('playPaper');
     if (opts.journal) addJournal(opts.journal);
     let html = '';
     if (opts.svg) {
@@ -661,7 +747,7 @@
 
   /* Journal Modal */
   function openJournalModal() {
-    playSfx('playClick');
+    playSfx('playPaper');
     state.unreadJournal = false;
     saveState();
     renderHud();
@@ -848,6 +934,8 @@
         }, 380);
       } else {
         playSfx('playError');
+        triggerShake(el('modal-dialog'));
+        vibrate([18, 30, 18]);
         if (fb) {
           fb.hidden = false;
           fb.className = 'inline-feedback error';
@@ -880,7 +968,7 @@
       btn.addEventListener('click', function () {
         const idx = Number(btn.getAttribute('data-dial-up'));
         digits[idx] = (digits[idx] + 1) % 10;
-        playSfx('playClick');
+        playSfx('playGearTurn');
         syncInputs();
       });
     });
@@ -889,7 +977,7 @@
       btn.addEventListener('click', function () {
         const idx = Number(btn.getAttribute('data-dial-down'));
         digits[idx] = (digits[idx] + 9) % 10;
-        playSfx('playClick');
+        playSfx('playGearTurn');
         syncInputs();
       });
     });
@@ -901,7 +989,7 @@
         if (cleaned.length > 0) {
           digits[idx] = Number(cleaned[cleaned.length - 1]);
           inp.value = String(digits[idx]);
-          playSfx('playClick');
+          playSfx('playGearTurn');
           const nextInp = bodyEl.querySelector('[data-dial-input="' + (idx + 1) + '"]');
           if (nextInp) nextInp.focus();
         } else {
@@ -957,6 +1045,8 @@
         }, 420);
       } else {
         playSfx('playError');
+        triggerShake(el('modal-dialog'));
+        vibrate([18, 30, 18]);
         if (fb) {
           fb.hidden = false;
           fb.className = 'inline-feedback error';
@@ -987,7 +1077,7 @@
       btn.addEventListener('click', function () {
         const i = Number(btn.getAttribute('data-sym-up'));
         indices[i] = (indices[i] + symbols.length - 1) % symbols.length;
-        playSfx('playClick');
+        playSfx('playGearTurn');
         refreshFace(i);
       });
     });
@@ -996,7 +1086,7 @@
       btn.addEventListener('click', function () {
         const i = Number(btn.getAttribute('data-sym-down'));
         indices[i] = (indices[i] + 1) % symbols.length;
-        playSfx('playClick');
+        playSfx('playGearTurn');
         refreshFace(i);
       });
     });
@@ -1096,7 +1186,11 @@
               renderAll();
             }, 680);
           } else {
-            setTimeout(function () { playSfx('playError'); }, 200);
+            setTimeout(function () {
+              playSfx('playError');
+              triggerShake(el('modal-dialog'));
+              vibrate([18, 30, 18]);
+            }, 200);
             if (fb) {
               fb.hidden = false;
               fb.className = 'inline-feedback error';
@@ -1198,6 +1292,8 @@
         }, 720);
       } else {
         playSfx('playError');
+        triggerShake(el('modal-dialog'));
+        vibrate([18, 30, 18]);
         if (fb) {
           fb.hidden = false;
           fb.className = 'inline-feedback error';
@@ -1223,7 +1319,7 @@
       b.addEventListener('click', function () {
         const delta = Number(b.getAttribute('data-hr'));
         hour = ((hour - 1 + delta + 12) % 12) + 1;
-        playSfx('playClick');
+        playSfx('playGearTurn');
         updateClockView();
       });
     });
@@ -1231,7 +1327,7 @@
     bodyEl.querySelectorAll('[data-min]').forEach(function (b) {
       b.addEventListener('click', function () {
         minute = Number(b.getAttribute('data-min'));
-        playSfx('playClick');
+        playSfx('playGearTurn');
         updateClockView();
       });
     });
@@ -1392,7 +1488,7 @@
           if (solved) return;
           const key = node.getAttribute('data-mirror');
           mirrors[key] = mirrors[key] === '/' ? '\\' : '/';
-          playSfx('playClick');
+          playSfx('playPrismBeam');
           const res = buildMirrorSvg();
           wrap.innerHTML = res.svg;
           if (res.hitReceiver) {
@@ -1426,13 +1522,16 @@
     bindMirrors();
   }
 
-  /* Rendering */
   function renderHud() {
     if (!hasDOM()) return;
+    const levels = getLevels();
     const level = getLevelById(state.currentRoom);
+    if (root.document && root.document.body) {
+      root.document.body.setAttribute('data-room', String(state.currentRoom));
+    }
     const roomLabel = el('room-label');
     if (roomLabel && level) {
-      roomLabel.textContent = 'Room ' + level.id + ' of 5 — ' + level.title;
+      roomLabel.textContent = 'Room ' + level.id + ' of ' + levels.length + ' — ' + level.title;
     }
 
     const objEl = el('objective-text');
@@ -1443,12 +1542,28 @@
 
     const prog = el('room-progress');
     if (prog) {
-      prog.innerHTML = getLevels().map(function (lvl) {
+      prog.innerHTML = levels.map(function (lvl) {
         const cls = ['room-pip'];
         if (state.unlockedRooms.indexOf(lvl.id) !== -1) cls.push('unlocked');
         if (state.currentRoom === lvl.id) cls.push('current');
         return '<span class="' + cls.join(' ') + '" title="Room ' + lvl.id + ': ' + escapeHtml(lvl.title) + '"></span>';
       }).join('');
+    }
+
+    /* Quick-nav adjacent unlocked room edge buttons */
+    const prevBtn = el('btn-prev-room');
+    const prevLbl = el('prev-room-label');
+    const nextBtn = el('btn-next-room');
+    const nextLbl = el('next-room-label');
+    const hasPrev = state.currentRoom > 1 && state.unlockedRooms.indexOf(state.currentRoom - 1) !== -1;
+    const hasNext = state.currentRoom < levels.length && state.unlockedRooms.indexOf(state.currentRoom + 1) !== -1;
+    if (prevBtn) {
+      prevBtn.hidden = !hasPrev;
+      if (hasPrev && prevLbl) prevLbl.textContent = 'Room ' + (state.currentRoom - 1);
+    }
+    if (nextBtn) {
+      nextBtn.hidden = !hasNext;
+      if (hasNext && nextLbl) nextLbl.textContent = 'Room ' + (state.currentRoom + 1);
     }
 
     const badge = el('journal-badge');
@@ -1472,6 +1587,7 @@
     const level = getLevelById(state.currentRoom);
     if (!canvas || !level) return;
 
+    hideHoverPlaque();
     if (stage) {
       stage.classList.toggle('hotspots-highlighted', state.highlightHotspots);
     }
@@ -1479,16 +1595,36 @@
     canvas.innerHTML = level.renderSvg(state);
     canvas.querySelectorAll('.hotspot').forEach(function (node) {
       const hsId = node.getAttribute('data-hotspot');
+      const label = node.getAttribute('aria-label') || '';
       node.setAttribute('role', 'button');
       node.setAttribute('tabindex', '0');
-      node.addEventListener('click', function () {
+
+      node.addEventListener('pointerenter', function (ev) {
+        if (ev.pointerType === 'touch') return;
+        showHoverPlaque(label);
+        playSfx('playHover');
+      });
+      node.addEventListener('pointerleave', function () {
+        hideHoverPlaque();
+      });
+      node.addEventListener('focus', function () {
+        showHoverPlaque(label);
+      });
+      node.addEventListener('blur', function () {
+        hideHoverPlaque();
+      });
+
+      node.addEventListener('click', function (ev) {
         playSfx('unlock');
+        lastPointer = { x: ev.clientX, y: ev.clientY };
+        spawnFx(ev.clientX, ev.clientY, 'click');
         clickHotspot(hsId);
       });
       node.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter' || ev.key === ' ') {
           ev.preventDefault();
           playSfx('unlock');
+          lastPointer = null;
           clickHotspot(hsId);
         }
       });
@@ -1523,7 +1659,9 @@
       const item = getItem(id);
       if (!item) return;
       const slot = root.document.createElement('div');
-      slot.className = 'inv-slot' + (state.selectedItem === id ? ' selected' : '');
+      slot.className = 'inv-slot' +
+        (state.selectedItem === id ? ' selected' : '') +
+        (newlyAddedItemId === id ? ' is-new' : '');
       slot.setAttribute('role', 'listitem');
       slot.setAttribute('tabindex', '0');
       slot.setAttribute('data-item-id', id);
@@ -1585,15 +1723,23 @@
     state.muted = !state.muted;
     saveState();
     if (root.GameAudio) root.GameAudio.setMuted(state.muted);
-    if (!state.muted) playSfx('playClick');
+    if (!state.muted) {
+      playSfx('setRoomAmbience', state.currentRoom);
+      playSfx('playClick');
+    }
     renderHud();
   }
 
   function resetGame() {
     state = createFreshState();
+    newlyAddedItemId = null;
+    lastPointer = null;
     safeClearStorage();
     saveState();
-    if (root.GameAudio) root.GameAudio.setMuted(state.muted);
+    if (root.GameAudio) {
+      root.GameAudio.setMuted(state.muted);
+      root.GameAudio.setRoomAmbience(1);
+    }
     renderAll();
     playSfx('playClick');
   }
@@ -1611,6 +1757,12 @@
     on('btn-hotspots', 'click', toggleHotspots);
     on('btn-sound', 'click', toggleSound);
     on('btn-reset', 'click', openResetModal);
+    on('btn-prev-room', 'click', function () {
+      if (state.currentRoom > 1) goToRoom(state.currentRoom - 1);
+    });
+    on('btn-next-room', 'click', function () {
+      goToRoom(state.currentRoom + 1);
+    });
     on('btn-cancel-select', 'click', function () { selectItem(null); });
     on('message-dismiss', 'click', function () {
       const bar = el('message-bar');
@@ -1626,6 +1778,7 @@
     }
 
     root.document.addEventListener('pointerdown', function () {
+      playSfx('setRoomAmbience', state.currentRoom);
       playSfx('unlock');
     }, { once: true });
 

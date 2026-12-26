@@ -1,503 +1,747 @@
-/* Room 3: The Horology Workshop (Bell Sequence + Gear Combination + Clock Time Deduction) */
+/* Room 3: The Horology Workshop (v3 Multi-View, Enclosed Chimes, Watch Mirror, 5-Peg Gear Train, Zero Spoilers) */
 (function (root) {
   'use strict';
 
   root.GAME_ITEMS = root.GAME_ITEMS || {};
-  root.GAME_RECIPES = root.GAME_RECIPES || [];
   root.GAME_LEVELS = root.GAME_LEVELS || [];
   root.GAME_HINTS = root.GAME_HINTS || [];
 
+  root.GAME_ITEMS.drive_cog = {
+    id: 'drive_cog', name: 'Medium Drive Cog',
+    description: 'A sturdy milled brass intermediate gear recovered beneath the wainscot plate.',
+    iconInner: '<circle cx="24" cy="24" r="13" fill="#cfa052" stroke="#5c3b10" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="#23382d"/><g fill="#cfa052"><rect x="21" y="6" width="6" height="6" rx="1"/><rect x="21" y="36" width="6" height="6" rx="1"/><rect x="6" y="21" width="6" height="6" rx="1"/><rect x="36" y="21" width="6" height="6" rx="1"/></g>'
+  };
   root.GAME_ITEMS.large_cog = {
-    id: 'large_cog',
-    name: 'Large Brass Cog',
-    description: 'A heavy master cog recovered from beneath the chime tuning rack.',
-    hintNote: 'Combine it with the Small Brass Cog from Room 2.',
-    iconInner:
-      '<circle cx="24" cy="24" r="14" fill="#d9a756" stroke="#6d4815" stroke-width="2"/>' +
-      '<circle cx="24" cy="24" r="6" fill="#23382d"/>' +
-      '<g fill="#d9a756" stroke="#6d4815" stroke-width="1">' +
-      '<rect x="21" y="5" width="6" height="7" rx="1"/>' +
-      '<rect x="21" y="36" width="6" height="7" rx="1"/>' +
-      '<rect x="5" y="21" width="7" height="6" rx="1"/>' +
-      '<rect x="36" y="21" width="7" height="6" rx="1"/>' +
-      '</g>'
+    id: 'large_cog', name: 'Large Brass Cog',
+    description: 'A heavy broad-toothed brass wheel cushioned inside the chime rack drawer.',
+    iconInner: '<circle cx="24" cy="24" r="16" fill="#d9a756" stroke="#5c3b10" stroke-width="2"/><circle cx="24" cy="24" r="6" fill="#23382d"/><g fill="#d9a756"><rect x="21" y="3" width="6" height="6" rx="1"/><rect x="21" y="39" width="6" height="6" rx="1"/><rect x="3" y="21" width="6" height="6" rx="1"/><rect x="39" y="21" width="6" height="6" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/><rect x="34" y="34" width="5" height="5" rx="1"/><rect x="34" y="9" width="5" height="5" rx="1"/><rect x="9" y="34" width="5" height="5" rx="1"/></g>'
   };
-
-  root.GAME_ITEMS.gear_pair = {
-    id: 'gear_pair',
-    name: 'Meshed Gear Pair',
-    description: 'The small and large brass cogs lock together seamlessly, ready to turn the Regulator Clock.',
-    hintNote: 'Install this inside the Grandfather Regulator Clock.',
-    iconInner:
-      '<circle cx="17" cy="28" r="10" fill="#d9a756" stroke="#6d4815" stroke-width="2"/>' +
-      '<circle cx="17" cy="28" r="3.5" fill="#23382d"/>' +
-      '<circle cx="32" cy="17" r="7.5" fill="#ebd08f" stroke="#6d4815" stroke-width="2"/>' +
-      '<circle cx="32" cy="17" r="2.8" fill="#23382d"/>'
-  };
-
   root.GAME_ITEMS.amber_prism = {
-    id: 'amber_prism',
-    name: 'Amber Prism',
-    description: 'A warm honey-tinted triangular crystal cut to focus a sunbeam.',
-    hintNote: 'Keep this safe for the Sun Projector in the Observatory.',
-    iconInner:
-      '<polygon points="24,8 40,36 8,36" fill="#f2b84b" stroke="#7d5318" stroke-width="2.2" stroke-linejoin="round"/>' +
-      '<polygon points="24,13 33,33 24,33" fill="#ffe69e" opacity="0.72"/>'
+    id: 'amber_prism', name: 'Amber Prism',
+    description: 'A cut triangular glass prism that warms white sunlight into a clear golden beam.',
+    iconInner: '<polygon points="24,8 40,36 8,36" fill="#f2d57c" stroke="#8f6422" stroke-width="2" stroke-linejoin="round"/><polygon points="24,8 30,36 18,36" fill="#fff7d6" opacity="0.58"/>'
   };
-
-  root.GAME_RECIPES.push({
-    ingredients: ['small_cog', 'large_cog'],
-    result: 'gear_pair',
-    flag: 'r3_gears_combined',
-    message: 'The two brass cogs snap together into a perfectly balanced Meshed Gear Pair!'
-  });
 
   root.GAME_HINTS.push(
     {
-      id: 'h3_blueprint',
-      roomId: 3,
-      title: 'Inspect the Regulator Blueprint',
+      id: 'h3_drive_cog', roomId: 3, title: 'Search Below the Wainscot',
       prereqsMet: function () { return true; },
-      isSolved: function (s) { return Boolean(s.flags.r3_blueprint_read); },
+      isSolved: function (s) { return Boolean(s.flags.r3_got_drive_cog); },
       tiers: [
-        'A drafting blueprint is spread across the walnut workbench.',
-        'It explains how to unlock the tuning rack drawer and shows Autumn\'s emblem.',
-        'Click the blueprint on the left workbench to read it and save it to your Clue Journal.'
+        'Use the bottom camera arrow to inspect the floor and lower wainscot plate.',
+        'Two slotted brass screws secure the loose panel. Bring the Watchmaker Driver from Room 2.',
+        'Look Down → use Watchmaker Driver on both screws → open the wainscot plate → pick up the Medium Drive Cog.'
       ]
     },
     {
-      id: 'h3_chime_rack',
-      roomId: 3,
-      title: 'Solve the 4-Bell Chime Rack',
+      id: 'h3_chime_rack', roomId: 3, title: 'Open the Enclosed Chime Drawer',
       prereqsMet: function () { return true; },
-      isSolved: function (s) { return Boolean(s.flags.r3_chime_solved); },
+      isSolved: function (s) { return Boolean(s.flags.r3_got_large_cog); },
       tiers: [
-        'Four hanging brass bells on the tuning rack are all different sizes.',
-        'Ring them from smallest (highest pitch) to largest (deepest pitch).',
-        'Tap the bells in exact order: II → IV → I → III to open the secret drawer and collect the Large Brass Cog.'
+        'The four oak chime housings answer a 4-note melody encoded in Room 1.',
+        'Recall the Brass Wren cylinder pattern (2–4–1–3) from lowest pitch (1 bar) to highest pitch (4 bars).',
+        'In the Chime Rack close-up, strike boxes IV → III → II → I, then take the Large Brass Cog from the velvet drawer.'
       ]
     },
     {
-      id: 'h3_combine_gears',
-      roomId: 3,
-      title: 'Mesh Both Brass Cogs',
-      prereqsMet: function (s) { return Boolean(s.flags.r3_chime_solved) && s.inventory.indexOf('small_cog') !== -1; },
-      isSolved: function (s) { return Boolean(s.flags.r3_gears_combined); },
-      tiers: [
-        'You are carrying two brass cogs — one from the Potting Gallery and one from the chime rack.',
-        'Combine them together inside your satchel.',
-        'Click the Small Brass Cog and then click the Large Brass Cog to form the Meshed Gear Pair.'
-      ]
-    },
-    {
-      id: 'h3_install_gears',
-      roomId: 3,
-      title: 'Repair the Grandfather Regulator',
-      prereqsMet: function (s) { return Boolean(s.flags.r3_gears_combined); },
+      id: 'h3_gears', roomId: 3, title: 'Bridge the Regulator Gear Train',
+      prereqsMet: function (s) { return Boolean(s.flags.r3_got_drive_cog && s.flags.r3_got_large_cog && s.flags.r2_got_small_cog); },
       isSolved: function (s) { return Boolean(s.flags.r3_gears_installed); },
       tiers: [
-        'The tall Grandfather Regulator Clock has an empty space visible through its glass escapement.',
-        'Place your Meshed Gear Pair inside the clock cabinet.',
-        'Select the Meshed Gear Pair in your satchel, then click the Grandfather Regulator Clock.'
+        'Open the Grandfather Regulator close-up and tap the lower glass escapement bay.',
+        'The cyanotype blueprint shows the gears tapering from largest on the Drive side to smallest by the Chime side.',
+        'Place Large Cog on Peg 1, Drive Cog on Peg 2, and Small Cog on Peg 3.'
       ]
     },
     {
-      id: 'h3_set_clock',
-      roomId: 3,
-      title: 'Strike the Observatory Chime',
+      id: 'h3_watch_clock', roomId: 3, title: 'Set the Grandfather Regulator',
       prereqsMet: function (s) { return Boolean(s.flags.r3_gears_installed); },
-      isSolved: function (s) { return s.unlockedRooms.indexOf(4) !== -1; },
+      isSolved: function (s) { return Boolean(s.flags.r3_clock_solved); },
       tiers: [
-        'Check the brass pocket watch hanging beside the workbench for the base time.',
-        'Add 5 hours and 30 minutes to 1:45, as engraved on the back of the watch.',
-        '1:45 + 5 hours 30 minutes = 7:15. Click the Regulator Clock, set it to 7:15, and press Strike Chime!'
+        'Inspect the Pocket Watch close-up closely—both its front face and its engraved underside.',
+        'Flip the watch over and unscrew the dust cover with the Watchmaker Driver to see the 12–6 mirror rule.',
+        'Mirror the analog watch time (4:45) vertically across 12–6 to get 7:15, then set the Regulator dial to 7:15.'
+      ]
+    },
+    {
+      id: 'h3_prism', roomId: 3, title: 'Take the Amber Prism',
+      prereqsMet: function (s) { return Boolean(s.flags.r3_clock_solved); },
+      isSolved: function (s) { return Boolean(s.flags.r3_got_prism); },
+      tiers: [
+        'Something fell into the lower weight compartment of the Grandfather Regulator.',
+        'Revisit the Regulator close-up and inspect beneath the swinging brass pendulum.',
+        'Click the Amber Prism inside the open weight bay to add it to your satchel, then step through the spiral gate to Room 4.'
       ]
     }
   );
 
+  function defs() {
+    return `<defs>
+      <linearGradient id="r3Wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2017"/><stop offset="60%" stop-color="#3f2d1f"/><stop offset="100%" stop-color="#281c13"/></linearGradient>
+      <linearGradient id="r3Wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6b4728"/><stop offset="55%" stop-color="#4e321a"/><stop offset="100%" stop-color="#331f0f"/></linearGradient>
+      <linearGradient id="r3Brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2d694"/><stop offset="50%" stop-color="#c9933c"/><stop offset="100%" stop-color="#7d5318"/></linearGradient>
+      <radialGradient id="r3Sconce" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffdfa0" stop-opacity="0.52"/><stop offset="100%" stop-color="#ffdfa0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="r3Vig" cx="50%" cy="48%" r="74%"><stop offset="54%" stop-color="#120c08" stop-opacity="0"/><stop offset="100%" stop-color="#120c08" stop-opacity="0.55"/></radialGradient>
+    </defs>`;
+  }
+
+  function gearShape(r, teeth, color) {
+    let rects = '';
+    for (let i = 0; i < teeth; i++) {
+      const a = (i * 360) / teeth;
+      rects += `<rect x="-4" y="${-r - 5}" width="8" height="10" rx="1.5" fill="${color}" transform="rotate(${a})"/>`;
+    }
+    return `${rects}<circle r="${r}" fill="${color}" stroke="#52350f" stroke-width="2"/><circle r="${Math.max(4, r * 0.34)}" fill="#231911" stroke="#ebd08f" stroke-width="1.5"/>`;
+  }
+
   root.GAME_LEVELS.push({
     id: 3,
     title: 'The Horology Workshop',
-    mapNote: 'Chime bells, pocket watch & Grandfather Regulator',
-    enterMessage: 'Brass pendulums tick softly in the workshop. Inspect the workbench blueprint and the hanging pocket watch.',
+    mood: 'Brass gears waiting in walnut silence',
+    mapNote: 'Rafters frieze, wainscot plate, pocket watch, chimes & regulator',
+    defaultView: 'main',
+    enterMessage: 'Warm walnut paneling smells of cedar oil, beeswax, and old brass.',
 
-    getObjective: function (state) {
-      if (state.unlockedRooms.indexOf(4) !== -1) {
-        return 'The spiral gate is open! Click it to ascend to Room 4: The Glass Dome Observatory.';
-      }
-      if (state.flags.r3_gears_installed) {
-        return 'Set the Grandfather Regulator Clock to the Observatory Chime time.';
-      }
-      if (state.flags.r3_gears_combined) {
-        return 'Install the Meshed Gear Pair inside the Grandfather Regulator Clock.';
-      }
-      return 'Open the Chime Rack drawer, combine both brass cogs, and restart the Regulator Clock.';
-    },
+    views: {
+      /* === MAIN WORKSHOP === */
+      main: {
+        label: 'Horology Workshop',
+        exits: { up: 'rafters_frieze', down: 'floor_panel' },
+        renderSvg: function (state) {
+          const f = state.flags;
+          const chimeOpen = Boolean(f.r3_chime_solved);
+          const gearsIn = Boolean(f.r3_gears_installed);
+          const clockDone = Boolean(f.r3_clock_solved);
+          const gotLarge = Boolean(f.r3_got_large_cog);
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Horology Workshop Main">
+            ${defs()}
+            <rect width="960" height="412" fill="url(#r3Wall)"/>
+            <!-- Wainscot Panelling -->
+            <rect y="286" width="960" height="126" fill="#2b1e14" stroke="#18100a" stroke-width="2"/>
+            <g fill="none" stroke="#4f3724" stroke-width="2" opacity="0.65">
+              <rect x="28" y="302" width="128" height="92" rx="4"/><rect x="176" y="302" width="128" height="92" rx="4"/>
+              <rect x="650" y="302" width="128" height="92" rx="4"/>
+            </g>
+            <!-- Parquet Floor -->
+            <rect y="412" width="960" height="128" fill="#4f3622"/>
+            <g stroke="#2a1b10" stroke-width="1.5" opacity="0.55">
+              <line x1="0" y1="446" x2="960" y2="446"/><line x1="0" y1="486" x2="960" y2="486"/>
+              <line x1="120" y1="412" x2="40" y2="540"/><line x1="340" y1="412" x2="290" y2="540"/>
+              <line x1="560" y1="412" x2="590" y2="540"/><line x1="780" y1="412" x2="860" y2="540"/>
+            </g>
+            <rect y="412" width="960" height="14" fill="#120c08" opacity="0.34"/>
+            <!-- Wall Sconce Glow -->
+            <circle cx="192" cy="118" r="108" fill="url(#r3Sconce)" pointer-events="none"/>
+            <circle cx="752" cy="118" r="96" fill="url(#r3Sconce)" pointer-events="none"/>
+            <g pointer-events="none">
+              <rect x="184" y="122" width="16" height="24" rx="3" fill="url(#r3Brass)"/>
+              <ellipse cx="192" cy="110" rx="10" ry="15" fill="#fff0bc" opacity="0.88" class="anim-flicker"/>
+            </g>
 
-    renderSvg: function (state) {
-      const f = state.flags;
-      const gearsIn = Boolean(f.r3_gears_installed);
-      const clockSolved = state.unlockedRooms.indexOf(4) !== -1;
-      const chimeSolved = Boolean(f.r3_chime_solved);
+            <!-- Cyanotype Blueprint -->
+            <g class="hotspot" data-hotspot="workshop_blueprint" aria-label="Cyanotype blueprint">
+              <rect x="34" y="96" width="128" height="162" rx="5" fill="#23486e" stroke="#6f94b8" stroke-width="4"/>
+              <rect x="44" y="106" width="108" height="142" fill="none" stroke="#c8e2f8" stroke-width="1.2" opacity="0.72"/>
+              <circle cx="72" cy="162" r="18" fill="none" stroke="#d8ecff" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="102" cy="162" r="13" fill="none" stroke="#d8ecff" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <circle cx="126" cy="162" r="9" fill="none" stroke="#d8ecff" stroke-width="1.8"/>
+              <line x1="56" y1="210" x2="140" y2="210" stroke="#c8e2f8" stroke-width="1.4"/>
+              <rect x="64" y="218" width="14" height="18" fill="none" stroke="#d8ecff" stroke-width="1.2"/>
+              <rect x="84" y="218" width="14" height="18" fill="none" stroke="#d8ecff" stroke-width="1.2"/>
+              <rect x="104" y="218" width="14" height="18" fill="none" stroke="#d8ecff" stroke-width="1.2"/>
+              <rect x="124" y="218" width="14" height="18" fill="none" stroke="#d8ecff" stroke-width="1.2"/>
+              <circle cx="48" cy="108" r="4" fill="#d9a756"/><circle cx="148" cy="108" r="4" fill="#d9a756"/>
+              <rect class="hit-area" x="28" y="90" width="140" height="174" rx="8"/>
+              <circle class="hotspot-pulse-ring" cx="98" cy="177" r="52"/>
+            </g>
 
-      return `
-      <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="The Horology Workshop">
-        <defs>
-          <linearGradient id="r3Wall" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#453022"/>
-            <stop offset="60%" stop-color="#312117"/>
-            <stop offset="100%" stop-color="#1e140e"/>
-          </linearGradient>
-          <linearGradient id="r3Floor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#664830"/>
-            <stop offset="100%" stop-color="#332215"/>
-          </linearGradient>
-          <linearGradient id="r3Brass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f5d996"/>
-            <stop offset="50%" stop-color="#cc943b"/>
-            <stop offset="100%" stop-color="#784f15"/>
-          </linearGradient>
-          <linearGradient id="r3Sunbeam" x1="0" y1="0" x2="0.8" y2="1">
-            <stop offset="0%" stop-color="#ffe7a6" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="#ffe7a6" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="r3Vignette" cx="50%" cy="46%" r="72%">
-            <stop offset="52%" stop-color="#120b06" stop-opacity="0"/>
-            <stop offset="100%" stop-color="#120b06" stop-opacity="0.52"/>
-          </radialGradient>
-        </defs>
-
-        <rect width="960" height="408" fill="url(#r3Wall)"/>
-        <g stroke="#593f2e" stroke-width="2" opacity="0.4">
-          <line x1="120" y1="0" x2="120" y2="408"/>
-          <line x1="240" y1="0" x2="240" y2="408"/>
-          <line x1="360" y1="0" x2="360" y2="408"/>
-          <line x1="480" y1="0" x2="480" y2="408"/>
-          <line x1="600" y1="0" x2="600" y2="408"/>
-          <line x1="720" y1="0" x2="720" y2="408"/>
-        </g>
-
-        <!-- High Warm Workshop Window & Sunbeam -->
-        <rect x="64" y="42" width="166" height="98" rx="6" fill="#eed69d" opacity="0.88" stroke="url(#r3Brass)" stroke-width="5"/>
-        <line x1="147" y1="42" x2="147" y2="140" stroke="#8f6422" stroke-width="4"/>
-        <line x1="64" y1="91" x2="230" y2="91" stroke="#8f6422" stroke-width="4"/>
-        <polygon points="68,140 228,140 340,420 24,420" fill="url(#r3Sunbeam)" pointer-events="none"/>
-
-        <!-- Background Craftsman Shelf -->
-        <g pointer-events="none" opacity="0.88">
-          <rect x="34" y="218" width="212" height="10" rx="2" fill="#6e482b" stroke="#2c1c12" stroke-width="1.5"/>
-          <circle cx="72" cy="202" r="14" fill="none" stroke="#c9933c" stroke-width="4" stroke-dasharray="5 3"/>
-          <rect x="108" y="192" width="22" height="26" rx="4" fill="#825e42" stroke="#3b2618" stroke-width="1.5"/>
-          <rect x="114" y="186" width="10" height="6" rx="2" fill="#c9933c"/>
-          <circle cx="170" cy="200" r="16" fill="#523724" stroke="#b88435" stroke-width="2.5"/>
-          <circle cx="170" cy="200" r="11" fill="#f5ebd5"/>
-          <line x1="170" y1="200" x2="170" y2="192" stroke="#241c15" stroke-width="2"/>
-        </g>
-
-        <!-- Floating Warm Dust Motes -->
-        <g pointer-events="none" fill="#ffecb8">
-          <g transform="translate(110, 175)"><g class="anim-mote" style="animation-delay:0.2s"><circle r="2"/></g></g>
-          <g transform="translate(182, 232)"><g class="anim-mote-alt" style="animation-delay:1.4s"><circle r="2.2"/></g></g>
-          <g transform="translate(262, 286)"><g class="anim-mote" style="animation-delay:2.6s"><circle r="1.8"/></g></g>
-        </g>
-
-        <!-- Plank Floor -->
-        <rect y="408" width="960" height="132" fill="url(#r3Floor)"/>
-        <rect y="408" width="960" height="16" fill="#140c07" opacity="0.3"/>
-        <g stroke="#291a10" stroke-width="1.6" opacity="0.45">
-          <line x1="0" y1="444" x2="960" y2="444"/>
-          <line x1="0" y1="484" x2="960" y2="484"/>
-          <line x1="180" y1="408" x2="140" y2="540"/>
-          <line x1="420" y1="408" x2="405" y2="540"/>
-          <line x1="680" y1="408" x2="700" y2="540"/>
-        </g>
-        <line x1="0" y1="408" x2="960" y2="408" stroke="#1f140d" stroke-width="5"/>
-
-        <!-- Contact Shadows -->
-        <g fill="rgba(12,7,3,0.36)" pointer-events="none">
-          <ellipse cx="170" cy="436" rx="142" ry="12"/>
-          <ellipse cx="451" cy="414" rx="112" ry="10"/>
-          <ellipse cx="662" cy="422" rx="74" ry="10"/>
-        </g>
-
-        <!-- Hanging Pocket Watch Hook (Hotspot) -->
-        <g class="hotspot" data-hotspot="pocket_watch_hook" aria-label="Hanging brass pocket watch">
-          <rect x="268" y="138" width="52" height="106" rx="8" fill="#5e2420" stroke="#c9933c" stroke-width="3"/>
-          <rect x="274" y="144" width="40" height="94" rx="5" fill="#702b26" opacity="0.8"/>
-          <circle cx="294" cy="158" r="5" fill="url(#r3Brass)"/>
-          <path d="M294 158 L294 178" stroke="#d9a756" stroke-width="2.5"/>
-          <circle cx="294" cy="204" r="24" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="3"/>
-          <circle cx="294" cy="204" r="19" fill="#fbf6ec"/>
-          <line x1="294" y1="204" x2="303" y2="195" stroke="#1f362b" stroke-width="2.8" stroke-linecap="round"/>
-          <line x1="294" y1="204" x2="278" y2="204" stroke="#934529" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="294" cy="204" r="2.2" fill="#241c15"/>
-          <rect class="hit-area" x="260" y="132" width="68" height="118" rx="12"/>
-          <circle class="hotspot-pulse-ring" cx="294" cy="196" r="36"/>
-        </g>
-
-        <!-- Walnut Workbench & Regulator Blueprint (Hotspot) -->
-        <g class="hotspot" data-hotspot="blueprint_desk" aria-label="Regulator blueprint on workbench">
-          <rect x="26" y="300" width="288" height="22" rx="4" fill="#825632" stroke="#2c1c12" stroke-width="3"/>
-          <rect x="32" y="303" width="276" height="4" fill="#ad784c" opacity="0.45"/>
-          <rect x="44" y="322" width="18" height="112" fill="#52351f"/>
-          <rect x="278" y="322" width="18" height="112" fill="#52351f"/>
-          <!-- Cyanotype Blueprint -->
-          <polygon points="62,300 248,300 232,262 82,262" fill="#325866" stroke="#e3d2b3" stroke-width="2"/>
-          <circle cx="155" cy="281" r="11" fill="none" stroke="#dcebf0" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <line x1="94" y1="274" x2="128" y2="274" stroke="#dcebf0" stroke-width="1.5"/>
-          <line x1="184" y1="286" x2="218" y2="286" stroke="#dcebf0" stroke-width="1.5"/>
-          <!-- Brass Magnifying Glass -->
-          <line x1="280" y1="298" x2="296" y2="306" stroke="#52351f" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="272" cy="292" r="11" fill="#b7d8e0" opacity="0.72" stroke="url(#r3Brass)" stroke-width="3"/>
-          <rect class="hit-area" x="24" y="250" width="290" height="120" rx="10"/>
-          <circle class="hotspot-pulse-ring" cx="156" cy="286" r="46"/>
-        </g>
-
-        <!-- Chime Tuning Rack with 4 Cast-Bronze Bells (Hotspot) -->
-        <g class="hotspot" data-hotspot="chime_rack" aria-label="Four-bell chime tuning rack">
-          <rect x="348" y="128" width="206" height="12" rx="4" fill="#825632" stroke="#2d1a0d" stroke-width="2.5"/>
-          <rect x="356" y="140" width="10" height="156" fill="#5d3a1f"/>
-          <rect x="536" y="140" width="10" height="156" fill="#5d3a1f"/>
-          <rect x="346" y="290" width="210" height="120" rx="5" fill="#6b4425" stroke="#2d1a0d" stroke-width="3"/>
-          <rect x="366" y="${chimeSolved ? 326 : 312}" width="170" height="36" rx="4" fill="${chimeSolved ? '#8f6038' : '#58371e'}" stroke="#b88435" stroke-width="2"/>
-          <circle cx="451" cy="${chimeSolved ? 344 : 330}" r="5.5" fill="url(#r3Brass)"/>
-
-          <!-- Bell I: Med-Large -->
-          <g transform="translate(372, 140)">
-            <path d="M8 20 C8 6, 30 6, 30 20 L34 52 L4 52 Z" fill="url(#r3Brass)" stroke="#6d4815" stroke-width="2"/>
-            <path d="M12 22 C12 14, 18 12, 18 12" stroke="#fff2c2" stroke-width="2.2" fill="none" opacity="0.65" stroke-linecap="round"/>
-            <circle cx="19" cy="54" r="3.5" fill="#5c3b10"/>
-            <text x="19" y="72" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ebd08f">I</text>
-          </g>
-          <!-- Bell II: Smallest -->
-          <g transform="translate(418, 140)">
-            <path d="M10 14 C10 4, 24 4, 24 14 L27 32 L7 32 Z" fill="url(#r3Brass)" stroke="#6d4815" stroke-width="2"/>
-            <circle cx="17" cy="34" r="2.8" fill="#5c3b10"/>
-            <text x="17" y="52" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ebd08f">II</text>
-          </g>
-          <!-- Bell III: Largest -->
-          <g transform="translate(448, 140)">
-            <path d="M8 24 C8 6, 40 6, 40 24 L45 66 L3 66 Z" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="2"/>
-            <path d="M13 28 C13 16, 22 13, 22 13" stroke="#fff2c2" stroke-width="2.6" fill="none" opacity="0.65" stroke-linecap="round"/>
-            <circle cx="24" cy="68" r="4.5" fill="#5c3b10"/>
-            <text x="24" y="86" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ebd08f">III</text>
-          </g>
-          <!-- Bell IV: Med-Small -->
-          <g transform="translate(500, 140)">
-            <path d="M8 17 C8 5, 26 5, 26 17 L29 42 L5 42 Z" fill="url(#r3Brass)" stroke="#6d4815" stroke-width="2"/>
-            <circle cx="17" cy="44" r="3" fill="#5c3b10"/>
-            <text x="17" y="62" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ebd08f">IV</text>
-          </g>
-          <rect class="hit-area" x="342" y="122" width="220" height="292" rx="12"/>
-          <circle class="hotspot-pulse-ring" cx="451" cy="200" r="56"/>
-        </g>
-
-        <!-- Grandfather Regulator Clock (Hotspot) -->
-        <g class="hotspot" data-hotspot="regulator_clock" aria-label="Grandfather Regulator Clock">
-          <rect x="596" y="126" width="132" height="292" rx="6" fill="#543620" stroke="#24150b" stroke-width="4"/>
-          <path d="M588 126 Q662 66 736 126 Z" fill="#6b4425" stroke="#24150b" stroke-width="4"/>
-          <circle cx="662" cy="70" r="8" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="1.5"/>
-          <!-- Clock Dial -->
-          <circle cx="662" cy="178" r="42" fill="url(#r3Brass)" stroke="#4f330d" stroke-width="3"/>
-          <circle cx="662" cy="178" r="35" fill="#fbf6ec"/>
-          ${clockSolved ? `
-            <line x1="662" y1="178" x2="651" y2="195" stroke="#1f362b" stroke-width="4" stroke-linecap="round"/>
-            <line x1="662" y1="178" x2="688" y2="178" stroke="#934529" stroke-width="3" stroke-linecap="round"/>
-          ` : `
-            <line x1="662" y1="178" x2="662" y2="154" stroke="#1f362b" stroke-width="4" stroke-linecap="round"/>
-            <line x1="662" y1="178" x2="662" y2="148" stroke="#934529" stroke-width="2.6" stroke-linecap="round"/>
-          `}
-          <circle cx="662" cy="178" r="4" fill="#b88435"/>
-
-          <!-- Glass Escapement Window -->
-          <rect x="618" y="236" width="88" height="148" rx="4" fill="#1b2620" stroke="url(#r3Brass)" stroke-width="3"/>
-          <line x1="628" y1="248" x2="646" y2="306" stroke="#ffffff" stroke-width="3" opacity="0.16"/>
-          ${gearsIn ? `
-            <g transform="translate(662, 240)">
-              <g class="${clockSolved ? 'anim-pendulum' : ''}">
-                <line x1="0" y1="0" x2="0" y2="112" stroke="#d9a756" stroke-width="3"/>
-                <circle cx="0" cy="116" r="14" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="2"/>
+            <!-- Enclosed Oak Chime Rack (zooms to close-up) -->
+            <g class="hotspot" data-hotspot="chime_rack" aria-label="Oak chime rack">
+              <rect x="218" y="138" width="198" height="114" rx="6" fill="#2c1d11" stroke="#b88435" stroke-width="3"/>
+              <g fill="#4f321c" stroke="#c9933c" stroke-width="2">
+                <rect x="232" y="152" width="36" height="58" rx="4"/><rect x="277" y="152" width="36" height="58" rx="4"/>
+                <rect x="322" y="152" width="36" height="58" rx="4"/><rect x="367" y="152" width="36" height="58" rx="4"/>
               </g>
-            </g>
-            <g transform="translate(652, 286)">
-              <g class="${clockSolved ? 'anim-spin' : ''}">
-                <circle cx="0" cy="0" r="22" fill="none" stroke="#d9a756" stroke-width="6" stroke-dasharray="7 5"/>
-                <circle cx="0" cy="0" r="10" fill="#b88435"/>
+              <g stroke="#1b1109" stroke-width="2.5">
+                <line x1="250" y1="164" x2="250" y2="196"/><line x1="295" y1="164" x2="295" y2="196"/>
+                <line x1="340" y1="164" x2="340" y2="196"/><line x1="385" y1="164" x2="385" y2="196"/>
               </g>
+              <!-- Lower drawer -->
+              <rect x="242" y="${chimeOpen ? 228 : 220}" width="150" height="24" rx="3" fill="${chimeOpen ? '#6d2f34' : '#3d2514'}" stroke="#b88435" stroke-width="2"/>
+              ${chimeOpen && !gotLarge ? `<circle cx="317" cy="238" r="7" fill="url(#r3Brass)"/>` : `<circle cx="317" cy="${chimeOpen ? 240 : 232}" r="4" fill="#d9a756"/>`}
+              <rect class="hit-area" x="210" y="130" width="214" height="132" rx="10"/>
+              <circle class="hotspot-pulse-ring" cx="317" cy="196" r="58"/>
             </g>
-            <g transform="translate(679, 318)">
-              <g class="${clockSolved ? 'anim-spin-rev' : ''}">
-                <circle cx="0" cy="0" r="15" fill="none" stroke="#ebd08f" stroke-width="5" stroke-dasharray="5 4"/>
-                <circle cx="0" cy="0" r="6" fill="#d9a756"/>
+
+            <!-- Worktable & Pocket Watch (zooms to close-up) -->
+            <g pointer-events="none">
+              <rect x="36" y="346" width="340" height="18" rx="3" fill="url(#r3Wood)" stroke="#241509" stroke-width="2"/>
+              <rect x="58" y="364" width="22" height="92" fill="#3a2413"/><rect x="330" y="364" width="22" height="92" fill="#3a2413"/>
+            </g>
+            <g class="hotspot" data-hotspot="pocket_watch" aria-label="Gold pocket watch">
+              <ellipse cx="212" cy="342" rx="44" ry="11" fill="#592229" stroke="#d9a756" stroke-width="1.5"/>
+              <circle cx="212" cy="332" r="24" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="2.5"/>
+              <circle cx="212" cy="332" r="18" fill="${f.r3_watch_lid_open ? '#fbf3df' : '#c9933c'}" stroke="#7d5318" stroke-width="1.5"/>
+              ${f.r3_watch_lid_open ? `<line x1="212" y1="332" x2="219" y2="341" stroke="#241c15" stroke-width="2.2"/><line x1="212" y1="332" x2="198" y2="332" stroke="#934529" stroke-width="1.8"/>` : ''}
+              <circle cx="212" cy="306" r="5" fill="none" stroke="#ebd08f" stroke-width="2.5"/>
+              <rect class="hit-area" x="158" y="294" width="108" height="62" rx="14"/>
+              <circle class="hotspot-pulse-ring" cx="212" cy="330" r="38"/>
+            </g>
+
+            <!-- Grandfather Regulator (zooms to close-up) -->
+            <g class="hotspot" data-hotspot="grandfather_clock" aria-label="Grandfather regulator">
+              <path d="M462 76 Q532 22 602 76 L608 446 L456 446 Z" fill="url(#r3Wood)" stroke="#241509" stroke-width="4"/>
+              <circle cx="532" cy="144" r="52" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="3"/>
+              <circle cx="532" cy="144" r="44" fill="#fbf4e4"/>
+              <line x1="532" y1="144" x2="532" y2="118" stroke="#1f362b" stroke-width="4" stroke-linecap="round" transform="rotate(${clockDone ? 217.5 : 0} 532 144)"/>
+              <line x1="532" y1="144" x2="532" y2="108" stroke="#934529" stroke-width="2.8" stroke-linecap="round" transform="rotate(${clockDone ? 90 : 0} 532 144)"/>
+              <circle cx="532" cy="144" r="4" fill="#7d5318"/>
+              <!-- Lower glass door -->
+              <rect x="480" y="220" width="104" height="198" rx="6" fill="#1b140f" stroke="#b88435" stroke-width="3"/>
+              <!-- Pendulum (nested anim wrapper) -->
+              <g transform="translate(532,226)">
+                <g class="${gearsIn ? 'anim-pendulum' : ''}" style="transform-origin:0px 0px;">
+                  <line x1="0" y1="0" x2="0" y2="132" stroke="#d9a756" stroke-width="3.5"/>
+                  <circle cx="0" cy="136" r="22" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="2"/>
+                </g>
               </g>
+              ${gearsIn ? `
+                <g transform="translate(508,248)"><g class="anim-spin">${gearShape(12, 8, '#d9a756')}</g></g>
+                <g transform="translate(552,248)"><g class="anim-spin-rev">${gearShape(10, 6, '#ebd08f')}</g></g>
+              ` : ''}
+              ${clockDone && !f.r3_got_prism ? `<polygon points="532,382 548,408 516,408" fill="#f2d57c" stroke="#fff7cf" stroke-width="1.5"/>` : ''}
+              <rect class="hit-area" x="452" y="34" width="160" height="422" rx="14"/>
+              <circle class="hotspot-pulse-ring" cx="532" cy="212" r="70"/>
             </g>
-          ` : `
-            <circle cx="652" cy="286" r="5" fill="#4f4134"/>
-            <circle cx="678" cy="316" r="4" fill="#4f4134"/>
-            <text x="662" y="366" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" fill="#a79881">Gears missing</text>
-          `}
-          <rect class="hit-area" x="588" y="76" width="148" height="346" rx="12"/>
-          <circle class="hotspot-pulse-ring" cx="662" cy="240" r="56"/>
-        </g>
 
-        <!-- Spiral Observatory Gate to Room 4 (Hotspot) -->
-        <g class="hotspot" data-hotspot="observatory_gate" aria-label="Iron spiral gate to Observatory">
-          <path d="M766 410 L766 168 Q842 106 918 168 L918 410 Z" fill="#3a4540" stroke="#1e2421" stroke-width="4"/>
-          <path d="M780 410 L780 176 Q842 126 904 176 L904 410 Z" fill="${clockSolved ? '#c5e2e8' : '#1b2421'}"/>
-          ${clockSolved ? `
-            <circle cx="842" cy="236" r="46" fill="#fff0bf" opacity="0.68" class="anim-glow-pulse"/>
-            <path d="M792 406 L810 382 L874 382 L892 406 Z" fill="#b8aa90"/>
-            <path d="M806 382 L820 360 L864 360 L878 382 Z" fill="#cbbda4"/>
-            <path d="M820 360 L832 340 L852 340 L864 360 Z" fill="#dbd0ba"/>
-            <text x="842" y="324" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1f362b">ENTER →</text>
-          ` : `
-            <g stroke="#292d2b" stroke-width="6">
-              <line x1="802" y1="158" x2="802" y2="410"/>
-              <line x1="828" y1="146" x2="828" y2="410"/>
-              <line x1="856" y1="146" x2="856" y2="410"/>
-              <line x1="882" y1="158" x2="882" y2="410"/>
-              <line x1="780" y1="276" x2="904" y2="276"/>
+            <!-- Spiral Observatory Gate -->
+            <g class="hotspot" data-hotspot="observatory_gate" aria-label="Observatory gate">
+              <path d="M684 412 L684 190 Q778 86 872 190 L872 412 Z" fill="${clockDone ? '#48768c' : '#232829'}" stroke="#5b6668" stroke-width="6"/>
+              ${clockDone ? `<circle cx="778" cy="222" r="56" fill="#9ed8ec" opacity="0.28"/>` : ''}
+              <g stroke="#1b2122" stroke-width="6" fill="none" opacity="${clockDone ? '0.35' : '0.92'}">
+                <line x1="718" y1="168" x2="718" y2="412"/><line x1="758" y1="142" x2="758" y2="412"/>
+                <line x1="798" y1="142" x2="798" y2="412"/><line x1="838" y1="168" x2="838" y2="412"/>
+              </g>
+              ${clockDone ? `<path d="M744 374 Q778 338 812 374" fill="none" stroke="#fff4c4" stroke-width="3" opacity="0.8"/>` : `<circle cx="778" cy="284" r="14" fill="url(#r3Brass)" stroke="#3d2708" stroke-width="2"/>`}
+              <rect class="hit-area" x="676" y="102" width="204" height="316" rx="16"/>
+              <circle class="hotspot-pulse-ring" cx="778" cy="276" r="64"/>
             </g>
-            <circle cx="842" cy="276" r="14" fill="url(#r3Brass)" stroke="#5b3a12" stroke-width="2"/>
-          `}
-          <rect class="hit-area" x="760" y="114" width="164" height="302" rx="12"/>
-          <circle class="hotspot-pulse-ring" cx="842" cy="276" r="52"/>
-        </g>
 
-        <rect width="960" height="540" fill="url(#r3Vignette)" pointer-events="none"/>
-      </svg>`;
-    },
-
-    hotspots: [
-      {
-        id: 'blueprint_desk',
-        onClick: function (_state, _selected, api) {
-          api.setFlag('r3_blueprint_read', true);
-          api.openInspect({
-            eyebrow: 'Room 3 · Workbench Blueprint',
-            title: 'Regulator & Chime Schematic',
-            badge: 'Autumn = Acorn (3)',
-            svg:
-              '<svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg">' +
-              '<rect width="360" height="120" fill="#2c4e59"/>' +
-              '<rect x="18" y="14" width="324" height="92" rx="8" fill="none" stroke="#dcebf0" stroke-width="2" stroke-dasharray="6 4"/>' +
-              '<text x="180" y="42" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#f7eedc">1. Ring bells: Smallest → Largest</text>' +
-              '<text x="180" y="64" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#f7eedc">2. Mesh both brass cogs → Regulator</text>' +
-              '<text x="180" y="90" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ebd08f">AUTUMN (3) · ACORN</text>' +
-              '</svg>',
-            html:
-              '<em>"To open the tuning drawer, sound the four brass bells from <strong>smallest to largest</strong> (highest pitch to deepest pitch). Then mesh the two brass cogs and place them inside the Grandfather Regulator."</em><br><br>' +
-              '<strong>Third Seasonal Emblem:</strong> Autumn is represented by the <strong>Acorn</strong>.',
-            journal: {
-              id: 'j3_blueprint',
-              roomId: 3,
-              title: 'Blueprint & Autumn Emblem',
-              badge: 'Autumn = Acorn',
-              text: 'Ring the 4 bells <strong>smallest → largest</strong>, mesh both cogs, and set the Regulator. Seasonal Emblem #3: <strong>Autumn = Acorn</strong>.'
-            }
-          });
-        }
-      },
-      {
-        id: 'pocket_watch_hook',
-        onClick: function (_state, _selected, api) {
-          api.setFlag('r3_watch_read', true);
-          api.openInspect({
-            eyebrow: 'Room 3 · Pocket Watch',
-            title: 'Engraved Brass Watch',
-            badge: '1:45 + 5h 30m',
-            svg:
-              '<svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg">' +
-              '<rect width="360" height="120" fill="#23382d"/>' +
-              '<circle cx="118" cy="60" r="42" fill="#d9a756" stroke="#6f4812" stroke-width="4"/>' +
-              '<circle cx="118" cy="60" r="35" fill="#fbf6ec"/>' +
-              '<line x1="118" y1="60" x2="132" y2="44" stroke="#1f362b" stroke-width="4" stroke-linecap="round"/>' +
-              '<line x1="118" y1="60" x2="90" y2="60" stroke="#934529" stroke-width="3" stroke-linecap="round"/>' +
-              '<circle cx="118" cy="60" r="3.5" fill="#241c15"/>' +
-              '<text x="234" y="54" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#ebd08f">1:45</text>' +
-              '<text x="234" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#f7eedc">+ 5 hrs 30 mins</text>' +
-              '</svg>',
-            html: 'The pocket watch is stopped at <strong>1:45</strong>.<br><br>Engraved on its back cover:<br><em>"Add <strong>5 hours and 30 minutes</strong> for the Observatory Chime."</em>',
-            journal: {
-              id: 'j3_watch',
-              roomId: 3,
-              title: 'Pocket Watch Engraving',
-              badge: '1:45 + 5:30',
-              text: 'Watch stopped at <strong>1:45</strong>. Add <strong>5 hours and 30 minutes</strong> for the Observatory Chime.'
-            }
-          });
-        }
-      },
-      {
-        id: 'chime_rack',
-        onClick: function (state, _selected, api) {
-          if (state.flags.r3_chime_solved) {
-            api.play('playClick');
-            api.setMessage('The secret drawer beneath the chime rack is already open.', 'info');
-            return;
-          }
-          api.openChimeModal({
-            onSuccess: function () {
-              api.setFlag('r3_chime_solved', true);
-              api.addItem('large_cog');
-              api.setMessage('The chime drawer glides open! Inside waits the Large Brass Cog.', 'success');
-            }
-          });
-        }
-      },
-      {
-        id: 'regulator_clock',
-        onClick: function (state, selected, api) {
-          if (state.unlockedRooms.indexOf(4) !== -1) {
-            api.play('playClick');
-            api.setMessage('The Regulator ticks steadily at 7:15, keeping the Observatory gate open.', 'info');
-            return;
-          }
-          if (!state.flags.r3_gears_installed) {
-            if (selected === 'gear_pair') {
-              api.removeItem('gear_pair');
-              api.setFlag('r3_gears_installed', true);
-              api.play('playGearTurn');
-              api.play('playUnlock');
-              api.setMessage('You slip the Meshed Gear Pair into the escapement! Click the Regulator again to set the chime time.', 'success');
-              return;
-            }
-            if (selected === 'small_cog' || selected === 'large_cog') {
-              api.play('playError');
-              api.setMessage('One cog alone won\'t bridge the gap — combine both brass cogs inside your satchel first!', 'info');
-              return;
-            }
-            api.play('playClick');
-            api.setMessage('The Regulator Clock\'s glass case shows two empty spindles waiting for a meshed pair of brass gears.', 'info');
-            return;
-          }
-          api.openClockModal({
-            onSuccess: function () {
-              api.unlockRoom(4);
-              api.addItem('amber_prism');
-              api.addJournal({
-                id: 'j3_clock_solved',
-                roomId: 3,
-                title: 'Observatory Chime Set',
-                badge: '7:15',
-                text: 'Regulator Clock chimed at <strong>7:15</strong>, opening the spiral gate to the Observatory and releasing an Amber Prism.'
+            <rect width="960" height="540" fill="url(#r3Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'workshop_blueprint',
+            onClick: function (_state, _sel, api) {
+              api.openInspect({
+                eyebrow: 'Pinned Drafting Sheet',
+                title: 'Horologist Cyanotype',
+                svg: `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="360" height="190" fill="#20466b"/>
+                  <g stroke="#b7daf7" stroke-width="1" opacity="0.25"><line x1="0" y1="95" x2="360" y2="95"/><line x1="180" y1="0" x2="180" y2="190"/></g>
+                  <circle cx="96" cy="76" r="34" fill="none" stroke="#eaf6ff" stroke-width="3" stroke-dasharray="7 5"/>
+                  <circle cx="176" cy="76" r="24" fill="none" stroke="#eaf6ff" stroke-width="3" stroke-dasharray="6 4"/>
+                  <circle cx="242" cy="76" r="17" fill="none" stroke="#eaf6ff" stroke-width="3" stroke-dasharray="5 3"/>
+                  <path d="M52 132 H308" stroke="#9fcdf5" stroke-width="1.5"/>
+                  <text x="180" y="156" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#eaf6ff">DRIVE ──► CHIME : TAPER LARGE TO SMALL</text>
+                  <text x="180" y="174" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#b7daf7">HOUSED CHIMES ANSWER THE WREN (LOW 1 .. HIGH 4)</text>
+                </svg>`,
+                html: 'A crisp Prussian-blue schematic pinned above the workbench. It sketches a three-gear train tapering from <strong>large (Drive side)</strong> down to <strong>small (Chime side)</strong>, and notes that the four identical oak chime boxes answer the pinned melody of the brass songbird.',
+                journal: {
+                  id: 'j3_blueprint', roomId: 3, title: 'Horologist Cyanotype',
+                  text: 'Three gears bridge Drive to Chime, tapering <strong>Large → Drive → Small</strong>. The enclosed chime housings answer the Brass Wren’s pitch sequence (low=1 to high=4).'
+                }
               });
-              api.setMessage('The Regulator chimes 7:15! The Observatory gate unlocks and an Amber Prism slides into your hand.', 'success');
             }
-          });
-        }
-      },
-      {
-        id: 'observatory_gate',
-        onClick: function (state, _selected, api) {
-          if (state.unlockedRooms.indexOf(4) !== -1) {
-            api.goToRoom(4);
-            return;
+          },
+          { id: 'chime_rack', onClick: function (_s, _sel, api) { api.goToView('chime_closeup', 'in'); } },
+          { id: 'pocket_watch', onClick: function (_s, _sel, api) { api.goToView('watch_closeup', 'in'); } },
+          { id: 'grandfather_clock', onClick: function (_s, _sel, api) { api.goToView('regulator_closeup', 'in'); } },
+          {
+            id: 'observatory_gate',
+            onClick: function (state, _sel, api) {
+              if (state.flags.r3_clock_solved) {
+                api.goToRoom(4);
+              } else {
+                api.play('playError');
+                api.setMessage('The iron spiral gate stands bolted fast beneath the regulator’s counterweight chain.', 'info');
+              }
+            }
           }
-          api.play('playError');
-          api.setMessage('The wrought-iron spiral gate is latched shut. Set the Grandfather Regulator Clock to unlatch it.', 'info');
-        }
+        ]
+      },
+
+      /* === UP: RAFTERS FRIEZE (Carved Autumn Acorn Motif) === */
+      rafters_frieze: {
+        label: 'Timber Rafters',
+        exits: { down: 'main' },
+        renderSvg: function () {
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Workshop Rafters Frieze">
+            ${defs()}
+            <rect width="960" height="540" fill="#211710"/>
+            <!-- Crossbeams -->
+            <rect x="0" y="72" width="960" height="56" fill="#3d291a" stroke="#18100a" stroke-width="4"/>
+            <rect x="0" y="388" width="960" height="62" fill="#3d291a" stroke="#18100a" stroke-width="4"/>
+            <polygon points="180,128 242,128 190,388 128,388" fill="#322114"/>
+            <polygon points="718,128 780,128 832,388 770,388" fill="#322114"/>
+            <!-- Carved Oak Medallion with Unlabeled Acorn Relief -->
+            <g class="hotspot" data-hotspot="acorn_relief" aria-label="Carved oak medallion">
+              <circle cx="480" cy="256" r="118" fill="#3a2515" stroke="#b88435" stroke-width="6"/>
+              <circle cx="480" cy="256" r="98" fill="#291a0f" stroke="#7d5318" stroke-width="3"/>
+              <!-- Sculpted Acorn -->
+              <g transform="translate(480,256)">
+                <path d="M0 -62 V-44" stroke="#d9a756" stroke-width="8" stroke-linecap="round"/>
+                <path d="M-46 -20 C-46 -48, 46 -48, 46 -20 Z" fill="#9c6a32" stroke="#5c3b10" stroke-width="4"/>
+                <path d="M-38 -20 C-38 22, -16 56, 0 68 C16 56, 38 22, 38 -20 Z" fill="#d9a756" stroke="#5c3b10" stroke-width="4"/>
+                <g stroke="#5c3b10" stroke-width="2" opacity="0.55">
+                  <line x1="-26" y1="-34" x2="-10" y2="-20"/><line x1="-8" y1="-40" x2="8" y2="-20"/><line x1="12" y1="-38" x2="26" y2="-20"/>
+                </g>
+              </g>
+              <rect class="hit-area" x="356" y="132" width="248" height="248" rx="124"/>
+              <circle class="hotspot-pulse-ring" cx="480" cy="256" r="110"/>
+            </g>
+            <rect width="960" height="540" fill="url(#r3Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'acorn_relief',
+            onClick: function (_s, _sel, api) {
+              api.setFlag('r3_acorn_seen', true);
+              api.openInspect({
+                eyebrow: 'Overhead Carving',
+                title: 'Gilded Timber Medallion',
+                svg: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="150" fill="#291a0f"/><circle cx="110" cy="75" r="56" fill="#3a2515" stroke="#c9933c" stroke-width="4"/><path d="M110 38 V50" stroke="#ebd08f" stroke-width="5" stroke-linecap="round"/><path d="M84 64 C84 48, 136 48, 136 64 Z" fill="#9c6a32" stroke="#5c3b10" stroke-width="2.5"/><path d="M88 64 C88 88, 100 108, 110 116 C120 108, 132 88, 132 64 Z" fill="#d9a756" stroke="#5c3b10" stroke-width="2.5"/></svg>`,
+                html: 'Carved deep into the dark walnut beam above the Horology Workshop is a single gilded <strong>acorn</strong>.',
+                journal: {
+                  id: 'j3_acorn_motif', roomId: 3, title: 'Workshop Rafter Carving',
+                  text: 'A gilded <strong>acorn</strong> medallion overlooks the Horology Workshop from the ceiling rafters.'
+                }
+              });
+            }
+          }
+        ]
+      },
+
+      /* === DOWN: FLOOR & WAINSCOT PLATE === */
+      floor_panel: {
+        label: 'Lower Wainscot',
+        exits: { up: 'main' },
+        renderSvg: function (state) {
+          const f = state.flags;
+          const s1 = Boolean(f.r3_screw1);
+          const s2 = Boolean(f.r3_screw2);
+          const open = Boolean(f.r3_panel_open);
+          const gotCog = Boolean(f.r3_got_drive_cog);
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Workshop Wainscot Plate">
+            ${defs()}
+            <rect width="960" height="330" fill="#2c1f14"/>
+            <rect y="330" width="960" height="210" fill="#4f3521"/>
+            <g stroke="#2a1b10" stroke-width="2" opacity="0.5">
+              <line x1="0" y1="392" x2="960" y2="392"/><line x1="0" y1="458" x2="960" y2="458"/>
+            </g>
+            <!-- Wainscot recess -->
+            <rect x="240" y="76" width="480" height="224" rx="10" fill="#17100b" stroke="#6f4d2c" stroke-width="6"/>
+            ${open ? `
+              <!-- Inside cavity -->
+              <rect x="256" y="92" width="448" height="192" rx="6" fill="#21160e"/>
+              ${!gotCog ? `
+                <g class="hotspot" data-hotspot="drive_cog_pickup" aria-label="Medium Drive Cog">
+                  <g transform="translate(480,188)">${gearShape(54, 10, '#cfa052')}</g>
+                  <rect class="hit-area" x="406" y="114" width="148" height="148" rx="74"/>
+                  <circle class="hotspot-pulse-ring" cx="480" cy="188" r="70"/>
+                </g>
+              ` : ''}
+            ` : `
+              <!-- Closed brass-bound plate -->
+              <g class="hotspot" data-hotspot="wainscot_plate" aria-label="Loose wainscot plate">
+                <rect x="254" y="90" width="452" height="196" rx="6" fill="#4d321c" stroke="#9e6d37" stroke-width="4"/>
+                <rect x="276" y="112" width="408" height="152" fill="none" stroke="#311f10" stroke-width="3"/>
+                <rect class="hit-area" x="330" y="96" width="300" height="184" rx="8"/>
+              </g>
+              ${!s1 ? `
+                <g class="hotspot" data-hotspot="screw_left" aria-label="Left brass screw">
+                  <circle cx="294" cy="188" r="18" fill="url(#r3Brass)" stroke="#3d2708" stroke-width="3"/>
+                  <line x1="280" y1="188" x2="308" y2="188" stroke="#3d2708" stroke-width="4"/>
+                  <rect class="hit-area" x="266" y="160" width="56" height="56" rx="28"/>
+                  <circle class="hotspot-pulse-ring" cx="294" cy="188" r="24"/>
+                </g>
+              ` : `<circle cx="294" cy="188" r="8" fill="#17100b"/>`}
+              ${!s2 ? `
+                <g class="hotspot" data-hotspot="screw_right" aria-label="Right brass screw">
+                  <circle cx="666" cy="188" r="18" fill="url(#r3Brass)" stroke="#3d2708" stroke-width="3"/>
+                  <line x1="652" y1="188" x2="680" y2="188" stroke="#3d2708" stroke-width="4"/>
+                  <rect class="hit-area" x="638" y="160" width="56" height="56" rx="28"/>
+                  <circle class="hotspot-pulse-ring" cx="666" cy="188" r="24"/>
+                </g>
+              ` : `<circle cx="666" cy="188" r="8" fill="#17100b"/>`}
+            `}
+            <rect width="960" height="540" fill="url(#r3Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'screw_left',
+            onClick: function (state, sel, api) {
+              if (state.flags.r3_screw1) return;
+              if (sel === 'screwdriver') {
+                api.setFlag('r3_screw1', true);
+                api.play('playScrewTurn');
+                api.setMessage('The left slotted screw turns free and clinks onto the floorboards.', 'success');
+              } else {
+                api.play('playClick');
+                api.setMessage('A tight slotted brass screw anchors the left side of the plate.', 'info');
+              }
+            }
+          },
+          {
+            id: 'screw_right',
+            onClick: function (state, sel, api) {
+              if (state.flags.r3_screw2) return;
+              if (sel === 'screwdriver') {
+                api.setFlag('r3_screw2', true);
+                api.play('playScrewTurn');
+                api.setMessage('The right slotted screw spins free—the plate wobbles loose.', 'success');
+              } else {
+                api.play('playClick');
+                api.setMessage('A tight slotted brass screw anchors the right side of the plate.', 'info');
+              }
+            }
+          },
+          {
+            id: 'wainscot_plate',
+            onClick: function (state, _sel, api) {
+              if (state.flags.r3_panel_open) return;
+              if (state.flags.r3_screw1 && state.flags.r3_screw2) {
+                api.setFlag('r3_panel_open', true);
+                api.play('playDoorCreak');
+                api.setMessage('You lift away the wainscot cover. Something heavy gleams inside!', 'success');
+              } else {
+                api.play('playError');
+                api.setMessage('The wainscot plate refuses to budge while brass screws hold it fast.', 'info');
+              }
+            }
+          },
+          {
+            id: 'drive_cog_pickup',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r3_panel_open || state.flags.r3_got_drive_cog) return;
+              api.setFlag('r3_got_drive_cog', true);
+              api.addItem('drive_cog');
+              api.setMessage('You lift out the Medium Drive Cog.', 'success');
+            }
+          }
+        ]
+      },
+
+      /* === CLOSE-UP: POCKET WATCH (Analog 4:45 + Back Cover Mirror Rule) === */
+      watch_closeup: {
+        label: 'Pocket Watch',
+        isCloseup: true,
+        parentView: 'main',
+        renderSvg: function (state) {
+          const f = state.flags;
+          const lidOpen = Boolean(f.r3_watch_lid_open);
+          const flipped = Boolean(f.r3_watch_flipped);
+          const backOpen = Boolean(f.r3_watch_back_open);
+          const romans = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+          let dialTicks = '';
+          for (let i = 0; i < 12; i++) {
+            const ang = (i * 30 * Math.PI) / 180;
+            dialTicks += `<text x="${(480 + Math.sin(ang) * 96).toFixed(1)}" y="${(276 - Math.cos(ang) * 96 + 7).toFixed(1)}" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#241c15">${romans[i]}</text>`;
+          }
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Pocket Watch Close-up">
+            ${defs()}
+            <rect width="960" height="540" fill="#261912"/>
+            <ellipse cx="480" cy="276" rx="228" ry="184" fill="#4f1e24" stroke="#8f6422" stroke-width="5"/>
+            <!-- Watch Body -->
+            <g class="hotspot" data-hotspot="watch_body" aria-label="${flipped ? 'Pocket watch back' : (lidOpen ? 'Pocket watch dial' : 'Closed pocket watch')}">
+              <rect x="462" y="90" width="36" height="32" rx="6" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="3"/>
+              <circle cx="480" cy="276" r="154" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="6"/>
+              ${!flipped ? (
+                lidOpen ? `
+                  <circle cx="480" cy="276" r="134" fill="#fcf4e0" stroke="#7d5318" stroke-width="3"/>
+                  ${dialTicks}
+                  <!-- Analog 4:45 (zero digital text!) -->
+                  <line x1="480" y1="276" x2="480" y2="206" stroke="#1f362b" stroke-width="10" stroke-linecap="round" transform="rotate(142.5 480 276)"/>
+                  <line x1="480" y1="276" x2="480" y2="174" stroke="#934529" stroke-width="6" stroke-linecap="round" transform="rotate(270 480 276)"/>
+                  <circle cx="480" cy="276" r="10" fill="#b88435" stroke="#241c15" stroke-width="2"/>
+                ` : `
+                  <circle cx="480" cy="276" r="132" fill="#c9933c" stroke="#7d5318" stroke-width="4"/>
+                  <circle cx="480" cy="276" r="96" fill="none" stroke="#f5dc9d" stroke-width="2.5"/>
+                  <path d="M448 276 L480 232 L512 276 L480 320 Z" fill="none" stroke="#f5dc9d" stroke-width="3"/>
+                `
+              ) : (
+                backOpen ? `
+                  <circle cx="480" cy="276" r="134" fill="#efe2c2" stroke="#7d5318" stroke-width="4"/>
+                  <line x1="480" y1="168" x2="480" y2="384" stroke="#8b3f2b" stroke-width="4" stroke-dasharray="10 7"/>
+                  <text x="480" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#3a2717">XII</text>
+                  <text x="480" y="402" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#3a2717">VI</text>
+                  <path d="M424 276 L456 276 M446 266 L456 276 L446 286" stroke="#2a473a" stroke-width="4" fill="none"/>
+                  <path d="M536 276 L504 276 M514 266 L504 276 L514 286" stroke="#2a473a" stroke-width="4" fill="none"/>
+                  <text x="480" y="236" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-style="italic" fill="#3a2717">The Observatory wakes</text>
+                  <text x="480" y="256" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-style="italic" fill="#3a2717">at the mirror hour.</text>
+                ` : `
+                  <circle cx="480" cy="276" r="134" fill="#b8883b" stroke="#5c3b10" stroke-width="4"/>
+                  <circle cx="480" cy="276" r="108" fill="none" stroke="#5c3b10" stroke-width="2" stroke-dasharray="6 4"/>
+                  <circle cx="480" cy="186" r="14" fill="#f0cf7d" stroke="#4f320d" stroke-width="2.5"/>
+                  <line x1="470" y1="186" x2="490" y2="186" stroke="#4f320d" stroke-width="3.5"/>
+                `
+              )}
+              <rect class="hit-area" x="322" y="102" width="316" height="332" rx="158"/>
+            </g>
+
+            <!-- Flip Watch Control -->
+            <g class="hotspot" data-hotspot="watch_flip" aria-label="${flipped ? 'Flip to dial' : 'Flip watch over'}">
+              <rect x="700" y="236" width="166" height="58" rx="29" fill="#2c3f34" stroke="#d9a756" stroke-width="3"/>
+              <text x="783" y="271" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#f6e3a8">${flipped ? 'View Dial ↻' : 'Flip Over ↻'}</text>
+              <rect class="hit-area" x="694" y="230" width="178" height="70" rx="34"/>
+            </g>
+            <rect width="960" height="540" fill="url(#r3Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'watch_body',
+            onClick: function (state, sel, api) {
+              const f = state.flags;
+              if (!f.r3_watch_flipped) {
+                if (!f.r3_watch_lid_open) {
+                  api.setFlag('r3_watch_lid_open', true);
+                  api.play('playUnlock');
+                  api.setMessage('The gold lid springs open. Its stopped hands rest on the Roman dial.', 'success');
+                } else {
+                  api.play('playClick');
+                  api.setMessage('The watch hands sit frozen in place. Notice the edge clasp if you want to turn it over.', 'info');
+                }
+                return;
+              }
+              if (!f.r3_watch_back_open) {
+                if (sel === 'screwdriver') {
+                  api.setFlag('r3_watch_back_open', true);
+                  api.play('playScrewTurn');
+                  api.addJournal({
+                    id: 'j3_watch_mirror', roomId: 3, title: 'Pocket Watch Engraving',
+                    text: 'Inside the watch dust cover is a vertical <strong>XII–VI mirror line</strong> reading: <em>“The Observatory wakes at the mirror hour.”</em>'
+                  });
+                  api.setMessage('The dust cover comes free, revealing an engraved XII–VI mirror inscription!', 'success');
+                } else {
+                  api.play('playClick');
+                  api.setMessage('A small slotted screw fastens the brass dust cover on the back of the watch.', 'info');
+                }
+              } else {
+                api.openInspect({
+                  eyebrow: 'Inner Dust Cover',
+                  title: 'The Mirror Hour',
+                  html: 'A hairline vertical axis runs between <strong>XII</strong> and <strong>VI</strong>. Beneath it, Aurelian engraved: <em>“The Observatory wakes at the mirror hour.”</em>',
+                  journal: {
+                    id: 'j3_watch_mirror', roomId: 3, title: 'Pocket Watch Engraving',
+                    text: 'Inside the watch dust cover is a vertical <strong>XII–VI mirror line</strong> reading: <em>“The Observatory wakes at the mirror hour.”</em>'
+                  }
+                });
+              }
+            }
+          },
+          {
+            id: 'watch_flip',
+            onClick: function (state, _sel, api) {
+              api.setFlag('r3_watch_flipped', !state.flags.r3_watch_flipped);
+              api.play('playClick');
+            }
+          }
+        ]
+      },
+
+      /* === CLOSE-UP: ENCLOSED CHIME RACK === */
+      chime_closeup: {
+        label: 'Oak Chime Rack',
+        isCloseup: true,
+        parentView: 'main',
+        renderSvg: function (state) {
+          const open = Boolean(state.flags.r3_chime_solved);
+          const gotCog = Boolean(state.flags.r3_got_large_cog);
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Enclosed Chime Rack Close-up">
+            ${defs()}
+            <rect width="960" height="540" fill="#231710"/>
+            <rect x="130" y="64" width="700" height="390" rx="14" fill="#3b2617" stroke="#c9933c" stroke-width="6"/>
+            <!-- 4 identical oak chime boxes (zero visual size giveaway!) -->
+            <g class="hotspot" data-hotspot="chime_boxes" aria-label="Test oak chime boxes">
+              ${['I', 'II', 'III', 'IV'].map(function (lbl, i) {
+                const bx = 186 + i * 156;
+                return `<rect x="${bx}" y="106" width="120" height="174" rx="10" fill="#523520" stroke="#d9a756" stroke-width="4"/>
+                  <line x1="${bx + 34}" y1="136" x2="${bx + 34}" y2="232" stroke="#1b1008" stroke-width="9"/>
+                  <line x1="${bx + 60}" y1="136" x2="${bx + 60}" y2="232" stroke="#1b1008" stroke-width="9"/>
+                  <line x1="${bx + 86}" y1="136" x2="${bx + 86}" y2="232" stroke="#1b1008" stroke-width="9"/>
+                  <text x="${bx + 60}" y="264" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#ebd08f">${lbl}</text>`;
+              }).join('')}
+              <rect class="hit-area" x="174" y="96" width="612" height="196" rx="14"/>
+              <circle class="hotspot-pulse-ring" cx="480" cy="194" r="96"/>
+            </g>
+            <!-- Lower Velvet Drawer -->
+            <rect x="240" y="324" width="480" height="96" rx="8" fill="${open ? '#5c232a' : '#2e1d12'}" stroke="#c9933c" stroke-width="4"/>
+            ${open ? (
+              !gotCog ? `
+                <g class="hotspot" data-hotspot="large_cog_pickup" aria-label="Large Brass Cog">
+                  <g transform="translate(480,372)">${gearShape(38, 12, '#d9a756')}</g>
+                  <rect class="hit-area" x="424" y="326" width="112" height="92" rx="46"/>
+                  <circle class="hotspot-pulse-ring" cx="480" cy="372" r="46"/>
+                </g>
+              ` : ''
+            ) : `<circle cx="480" cy="372" r="14" fill="url(#r3Brass)" stroke="#3d2708" stroke-width="3"/>`}
+            <rect width="960" height="540" fill="url(#r3Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'chime_boxes',
+            onClick: function (state, _sel, api) {
+              if (state.flags.r3_chime_solved) {
+                api.play('playBell', 0);
+                api.setMessage('The chime latch is already open.', 'info');
+                return;
+              }
+              api.openEnclosedChimeModal({
+                onSuccess: function () {
+                  api.setFlag('r3_chime_solved', true);
+                  api.addJournal({
+                    id: 'j3_chime', roomId: 3, title: 'Chime Drawer Unlatched',
+                    text: 'Striking the enclosed oak boxes <strong>IV → III → II → I</strong> matched the Brass Wren melody and unlatched the velvet drawer.'
+                  });
+                  api.setMessage('The velvet drawer glides open, revealing a Large Brass Cog!', 'success');
+                }
+              });
+            }
+          },
+          {
+            id: 'large_cog_pickup',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r3_chime_solved || state.flags.r3_got_large_cog) return;
+              api.setFlag('r3_got_large_cog', true);
+              api.addItem('large_cog');
+              api.setMessage('You lift the Large Brass Cog from the velvet cushion.', 'success');
+            }
+          }
+        ]
+      },
+
+      /* === CLOSE-UP: GRANDFATHER REGULATOR (Gear Train + 7:15 Dial + Amber Prism) === */
+      regulator_closeup: {
+        label: 'Grandfather Regulator',
+        isCloseup: true,
+        parentView: 'main',
+        renderSvg: function (state) {
+          const f = state.flags;
+          const gearsIn = Boolean(f.r3_gears_installed);
+          const clockDone = Boolean(f.r3_clock_solved);
+          const gotPrism = Boolean(f.r3_got_prism);
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Grandfather Regulator Close-up">
+            ${defs()}
+            <rect width="960" height="540" fill="#1e150e"/>
+            <rect x="260" y="18" width="440" height="504" rx="18" fill="url(#r3Wood)" stroke="#18100a" stroke-width="6"/>
+            <!-- Upper Roman Dial -->
+            <g class="hotspot" data-hotspot="regulator_dial" aria-label="Regulator dial">
+              <circle cx="480" cy="148" r="106" fill="url(#r3Brass)" stroke="#5c3b10" stroke-width="6"/>
+              <circle cx="480" cy="148" r="92" fill="#fbf4e4" stroke="#8f6422" stroke-width="2"/>
+              ${[12,1,2,3,4,5,6,7,8,9,10,11].map(function (n, i) {
+                const a = (i * 30 * Math.PI) / 180;
+                return `<text x="${(480 + Math.sin(a) * 72).toFixed(1)}" y="${(148 - Math.cos(a) * 72 + 5).toFixed(1)}" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#241c15">${n}</text>`;
+              }).join('')}
+              <line x1="480" y1="148" x2="480" y2="96" stroke="#1f362b" stroke-width="8" stroke-linecap="round" transform="rotate(${clockDone ? 217.5 : 0} 480 148)"/>
+              <line x1="480" y1="148" x2="480" y2="78" stroke="#934529" stroke-width="4.5" stroke-linecap="round" transform="rotate(${clockDone ? 90 : 0} 480 148)"/>
+              <circle cx="480" cy="148" r="8" fill="#b88435"/>
+              <rect class="hit-area" x="366" y="34" width="228" height="228" rx="114"/>
+              <circle class="hotspot-pulse-ring" cx="480" cy="148" r="112"/>
+            </g>
+
+            <!-- Lower Escapement Bay -->
+            <g class="hotspot" data-hotspot="escapement_bay" aria-label="Gear escapement bay">
+              <rect x="308" y="280" width="344" height="122" rx="10" fill="#18120c" stroke="#c9933c" stroke-width="4"/>
+              ${gearsIn ? `
+                <g transform="translate(384,341)"><g class="anim-spin">${gearShape(28, 10, '#d9a756')}</g></g>
+                <g transform="translate(460,341)"><g class="anim-spin-rev">${gearShape(24, 8, '#cfa052')}</g></g>
+                <g transform="translate(524,341)"><g class="anim-spin">${gearShape(18, 6, '#ebd08f')}</g></g>
+                <g transform="translate(580,341)"><g class="anim-spin-rev">${gearShape(22, 8, '#b88435')}</g></g>
+              ` : `
+                <circle cx="384" cy="341" r="8" fill="#6b5c48"/><circle cx="460" cy="341" r="8" fill="#6b5c48"/>
+                <circle cx="536" cy="341" r="8" fill="#6b5c48"/>
+                <circle cx="338" cy="341" r="18" fill="none" stroke="#b88435" stroke-width="5" stroke-dasharray="6 4"/>
+                <circle cx="604" cy="341" r="18" fill="none" stroke="#b88435" stroke-width="5" stroke-dasharray="6 4"/>
+              `}
+              <rect class="hit-area" x="304" y="276" width="352" height="130" rx="12"/>
+              <circle class="hotspot-pulse-ring" cx="480" cy="341" r="62"/>
+            </g>
+
+            <!-- Lower Weight Compartment (reveals Amber Prism after 7:15) -->
+            <rect x="366" y="422" width="228" height="84" rx="8" fill="#140f0a" stroke="#7d5318" stroke-width="3"/>
+            ${clockDone && !gotPrism ? `
+              <g class="hotspot" data-hotspot="prism_pickup" aria-label="Amber Prism">
+                <circle cx="480" cy="464" r="42" fill="#f7da74" opacity="0.22" class="anim-glow-pulse"/>
+                <polygon points="480,432 510,486 450,486" fill="#f2d57c" stroke="#fff7cf" stroke-width="2.5"/>
+                <polygon points="480,432 490,486 470,486" fill="#fff9df" opacity="0.62"/>
+                <rect class="hit-area" x="430" y="424" width="100" height="80" rx="12"/>
+                <circle class="hotspot-pulse-ring" cx="480" cy="464" r="44"/>
+              </g>
+            ` : ''}
+            <rect width="960" height="540" fill="url(#r3Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'escapement_bay',
+            onClick: function (state, _sel, api) {
+              if (state.flags.r3_gears_installed) {
+                api.play('playGearTurn');
+                api.setMessage('All three brass cogs mesh smoothly, driving the regulator dial above.', 'info');
+                return;
+              }
+              api.openGearTrainModal({
+                onSuccess: function () {
+                  api.setFlag('r3_gears_installed', true);
+                  api.setMessage('Every tooth meshes! The pendulum awakens and the upper dial is live.', 'success');
+                }
+              });
+            }
+          },
+          {
+            id: 'regulator_dial',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r3_gears_installed) {
+                api.play('playError');
+                api.setMessage('The hands hang limp—the escapement bay below is missing its connecting gears.', 'info');
+                return;
+              }
+              if (state.flags.r3_clock_solved) {
+                api.play('playChime');
+                api.setMessage('The regulator ticks calmly past seven-fifteen.', 'info');
+                return;
+              }
+              api.openClockModal({
+                onSuccess: function () {
+                  api.setFlag('r3_clock_solved', true);
+                  api.unlockRoom(4);
+                  api.addJournal({
+                    id: 'j3_clock_solved', roomId: 3, title: 'Regulator Set to 7:15',
+                    text: 'Mirroring the pocket watch (4:45) across XII–VI gave <strong>7:15</strong>. Room 4 unlocked and an Amber Prism dropped into the weight bay.'
+                  });
+                  api.setMessage('The iron counterweight falls! Room 4 unlocks and an Amber Prism gleams below.', 'success');
+                }
+              });
+            }
+          },
+          {
+            id: 'prism_pickup',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r3_clock_solved || state.flags.r3_got_prism) return;
+              api.setFlag('r3_got_prism', true);
+              api.addItem('amber_prism');
+              api.setMessage('You lift the warm Amber Prism from the weight compartment.', 'success');
+            }
+          }
+        ]
       }
-    ]
+    },
+
+    renderSvg: function (state) { return this.views[state.currentView] ? this.views[state.currentView].renderSvg(state) : this.views.main.renderSvg(state); }
   });
 })(typeof window !== 'undefined' ? window : globalThis);

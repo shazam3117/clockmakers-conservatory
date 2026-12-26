@@ -1,4 +1,4 @@
-/* Room 4: The Glass Dome Observatory (Spatial Mirror Optics + Telescope + Symbol Lock + Crest Combination) */
+/* Room 4: The Glass Dome Observatory (v3 Multi-View, Telescope + Compass, Cobalt Filter, Dual-Beam Mirror Splitter, False-Bottom Chest) */
 (function (root) {
   'use strict';
 
@@ -7,515 +7,602 @@
   root.GAME_LEVELS = root.GAME_LEVELS || [];
   root.GAME_HINTS = root.GAME_HINTS || [];
 
-  root.GAME_ITEMS.sun_half = {
-    id: 'sun_half',
-    name: 'Sun Half-Crest',
-    description: 'The golden right half of a circular brass medallion etched with bright sun rays.',
-    hintNote: 'Look for its matching Moon Half-Crest inside the Observatory.',
-    iconInner:
-      '<path d="M24 8 A16 16 0 0 1 24 40 Z" fill="#f0b953" stroke="#7d5318" stroke-width="2.2" stroke-linejoin="round"/>' +
-      '<line x1="24" y1="12" x2="24" y2="36" stroke="#fff3c4" stroke-width="2"/>' +
-      '<path d="M29 19 L34 15 M31 24 L37 24 M29 29 L34 33" stroke="#fff3c4" stroke-width="2" stroke-linecap="round"/>'
+  root.GAME_ITEMS.cobalt_filter = {
+    id: 'cobalt_filter', name: 'Cobalt Glass Lens',
+    description: 'A deep blue optical disc held inside a brass bezel—tints warm sunlight cool azure.',
+    iconInner: '<circle cx="24" cy="24" r="14" fill="#2f72b8" stroke="#d9a756" stroke-width="4"/><circle cx="19" cy="19" r="4" fill="#b7e2ff" opacity="0.65"/>'
   };
-
   root.GAME_ITEMS.moon_half = {
-    id: 'moon_half',
-    name: 'Moon Half-Crest',
-    description: 'The cool ivory-and-brass left half of a circular medallion inlaid with a crescent.',
-    hintNote: 'Combine it with the Sun Half-Crest in your satchel.',
-    iconInner:
-      '<path d="M24 8 A16 16 0 0 0 24 40 Z" fill="#cbdbe0" stroke="#45646e" stroke-width="2.2" stroke-linejoin="round"/>' +
-      '<path d="M20 15 A8 8 0 1 0 20 33 A6 6 0 0 1 20 15 Z" fill="#23382d"/>'
+    id: 'moon_half', name: 'Silver Moon Half',
+    description: 'The crescent left half of a circular garden gate medallion.',
+    iconInner: '<path d="M24 8 A16 16 0 0 0 24 40 Z" fill="#c7d8e8" stroke="#536b80" stroke-width="2"/><path d="M20 15 A9 9 0 0 0 20 33 A6 6 0 0 1 20 15 Z" fill="#ffffff" opacity="0.8"/>'
   };
-
+  root.GAME_ITEMS.sun_half = {
+    id: 'sun_half', name: 'Gold Sun Half',
+    description: 'The radiant right half of a circular garden gate medallion.',
+    iconInner: '<path d="M24 8 A16 16 0 0 1 24 40 Z" fill="#f2be5c" stroke="#8f5916" stroke-width="2"/><circle cx="29" cy="24" r="6" fill="#fff2b5"/>'
+  };
+  root.GAME_ITEMS.stencil_card = {
+    id: 'stencil_card', name: 'Perforated Brass Stencil',
+    description: 'A thin brass card pierced with four rectangular windows and a curved notch.',
+    iconInner: '<rect x="8" y="10" width="32" height="28" rx="3" fill="#cfa052" stroke="#5c3b10" stroke-width="2"/><rect x="13" y="16" width="8" height="5" fill="#23382d"/><rect x="27" y="16" width="8" height="5" fill="#23382d"/><rect x="13" y="26" width="8" height="5" fill="#23382d"/><rect x="27" y="26" width="8" height="5" fill="#23382d"/>'
+  };
   root.GAME_ITEMS.full_crest = {
-    id: 'full_crest',
-    name: 'Conservatory Crest',
-    description: 'The completed Sun-and-Moon medallion of Grandfather Aurelian. It gleams warmly in your palm.',
-    hintNote: 'Seat this crest into the center socket of the Grand Garden Gate in Room 5.',
-    iconInner:
-      '<circle cx="24" cy="24" r="16" fill="#23382d" stroke="#d9a756" stroke-width="3"/>' +
-      '<path d="M24 10 A14 14 0 0 1 24 38 Z" fill="#f0b953"/>' +
-      '<path d="M24 10 A14 14 0 0 0 24 38 Z" fill="#cbdbe0"/>' +
-      '<circle cx="24" cy="24" r="4" fill="#fff7d4" stroke="#8f6422" stroke-width="1.5"/>'
+    id: 'full_crest', name: 'Sun & Moon Crest',
+    description: 'The interlocked circular medallion joining radiant gold sun and silver crescent moon.',
+    iconInner: '<circle cx="24" cy="24" r="16" fill="#d9a756" stroke="#6b4815" stroke-width="2"/><path d="M24 8 A16 16 0 0 0 24 40 Z" fill="#c7d8e8"/><path d="M24 8 A16 16 0 0 1 24 40 Z" fill="#f2be5c"/><circle cx="24" cy="24" r="5" fill="#fff7cf"/>'
   };
 
   root.GAME_RECIPES.push({
     ingredients: ['sun_half', 'moon_half'],
     result: 'full_crest',
     flag: 'r4_crest_combined',
-    message: 'The Sun and Moon Half-Crests lock with a golden chime, forming the Conservatory Crest!'
+    message: 'The Silver Moon Half and Gold Sun Half lock magnetically into the Sun & Moon Crest!',
+    journal: {
+      id: 'j4_crest_joined', roomId: 4, title: 'Sun & Moon Crest Joined',
+      text: 'The two medallion halves snapped together cleanly into a single brass-rimmed crest.'
+    }
   });
 
   root.GAME_HINTS.push(
     {
-      id: 'h4_star_chart',
-      roomId: 4,
-      title: 'Examine the Stained-Glass Star Chart',
+      id: 'h4_cobalt', roomId: 4, title: 'Look Up Inside the Dome',
       prereqsMet: function () { return true; },
-      isSolved: function (s) { return Boolean(s.flags.r4_chart_read); },
+      isSolved: function (s) { return Boolean(s.flags.r4_got_cobalt || s.flags.r4_cobalt_installed); },
       tiers: [
-        'A luminous stained-glass chart glows on the left curve of the dome.',
-        'It explains how the Sun Projector works and reveals Winter\'s seasonal emblem.',
-        'Click the Star Chart on the left side of the Observatory to save it to your Clue Journal.'
+        'Use the top camera arrow to gaze straight up into the frosted glass dome.',
+        'A silk astrolabe lanyard hangs beside the crystal snowflake apex.',
+        'Look Up → pull the astrolabe lanyard → collect the Cobalt Glass Lens from the lowered cradle.'
       ]
     },
     {
-      id: 'h4_prism',
-      roomId: 4,
-      title: 'Activate the Sun Projector',
-      prereqsMet: function (s) { return sHasPrismOrReady(s); },
+      id: 'h4_chest', roomId: 4, title: 'Unlock the Celestial Chest',
+      prereqsMet: function () { return true; },
+      isSolved: function (s) { return Boolean(s.flags.r4_got_moon && s.flags.r4_got_stencil); },
+      tiers: [
+        'Compare the Brass Telescope towers (focus until sharp!) with the floor compass beneath your feet.',
+        'Brush the leaves off the floor compass (Look Down) to read the bearing order: E → S → N.',
+        'Telescope bearings are E=Leaf, S=Star, N=Crescent. Set the chest to Leaf–Star–Crescent, pull the silk tab for the false bottom, and take both the Silver Moon Half and Brass Stencil.'
+      ]
+    },
+    {
+      id: 'h4_prism', roomId: 4, title: 'Seat the Amber Prism',
+      prereqsMet: function (s) { return Boolean(s.flags.r3_got_prism); },
       isSolved: function (s) { return Boolean(s.flags.r4_prism_placed); },
       tiers: [
-        'You brought a cut crystal from the Horology Workshop.',
-        'The brass Sun Projector on the left sill has an empty triangular lens holder.',
-        'Select the Amber Prism from your satchel and click the brass Sun Projector to shine a sunbeam across the Mirror Table.'
+        'Notice the sunlit pedestal mounted on the left side of the observatory.',
+        'Use the Amber Prism from Room 3 inside the empty Sun Projector cradle.',
+        'Select Amber Prism in your satchel and click the Sun Projector to aim sunlight onto the relay table.'
       ]
     },
     {
-      id: 'h4_mirrors',
-      roomId: 4,
-      title: 'Align the 4 Brass Mirrors',
+      id: 'h4_mirrors', roomId: 4, title: 'Split & Filter the Dual Beam',
       prereqsMet: function (s) { return Boolean(s.flags.r4_prism_placed); },
-      isSolved: function (s) { return Boolean(s.flags.r4_mirrors_solved); },
+      isSolved: function (s) { return Boolean(s.flags.r4_mirrors_solved && s.flags.r4_got_sun); },
       tiers: [
-        'Click the Mirror Relay Table in the center of the dome to steer the sunbeam into the Crystal Receiver.',
-        'Guide the beam down past the first stone pillar, across the bottom row, up the far right edge, and left into the Crystal.',
-        'Set M1 to \\, M2 to \\, M3 to /, and M4 to \\ so the beam strikes the Crystal Receiver. That unlocks Room 5 and gives the Sun Half-Crest!'
+        'Open the Mirror Relay Table close-up. The central splitter sends rays North and South.',
+        'Seat your Cobalt Glass Lens into the empty LENS socket on the lower path so the Moon beam turns blue.',
+        'Place 4 mirrors: / at row 0 col 2, \\ at row 0 col 4 (Amber→SUN); / at row 3 col 2, \\ at row 3 col 0 (Blue→MOON). Then take the Gold Sun Half.'
       ]
     },
     {
-      id: 'h4_telescope',
-      roomId: 4,
-      title: 'Look Through the Brass Telescope',
-      prereqsMet: function () { return true; },
-      isSolved: function (s) { return Boolean(s.flags.r4_telescope_used); },
-      tiers: [
-        'The great brass telescope points out through the dome toward a rooftop weathervane.',
-        'Check the three embroidered banners fluttering on the weathervane from top to bottom.',
-        'Click the Telescope to inspect the banners: Crescent → Leaf → Star.'
-      ]
-    },
-    {
-      id: 'h4_chest',
-      roomId: 4,
-      title: 'Unlock the Celestial Chest',
-      prereqsMet: function (s) { return Boolean(s.flags.r4_telescope_used); },
-      isSolved: function (s) { return Boolean(s.flags.r4_chest_open); },
-      tiers: [
-        'The wooden chest on the right side is sealed with a 3-emblem dial lock.',
-        'Match the emblems to the rooftop weathervane banners seen through the telescope, from top to bottom.',
-        'Click the Celestial Chest and set the three dials to Crescent, Leaf, Star to claim the Moon Half-Crest.'
-      ]
-    },
-    {
-      id: 'h4_combine_crest',
-      roomId: 4,
-      title: 'Form the Conservatory Crest',
-      prereqsMet: function (s) { return Boolean(s.flags.r4_mirrors_solved && s.flags.r4_chest_open); },
+      id: 'h4_combine', roomId: 4, title: 'Join the Crest Halves',
+      prereqsMet: function (s) { return Boolean(s.flags.r4_got_moon && s.flags.r4_got_sun); },
       isSolved: function (s) { return Boolean(s.flags.r4_crest_combined); },
       tiers: [
-        'You now hold two halves of a circular brass medallion.',
-        'Join them right inside your satchel before heading down to the Grand Garden Gate.',
-        'Click the Sun Half-Crest, then click the Moon Half-Crest to form the complete Conservatory Crest!'
+        'Check both halves of the circular medallion in your satchel.',
+        'Items can be combined directly inside the satchel bar.',
+        'Select Silver Moon Half, then click Gold Sun Half to forge the Sun & Moon Crest.'
       ]
     }
   );
 
-  function sHasPrismOrReady(s) {
-    return s.inventory.indexOf('amber_prism') !== -1 || Boolean(s.flags.r4_prism_placed);
+  function defs() {
+    return `<defs>
+      <linearGradient id="r4Sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5d9cb5"/><stop offset="55%" stop-color="#a8d3e0"/><stop offset="100%" stop-color="#dbece6"/></linearGradient>
+      <linearGradient id="r4Brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2d694"/><stop offset="50%" stop-color="#c9933c"/><stop offset="100%" stop-color="#7d5318"/></linearGradient>
+      <radialGradient id="r4Vig" cx="50%" cy="48%" r="76%"><stop offset="58%" stop-color="#17272e" stop-opacity="0"/><stop offset="100%" stop-color="#17272e" stop-opacity="0.45"/></radialGradient>
+    </defs>`;
   }
 
   root.GAME_LEVELS.push({
     id: 4,
     title: 'The Glass Dome Observatory',
-    mapNote: 'Sunbeam mirrors, telescope & Celestial Chest',
-    enterMessage: 'Clouds drift lazily above the curved glass dome. Examine the Star Chart, Sun Projector, and Brass Telescope.',
+    mood: 'Drifting clouds over crystal and brass',
+    mapNote: 'Dome zenith, inlaid compass, telescope, mirror table & celestial chest',
+    defaultView: 'main',
+    enterMessage: 'High clouds glide past ribbed iron arches above a marble star floor.',
 
-    getObjective: function (state) {
-      if (state.flags.r4_crest_combined && state.unlockedRooms.indexOf(5) !== -1) {
-        return 'Everything here is complete! Descend the steps to Room 5: The Grand Garden Gate.';
-      }
-      if (state.flags.r4_mirrors_solved && !state.flags.r4_chest_open) {
-        return 'Room 5 is unlocked! Also check the Telescope and Celestial Chest for the second half-crest.';
-      }
-      if (state.flags.r4_prism_placed && !state.flags.r4_mirrors_solved) {
-        return 'Click the Mirror Relay Table and steer the sunbeam into the Crystal Receiver.';
-      }
-      return 'Activate the Sun Projector with the Amber Prism and unlock the Celestial Chest.';
-    },
-
-    renderSvg: function (state) {
-      const f = state.flags;
-      const prismIn = Boolean(f.r4_prism_placed);
-      const mirrorsDone = Boolean(f.r4_mirrors_solved);
-      const chestOpen = Boolean(f.r4_chest_open);
-      const gateUnlocked = state.unlockedRooms.indexOf(5) !== -1;
-
-      return `
-      <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="The Glass Dome Observatory">
-        <defs>
-          <linearGradient id="r4Sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2e5973"/>
-            <stop offset="52%" stop-color="#6fa2b8"/>
-            <stop offset="100%" stop-color="#d6e8e3"/>
-          </linearGradient>
-          <linearGradient id="r4Floor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4e5b57"/>
-            <stop offset="100%" stop-color="#28302e"/>
-          </linearGradient>
-          <linearGradient id="r4Brass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f5d996"/>
-            <stop offset="50%" stop-color="#cc943b"/>
-            <stop offset="100%" stop-color="#784f15"/>
-          </linearGradient>
-          <radialGradient id="r4SunHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.92"/>
-            <stop offset="45%" stop-color="#ffd578" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="#ffd578" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="r4Vignette" cx="50%" cy="46%" r="74%">
-            <stop offset="58%" stop-color="#0f1d24" stop-opacity="0"/>
-            <stop offset="100%" stop-color="#0f1d24" stop-opacity="0.44"/>
-          </radialGradient>
-        </defs>
-
-        <!-- Glass Dome Sky & Sun Halo -->
-        <rect width="960" height="404" fill="url(#r4Sky)"/>
-        <circle cx="204" cy="96" r="108" fill="url(#r4SunHalo)" class="anim-glow-pulse" pointer-events="none"/>
-        <circle cx="204" cy="96" r="24" fill="#fff6cc" opacity="0.88" pointer-events="none"/>
-
-        <!-- Gently drifting clouds -->
-        <g pointer-events="none" opacity="0.62">
-          <g transform="translate(310, 114)">
-            <g class="anim-cloud">
-              <ellipse cx="0" cy="0" rx="84" ry="26" fill="#f8f2e6"/>
-              <ellipse cx="58" cy="-12" rx="54" ry="22" fill="#f8f2e6"/>
+    views: {
+      /* === MAIN DOME === */
+      main: {
+        label: 'Observatory Dome',
+        exits: { up: 'dome_ceiling', down: 'compass_floor' },
+        renderSvg: function (state) {
+          const f = state.flags;
+          const prismIn = Boolean(f.r4_prism_placed);
+          const mirrorsDone = Boolean(f.r4_mirrors_solved);
+          const chestOpen = Boolean(f.r4_chest_open);
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Observatory Dome Main">
+            ${defs()}
+            <rect width="960" height="404" fill="url(#r4Sky)"/>
+            <!-- Drifting clouds (nested anim wrappers) -->
+            <g transform="translate(210,118)"><g class="anim-cloud"><ellipse cx="0" cy="0" rx="84" ry="26" fill="#ffffff" opacity="0.44"/><ellipse cx="-32" cy="-10" rx="44" ry="22" fill="#ffffff" opacity="0.38"/></g></g>
+            <g transform="translate(690,88)"><g class="anim-cloud" style="animation-delay:6s"><ellipse cx="0" cy="0" rx="92" ry="24" fill="#ffffff" opacity="0.4"/></g></g>
+            <!-- Curved Iron Dome Ribs -->
+            <g stroke="#293d45" stroke-width="8" fill="none">
+              <path d="M0 300 Q480 -90 960 300"/><line x1="220" y1="68" x2="120" y2="404"/><line x1="480" y1="10" x2="480" y2="404"/><line x1="740" y1="68" x2="840" y2="404"/>
             </g>
-          </g>
-          <g transform="translate(680, 134)">
-            <g class="anim-cloud" style="animation-delay:4s">
-              <ellipse cx="0" cy="0" rx="92" ry="27" fill="#f8f2e6"/>
-              <ellipse cx="64" cy="-12" rx="56" ry="21" fill="#f8f2e6"/>
+            <!-- Balustrade & Marble Floor -->
+            <rect y="338" width="960" height="66" fill="#d3d9d6" stroke="#85918f" stroke-width="2"/>
+            <rect y="404" width="960" height="136" fill="#c7cec9"/>
+            <path d="M0 404 L960 404 L960 422 L0 422 Z" fill="#233438" opacity="0.18"/>
+            <g stroke="#8c9995" stroke-width="1.5" opacity="0.55">
+              <line x1="160" y1="404" x2="40" y2="540"/><line x1="360" y1="404" x2="310" y2="540"/><line x1="600" y1="404" x2="650" y2="540"/><line x1="800" y1="404" x2="920" y2="540"/>
             </g>
-          </g>
-        </g>
 
-        <!-- Distant Weathervane silhouette outside dome -->
-        <g opacity="0.62" pointer-events="none">
-          <rect x="654" y="186" width="5" height="90" fill="#2c3d3f"/>
-          <rect x="660" y="196" width="24" height="14" rx="2" fill="#e9d29c"/>
-          <rect x="660" y="216" width="24" height="14" rx="2" fill="#77b085"/>
-          <rect x="660" y="236" width="24" height="14" rx="2" fill="#f2cf74"/>
-        </g>
+            <!-- Live Amber Beam when Prism Placed -->
+            ${prismIn ? `<line x1="160" y1="264" x2="480" y2="372" stroke="rgba(255,220,115,0.45)" stroke-width="16"/><line x1="160" y1="264" x2="480" y2="372" stroke="#fff7cf" stroke-width="4.5"/>` : ''}
 
-        <!-- Glass sheen highlights -->
-        <g fill="#ffffff" opacity="0.12" pointer-events="none">
-          <polygon points="150,20 205,20 110,270 65,270"/>
-          <polygon points="560,12 612,12 520,260 475,260"/>
-        </g>
+            <!-- Stained-glass Star Chart -->
+            <g class="hotspot" data-hotspot="star_chart" aria-label="Stained-glass star chart">
+              <circle cx="96" cy="158" r="56" fill="#1e3c4a" stroke="url(#r4Brass)" stroke-width="5"/>
+              <circle cx="96" cy="158" r="44" fill="none" stroke="#9ed2e6" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path d="M96 122 L103 146 L126 150 L107 165 L112 188 L96 174 L80 188 L85 165 L66 150 L89 146 Z" fill="#f2d57c"/>
+              <rect class="hit-area" x="34" y="96" width="124" height="124" rx="62"/>
+              <circle class="hotspot-pulse-ring" cx="96" cy="158" r="62"/>
+            </g>
 
-        <!-- Curved Dome Iron Ribs -->
-        <g fill="none" stroke="#1f3229" stroke-width="8">
-          <path d="M0 240 Q480 -90 960 240"/>
-          <path d="M120 404 Q200 100 480 34"/>
-          <path d="M840 404 Q760 100 480 34"/>
-          <line x1="0" y1="296" x2="960" y2="296"/>
-        </g>
-        <rect y="330" width="960" height="74" fill="#24382d"/>
-        <rect y="324" width="960" height="9" fill="url(#r4Brass)"/>
+            <!-- Sun Projector -->
+            <g class="hotspot" data-hotspot="sun_projector" aria-label="Sun projector pedestal">
+              <rect x="134" y="294" width="52" height="114" rx="4" fill="#a8b0ac" stroke="#535f5e" stroke-width="3"/>
+              <circle cx="160" cy="268" r="30" fill="none" stroke="url(#r4Brass)" stroke-width="5"/>
+              ${prismIn ? `<polygon points="160,242 182,282 138,282" fill="#f2d57c" stroke="#fff7cf" stroke-width="2"/><circle cx="160" cy="266" r="24" fill="#ffe680" opacity="0.34" class="anim-glow-pulse"/>` : ''}
+              <rect class="hit-area" x="116" y="228" width="88" height="186" rx="12"/>
+              <circle class="hotspot-pulse-ring" cx="160" cy="268" r="38"/>
+            </g>
 
-        <!-- Stone Floor with Brass Compass Rose Inlay -->
-        <rect y="404" width="960" height="136" fill="url(#r4Floor)"/>
-        <rect y="404" width="960" height="14" fill="#0d1412" opacity="0.3"/>
-        <g pointer-events="none" opacity="0.38">
-          <ellipse cx="480" cy="468" rx="220" ry="52" fill="none" stroke="#d9a756" stroke-width="2.2"/>
-          <ellipse cx="480" cy="468" rx="164" ry="38" fill="none" stroke="#d9a756" stroke-width="1.2" stroke-dasharray="6 5"/>
-          <line x1="260" y1="468" x2="700" y2="468" stroke="#d9a756" stroke-width="1.2"/>
-          <line x1="480" y1="416" x2="480" y2="520" stroke="#d9a756" stroke-width="1.2"/>
-        </g>
+            <!-- Brass Telescope -->
+            <g class="hotspot" data-hotspot="telescope" aria-label="Brass telescope">
+              <line x1="296" y1="290" x2="244" y2="432" stroke="#5c4020" stroke-width="8" stroke-linecap="round"/>
+              <line x1="296" y1="290" x2="348" y2="432" stroke="#5c4020" stroke-width="8" stroke-linecap="round"/>
+              <g transform="rotate(-24 296 276)">
+                <rect x="228" y="256" width="136" height="32" rx="8" fill="url(#r4Brass)" stroke="#5c3b10" stroke-width="3"/>
+                <rect x="358" y="250" width="18" height="44" rx="4" fill="#2b4b59" stroke="#ebd08f" stroke-width="2"/>
+              </g>
+              <rect class="hit-area" x="218" y="218" width="166" height="220" rx="18"/>
+              <circle class="hotspot-pulse-ring" cx="300" cy="276" r="56"/>
+            </g>
 
-        <!-- Contact Shadows -->
-        <g fill="rgba(10,16,14,0.34)" pointer-events="none">
-          <ellipse cx="209" cy="412" rx="46" ry="9"/>
-          <ellipse cx="420" cy="436" rx="146" ry="12"/>
-          <ellipse cx="636" cy="416" rx="54" ry="10"/>
-          <ellipse cx="732" cy="422" rx="64" ry="10"/>
-        </g>
+            <!-- Mirror Relay Table (zooms to close-up) -->
+            <g class="hotspot" data-hotspot="mirror_table" aria-label="Mirror relay table">
+              <rect x="394" y="346" width="176" height="18" rx="4" fill="#3a2c20" stroke="#c9933c" stroke-width="3"/>
+              <rect x="404" y="364" width="156" height="68" fill="#1e3128" stroke="#8f6422" stroke-width="3"/>
+              <rect x="422" y="378" width="120" height="40" rx="4" fill="#16241d" stroke="#d9a756" stroke-width="1.5"/>
+              ${mirrorsDone ? `<circle cx="482" cy="398" r="14" fill="#ffe680" opacity="0.72" class="anim-glow-pulse"/>` : ''}
+              <rect class="hit-area" x="386" y="336" width="192" height="106" rx="12"/>
+              <circle class="hotspot-pulse-ring" cx="482" cy="382" r="56"/>
+            </g>
 
-        <!-- Stained-Glass Star Chart (Hotspot) -->
-        <g class="hotspot" data-hotspot="star_chart" aria-label="Stained-glass star chart">
-          <path d="M40 286 L40 162 Q94 108 148 162 L148 286 Z" fill="#18303a" stroke="url(#r4Brass)" stroke-width="5"/>
-          <path d="M48 278 L48 166 Q94 120 140 166 L140 278 Z" fill="none" stroke="#477a8c" stroke-width="1.6"/>
-          <circle cx="94" cy="186" r="26" fill="rgba(183,226,244,0.12)" stroke="#f0c869" stroke-width="2" stroke-dasharray="4 3"/>
-          <g stroke="#b7e2f4" stroke-width="2.6" stroke-linecap="round" transform="translate(94, 186)">
-            <line x1="0" y1="-16" x2="0" y2="16"/>
-            <line x1="-14" y1="-8" x2="14" y2="8"/>
-            <line x1="14" y1="-8" x2="-14" y2="8"/>
-          </g>
-          <text x="94" y="242" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#ebd08f">WINTER · 4</text>
-          <text x="94" y="258" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#cbe5ef">Star Chart</text>
-          <rect class="hit-area" x="32" y="122" width="124" height="170" rx="12"/>
-          <circle class="hotspot-pulse-ring" cx="94" cy="204" r="46"/>
-        </g>
+            <!-- Celestial Chest (zooms to close-up) -->
+            <g class="hotspot" data-hotspot="celestial_chest" aria-label="Celestial chest">
+              <rect x="614" y="328" width="124" height="84" rx="8" fill="#2b4352" stroke="url(#r4Brass)" stroke-width="4"/>
+              <path d="M614 328 Q676 286 738 328 Z" fill="${chestOpen ? '#4a6878' : '#243845'}" stroke="url(#r4Brass)" stroke-width="4"/>
+              <circle cx="676" cy="366" r="14" fill="url(#r4Brass)" stroke="#5c3b10" stroke-width="2"/>
+              <rect class="hit-area" x="606" y="286" width="140" height="134" rx="12"/>
+              <circle class="hotspot-pulse-ring" cx="676" cy="356" r="56"/>
+            </g>
 
-        <!-- Brass Sun Projector (Hotspot) -->
-        <g class="hotspot" data-hotspot="sun_projector" aria-label="Brass Sun Projector">
-          <rect x="176" y="294" width="66" height="114" rx="5" fill="#463f36" stroke="#24201b" stroke-width="3"/>
-          <rect x="168" y="286" width="82" height="12" rx="3" fill="#6b5e4c"/>
-          <polygon points="184,264 252,250 252,284 184,274" fill="url(#r4Brass)" stroke="#5c3b10" stroke-width="2.5"/>
-          <rect x="234" y="252" width="7" height="30" rx="2" fill="#8f6422"/>
-          ${prismIn ? `
-            <polygon points="212,242 226,266 198,266" fill="#ffcf5c" stroke="#fff3c4" stroke-width="2"/>
-            <line x1="252" y1="267" x2="366" y2="300" stroke="#ffe48f" stroke-width="11" opacity="0.42" class="anim-glow-pulse"/>
-            <line x1="252" y1="267" x2="366" y2="300" stroke="#fffbe0" stroke-width="3"/>
-          ` : `
-            <polygon points="212,244 226,266 198,266" fill="none" stroke="#ebd08f" stroke-width="2" stroke-dasharray="3 2"/>
-          `}
-          <rect class="hit-area" x="162" y="230" width="96" height="184" rx="10"/>
-          <circle class="hotspot-pulse-ring" cx="212" cy="272" r="40"/>
-        </g>
+            <!-- Garden Steps (to Room 5) -->
+            <g class="hotspot" data-hotspot="garden_steps" aria-label="Grand Garden Steps">
+              <path d="M778 404 L778 214 Q846 130 914 214 L914 404 Z" fill="${mirrorsDone ? '#d89b6e' : '#3a494c'}" stroke="#5b6a6c" stroke-width="6"/>
+              ${mirrorsDone ? `<path d="M792 404 L792 224 Q846 156 900 224 L900 404 Z" fill="#f7c888" opacity="0.58"/><rect x="804" y="352" width="84" height="16" fill="#d9c6a3"/><rect x="794" y="376" width="104" height="16" fill="#bfa984"/>` : `<g stroke="#212b2d" stroke-width="5"><line x1="814" y1="196" x2="814" y2="404"/><line x1="846" y1="176" x2="846" y2="404"/><line x1="878" y1="196" x2="878" y2="404"/></g>`}
+              <rect class="hit-area" x="770" y="144" width="152" height="266" rx="16"/>
+              <circle class="hotspot-pulse-ring" cx="846" cy="296" r="58"/>
+            </g>
 
-        <!-- Mirror Relay Optical Table (Hotspot) -->
-        <g class="hotspot" data-hotspot="mirror_bench" aria-label="Optical mirror relay table">
-          <rect x="296" y="346" width="16" height="86" fill="#6d4815"/>
-          <rect x="528" y="346" width="16" height="86" fill="#6d4815"/>
-          <polygon points="268,348 572,348 536,282 304,282" fill="#1e362d" stroke="url(#r4Brass)" stroke-width="4.5"/>
-          <circle cx="420" cy="298" r="11" fill="${mirrorsDone ? '#ffe994' : '#7cb8c9'}" stroke="#fff5cf" stroke-width="2"/>
-          ${mirrorsDone ? `<circle cx="420" cy="298" r="24" fill="url(#r4SunHalo)" class="anim-glow-pulse"/>` : ''}
-          <line x1="340" y1="306" x2="358" y2="322" stroke="#dceef2" stroke-width="4" stroke-linecap="round"/>
-          <line x1="344" y1="328" x2="362" y2="338" stroke="#dceef2" stroke-width="4" stroke-linecap="round"/>
-          <line x1="482" y1="338" x2="500" y2="326" stroke="#dceef2" stroke-width="4" stroke-linecap="round"/>
-          <line x1="488" y1="304" x2="506" y2="318" stroke="#dceef2" stroke-width="4" stroke-linecap="round"/>
-          ${mirrorsDone ? `
-            <polyline points="304,312 348,312 352,334 492,334 498,310 420,298" fill="none" stroke="rgba(255,226,120,0.45)" stroke-width="8"/>
-            <polyline points="304,312 348,312 352,334 492,334 498,310 420,298" fill="none" stroke="#fff9d6" stroke-width="3"/>
-          ` : ''}
-          <text x="420" y="370" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="#ebd08f">${mirrorsDone ? 'Crystal Lit (4 Mirrors)' : 'Mirror Relay Table'}</text>
-          <rect class="hit-area" x="262" y="274" width="316" height="162" rx="12"/>
-          <circle class="hotspot-pulse-ring" cx="420" cy="316" r="56"/>
-        </g>
-
-        <!-- Great Brass Telescope (Hotspot) -->
-        <g class="hotspot" data-hotspot="telescope" aria-label="Great brass telescope">
-          <line x1="636" y1="274" x2="594" y2="412" stroke="#5e3a1f" stroke-width="8" stroke-linecap="round"/>
-          <line x1="636" y1="274" x2="678" y2="412" stroke="#5e3a1f" stroke-width="8" stroke-linecap="round"/>
-          <line x1="636" y1="274" x2="636" y2="404" stroke="#462b16" stroke-width="6" stroke-linecap="round"/>
-          <g transform="rotate(-24 636 266)">
-            <rect x="576" y="250" width="128" height="28" rx="6" fill="url(#r4Brass)" stroke="#5c3b10" stroke-width="3"/>
-            <rect x="614" y="241" width="44" height="7" rx="3" fill="#b88435" stroke="#5c3b10" stroke-width="1.5"/>
-            <rect x="688" y="244" width="24" height="40" rx="4" fill="url(#r4Brass)" stroke="#5c3b10" stroke-width="2.5"/>
-            <rect x="562" y="256" width="18" height="16" rx="3" fill="#4f330d"/>
-            <circle cx="592" cy="283" r="6" fill="#d9a756" stroke="#5c3b10" stroke-width="1.5"/>
-          </g>
-          <rect class="hit-area" x="566" y="196" width="154" height="222" rx="12"/>
-          <circle class="hotspot-pulse-ring" cx="636" cy="260" r="46"/>
-        </g>
-
-        <!-- Celestial Chest (Hotspot) -->
-        <g class="hotspot" data-hotspot="celestial_chest" aria-label="Celestial Chest with emblem lock">
-          <rect x="678" y="346" width="108" height="72" rx="6" fill="#543723" stroke="#26170d" stroke-width="3.5"/>
-          <path d="M674 346 Q732 ${chestOpen ? 290 : 316} 790 346 Z" fill="${chestOpen ? '#3a2415' : '#6b4425'}" stroke="#26170d" stroke-width="3.5"/>
-          <rect x="678" y="366" width="108" height="6" fill="url(#r4Brass)"/>
-          <rect x="690" y="346" width="6" height="72" fill="#8f6422"/>
-          <rect x="768" y="346" width="6" height="72" fill="#8f6422"/>
-          <rect x="716" y="352" width="32" height="24" rx="5" fill="url(#r4Brass)" stroke="#5b3a12" stroke-width="2"/>
-          ${chestOpen ? `
-            <text x="732" y="398" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#ebd08f">Opened</text>
-          ` : `
-            <circle cx="724" cy="364" r="3" fill="#1e2e25"/>
-            <circle cx="732" cy="364" r="3" fill="#1e2e25"/>
-            <circle cx="740" cy="364" r="3" fill="#1e2e25"/>
-          `}
-          <rect class="hit-area" x="670" y="302" width="124" height="122" rx="10"/>
-          <circle class="hotspot-pulse-ring" cx="732" cy="366" r="44"/>
-        </g>
-
-        <!-- Garden Gate Steps to Room 5 (Hotspot) -->
-        <g class="hotspot" data-hotspot="garden_steps" aria-label="Steps to the Grand Garden Gate">
-          <path d="M808 408 L808 176 Q876 122 944 176 L944 408 Z" fill="url(#r4Brass)" stroke="#472f10" stroke-width="4"/>
-          <path d="M820 408 L820 184 Q876 138 932 184 L932 408 Z" fill="${gateUnlocked ? '#3f5a59' : '#1b2621'}"/>
-          ${gateUnlocked ? `
-            <circle cx="876" cy="240" r="46" fill="url(#r4SunHalo)" class="anim-glow-pulse"/>
-            <rect x="826" y="388" width="100" height="20" fill="#a89e8c"/>
-            <rect x="836" y="370" width="80" height="18" fill="#bfb6a4"/>
-            <text x="876" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#fff0c4">ENTER →</text>
-          ` : `
-            <text x="876" y="300" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" fill="#cbd8cc">Sealed by</text>
-            <text x="876" y="316" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" fill="#cbd8cc">sunbeam</text>
-          `}
-          <rect class="hit-area" x="802" y="132" width="146" height="284" rx="12"/>
-          <circle class="hotspot-pulse-ring" cx="876" cy="286" r="48"/>
-        </g>
-
-        <rect width="960" height="540" fill="url(#r4Vignette)" pointer-events="none"/>
-      </svg>`;
-    },
-
-    hotspots: [
-      {
-        id: 'star_chart',
-        onClick: function (_state, _selected, api) {
-          api.setFlag('r4_chart_read', true);
-          api.openInspect({
-            eyebrow: 'Room 4 · Stained-Glass Chart',
-            title: 'Star Chart & Optical Diagram',
-            badge: 'Winter = Snowflake (4)',
-            svg:
-              '<svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg">' +
-              '<rect width="360" height="120" fill="#1e3640"/>' +
-              '<g stroke="#b7e2f4" stroke-width="3" stroke-linecap="round" transform="translate(180, 48)">' +
-              '<line x1="0" y1="-26" x2="0" y2="26"/>' +
-              '<line x1="-22.5" y1="-13" x2="22.5" y2="13"/>' +
-              '<line x1="22.5" y1="-13" x2="-22.5" y2="13"/>' +
-              '</g>' +
-              '<text x="180" y="96" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ebd08f">WINTER (4) · SNOWFLAKE</text>' +
-              '</svg>',
-            html:
-              '<em>"Insert the <strong>Amber Prism</strong> into the Sun Projector. Then rotate all <strong>4 brass mirrors</strong> on the relay table to bounce the sunbeam around the stone pillars into the Crystal Receiver."</em><br><br>' +
-              '<strong>Fourth Seasonal Emblem:</strong> Winter is represented by the <strong>Snowflake</strong>.',
-            journal: {
-              id: 'j4_star_chart',
-              roomId: 4,
-              title: 'Star Chart & Winter Emblem',
-              badge: 'Winter = Snowflake',
-              text: 'Insert Amber Prism, then align the <strong>4 brass mirrors</strong> into the Crystal Receiver. Seasonal Emblem #4: <strong>Winter = Snowflake</strong>.'
-            }
-          });
-        }
-      },
-      {
-        id: 'sun_projector',
-        onClick: function (state, selected, api) {
-          if (state.flags.r4_prism_placed) {
-            api.play('playClick');
-            api.setMessage('The Amber Prism projects a steady golden beam onto the Mirror Relay Table!', 'info');
-            return;
-          }
-          if (selected === 'amber_prism') {
-            api.removeItem('amber_prism');
-            api.setFlag('r4_prism_placed', true);
-            api.play('playPrismBeam');
-            api.play('playUnlock');
-            api.setMessage('The Amber Prism snaps into place! A golden sunbeam hits the Mirror Relay Table.', 'success');
-            return;
-          }
-          api.play('playClick');
-          api.setMessage('A brass Sun Projector aimed at the center table. Its triangular crystal slot is empty.', 'info');
-        }
-      },
-      {
-        id: 'mirror_bench',
-        onClick: function (state, _selected, api) {
-          if (state.flags.r4_mirrors_solved) {
-            api.play('playClick');
-            api.setMessage('All 4 brass mirrors shine cleanly into the Crystal Receiver!', 'info');
-            return;
-          }
-          if (!state.flags.r4_prism_placed) {
-            api.play('playError');
-            api.setMessage('The mirror table is dark right now. Place the Amber Prism into the Sun Projector first!', 'info');
-            return;
-          }
-          api.openMirrorModal({
-            onSuccess: function () {
-              api.setFlag('r4_mirrors_solved', true);
-              api.unlockRoom(5);
-              api.addItem('sun_half');
-              api.addJournal({
-                id: 'j4_mirrors',
-                roomId: 4,
-                title: 'Sunbeam Relay Aligned',
-                badge: '4 Mirrors',
-                text: 'Aligned all <strong>4 brass mirrors</strong> to reach the Crystal Receiver, unlocking the Grand Garden Gate and releasing the Sun Half-Crest.'
+            <rect width="960" height="540" fill="url(#r4Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'star_chart',
+            onClick: function (_s, _sel, api) {
+              api.openInspect({
+                eyebrow: 'Stained-Glass Chart',
+                title: 'Dual Optics Diagram',
+                svg: `<svg viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="160" fill="#18303d"/><circle cx="80" cy="80" r="24" fill="#ffe680"/><line x1="104" y1="80" x2="170" y2="80" stroke="#ffe680" stroke-width="5"/><polygon points="170,62 188,80 170,98 152,80" fill="#a2dde8"/><line x1="170" y1="62" x2="254" y2="42" stroke="#ffe680" stroke-width="4"/><circle cx="268" cy="40" r="14" fill="#ffe680"/><line x1="170" y1="98" x2="254" y2="118" stroke="#70bfff" stroke-width="4"/><rect x="200" y="100" width="18" height="22" rx="4" fill="#2f72b8"/><circle cx="268" cy="120" r="14" fill="#8ad0ff"/></svg>`,
+                html: 'Warm amber sunlight enters the splitter and divides into two branches: <strong>pure amber</strong> feeds the Sun crystal, while a <strong>cobalt blue glass lens</strong> cools the second beam for the Moon crystal.',
+                journal: {
+                  id: 'j4_star_chart', roomId: 4, title: 'Dual Optics Diagram',
+                  text: 'Route <strong>Amber</strong> to the Sun crystal and pass the second branch through the <strong>Cobalt Glass Lens</strong> to feed the Moon crystal.'
+                }
               });
-              api.setMessage('The Crystal flares bright! Room 5 is unlocked, and the Sun Half-Crest drops into your satchel.', 'success');
             }
-          });
-        }
-      },
-      {
-        id: 'telescope',
-        onClick: function (_state, _selected, api) {
-          api.setFlag('r4_telescope_used', true);
-          api.openInspect({
-            eyebrow: 'Room 4 · Brass Telescope',
-            title: 'Rooftop Weathervane Banners',
-            badge: 'Top → Bottom',
-            svg:
-              '<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg">' +
-              '<rect width="360" height="170" fill="#1b2621"/>' +
-              '<clipPath id="lens"><circle cx="180" cy="85" r="74"/></clipPath>' +
-              '<g clip-path="url(#lens)">' +
-              '<rect x="100" y="10" width="160" height="150" fill="#77adc2"/>' +
-              '<rect x="152" y="18" width="6" height="145" fill="#2c3d3f"/>' +
-              '<!-- Top Banner: Crescent -->' +
-              '<rect x="158" y="30" width="76" height="30" rx="3" fill="#26404d" stroke="#d9a756" stroke-width="1.5"/>' +
-              '<path d="M180 35a10 10 0 106 16.5A7.5 7.5 0 01180 35z" fill="#ebd08f"/>' +
-              '<text x="200" y="49" font-family="monospace" font-size="9.5" fill="#f7eedc">1st</text>' +
-              '<!-- Middle Banner: Leaf -->' +
-              '<rect x="158" y="70" width="76" height="30" rx="3" fill="#274734" stroke="#d9a756" stroke-width="1.5"/>' +
-              '<path d="M170 93 C170 80, 180 76, 189 75 C188 85, 182 93, 170 93 Z" fill="#82c496"/>' +
-              '<text x="200" y="89" font-family="monospace" font-size="9.5" fill="#f7eedc">2nd</text>' +
-              '<!-- Bottom Banner: Star -->' +
-              '<rect x="158" y="110" width="76" height="30" rx="3" fill="#4f371e" stroke="#d9a756" stroke-width="1.5"/>' +
-              '<path d="M178 115l2.5 5.5 6 .6-4.5 4 1.3 6-5.3-3-5.3 3 1.3-6-4.5-4 6-.6z" fill="#f2cf74"/>' +
-              '<text x="200" y="129" font-family="monospace" font-size="9.5" fill="#f7eedc">3rd</text>' +
-              '</g>' +
-              '<circle cx="180" cy="85" r="74" fill="none" stroke="#b88435" stroke-width="6"/>' +
-              '</svg>',
-            html: 'Through the telescope lens, three cloth banners flutter on the rooftop weathervane from <strong>top to bottom</strong>:<br><br><strong>1. Crescent → 2. Leaf → 3. Star</strong>.',
-            journal: {
-              id: 'j4_telescope',
-              roomId: 4,
-              title: 'Weathervane Banners',
-              badge: 'Crescent · Leaf · Star',
-              text: 'Seen through the telescope from top to bottom: <strong>Crescent → Leaf → Star</strong>.'
+          },
+          {
+            id: 'sun_projector',
+            onClick: function (state, sel, api) {
+              if (state.flags.r4_prism_placed) {
+                api.play('playPrismBeam');
+                api.setMessage('Warm sunlight streams cleanly through the Amber Prism toward the relay table.', 'info');
+                return;
+              }
+              if (sel === 'amber_prism') {
+                api.removeItem('amber_prism');
+                api.setFlag('r4_prism_placed', true);
+                api.play('playPrismBeam');
+                api.setMessage('Golden sunlight ignites inside the prism and casts a steady beam onto the relay table!', 'success');
+              } else {
+                api.play('playClick');
+                api.setMessage('An empty brass triangular cradle sits aligned with the afternoon sun.', 'info');
+              }
             }
-          });
-        }
-      },
-      {
-        id: 'celestial_chest',
-        onClick: function (state, _selected, api) {
-          if (state.flags.r4_chest_open) {
-            api.play('playClick');
-            api.setMessage('The Celestial Chest is already unlocked and empty.', 'info');
-            return;
+          },
+          {
+            id: 'telescope',
+            onClick: function (_s, _sel, api) {
+              api.openTelescopeModal({
+                onSharp: function (tower) {
+                  api.addJournal({
+                    id: 'j4_tower_' + tower.dir, roomId: 4,
+                    title: tower.title + ' (' + tower.dir + ')',
+                    text: 'Through the focused brass telescope, the <strong>' + tower.dir + '</strong> weathervane bears the <strong>' + tower.sym + '</strong> emblem.'
+                  });
+                }
+              });
+            }
+          },
+          { id: 'mirror_table', onClick: function (_s, _sel, api) { api.goToView('mirror_closeup', 'in'); } },
+          { id: 'celestial_chest', onClick: function (_s, _sel, api) { api.goToView('chest_closeup', 'in'); } },
+          {
+            id: 'garden_steps',
+            onClick: function (state, _sel, api) {
+              if (state.flags.r4_mirrors_solved) {
+                api.goToRoom(5);
+              } else {
+                api.play('playError');
+                api.setMessage('The iron gate overlooking the sunset steps remains locked.', 'info');
+              }
+            }
           }
-          api.openSymbolLock({
-            eyebrow: 'Room 4 · Celestial Chest',
-            title: '3-Emblem Weathervane Lock',
-            subtitle: 'Set the three brass dials to match the weathervane banners from top to bottom.',
-            slotsCount: 3,
-            symbols: ['crescent', 'leaf', 'star', 'sun'],
-            solution: ['crescent', 'leaf', 'star'],
-            onSuccess: function () {
-              api.setFlag('r4_chest_open', true);
+        ]
+      },
+
+      /* === UP: GLASS DOME ZENITH (Snowflake Motif + Hanging Cobalt Lens) === */
+      dome_ceiling: {
+        label: 'Dome Zenith',
+        exits: { down: 'main' },
+        renderSvg: function (state) {
+          const pulled = Boolean(state.flags.r4_lanyard_pulled);
+          const gotCobalt = Boolean(state.flags.r4_got_cobalt || state.flags.r4_cobalt_installed);
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Glass Dome Ceiling">
+            ${defs()}
+            <rect width="960" height="540" fill="#2c5368"/>
+            <g stroke="#d5eef7" stroke-width="2" opacity="0.22">
+              <circle cx="480" cy="240" r="210" fill="none"/><circle cx="480" cy="240" r="146" fill="none"/>
+              <line x1="480" y1="0" x2="480" y2="540"/><line x1="0" y1="240" x2="960" y2="240"/>
+              <line x1="160" y1="0" x2="800" y2="540"/><line x1="800" y1="0" x2="160" y2="540"/>
+            </g>
+            <!-- Frosted Crystal Snowflake Zenith (unlabeled Winter motif) -->
+            <g class="hotspot" data-hotspot="snowflake_zenith" aria-label="Frosted crystal apex">
+              <circle cx="480" cy="240" r="96" fill="rgba(186,232,250,0.18)" stroke="#d9f0fa" stroke-width="4"/>
+              <g transform="translate(480,240)" stroke="#dcf4ff" stroke-width="7" stroke-linecap="round">
+                <line x1="0" y1="-64" x2="0" y2="64"/>
+                <line x1="-55" y1="-32" x2="55" y2="32"/>
+                <line x1="55" y1="-32" x2="-55" y2="32"/>
+                <path d="M-14 -48 L0 -34 L14 -48 M-14 48 L0 34 L14 48" fill="none" stroke-width="5"/>
+                <path d="M-46 -12 L-30 -18 L-34 -34 M46 12 L30 18 L34 34" fill="none" stroke-width="5"/>
+                <path d="M34 -34 L30 -18 L46 -12 M-34 34 L-30 18 L-46 12" fill="none" stroke-width="5"/>
+              </g>
+              <rect class="hit-area" x="378" y="138" width="204" height="204" rx="102"/>
+              <circle class="hotspot-pulse-ring" cx="480" cy="240" r="96"/>
+            </g>
+
+            <!-- Astrolabe Lanyard & Cradle -->
+            <line x1="712" y1="0" x2="712" y2="${pulled ? 344 : 186}" stroke="#ebd08f" stroke-width="4"/>
+            <g class="hotspot" data-hotspot="astrolabe_lanyard" aria-label="Hanging silk lanyard">
+              <rect x="692" y="${pulled ? 340 : 182}" width="40" height="44" rx="14" fill="#9c3838" stroke="#ebd08f" stroke-width="3"/>
+              <rect class="hit-area" x="676" y="${pulled ? 326 : 168}" width="72" height="72" rx="24"/>
+              <circle class="hotspot-pulse-ring" cx="712" cy="${pulled ? 362 : 204}" r="36"/>
+            </g>
+            ${pulled && !gotCobalt ? `
+              <g class="hotspot" data-hotspot="cobalt_pickup" aria-label="Cobalt Glass Lens">
+                <line x1="256" y1="0" x2="256" y2="296" stroke="#d9a756" stroke-width="4"/>
+                <circle cx="256" cy="316" r="40" fill="#2f72b8" stroke="url(#r4Brass)" stroke-width="8"/>
+                <circle cx="242" cy="302" r="10" fill="#b7e2ff" opacity="0.65"/>
+                <rect class="hit-area" x="206" y="266" width="100" height="100" rx="50"/>
+                <circle class="hotspot-pulse-ring" cx="256" cy="316" r="46"/>
+              </g>
+            ` : (!pulled ? `
+              <line x1="256" y1="0" x2="256" y2="86" stroke="#d9a756" stroke-width="4"/>
+              <circle cx="256" cy="96" r="22" fill="#2f72b8" opacity="0.7" stroke="url(#r4Brass)" stroke-width="4"/>
+            ` : '')}
+            <rect width="960" height="540" fill="url(#r4Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'snowflake_zenith',
+            onClick: function (_s, _sel, api) {
+              api.setFlag('r4_snowflake_seen', true);
+              api.openInspect({
+                eyebrow: 'Dome Zenith',
+                title: 'Crystal Star Apex',
+                svg: `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" fill="#224254"/><g transform="translate(100,75)" stroke="#dcf4ff" stroke-width="5" stroke-linecap="round"><line x1="0" y1="-44" x2="0" y2="44"/><line x1="-38" y1="-22" x2="38" y2="22"/><line x1="38" y1="-22" x2="-38" y2="22"/></g></svg>`,
+                html: 'At the very crown of the Glass Dome Observatory gleams a six-pointed frosted crystal <strong>snowflake</strong>.',
+                journal: {
+                  id: 'j4_snowflake_motif', roomId: 4, title: 'Observatory Dome Apex',
+                  text: 'A frosted crystal <strong>snowflake</strong> anchors the zenith of the Glass Dome Observatory.'
+                }
+              });
+            }
+          },
+          {
+            id: 'astrolabe_lanyard',
+            onClick: function (state, _sel, api) {
+              if (state.flags.r4_lanyard_pulled) {
+                api.play('playClick');
+                api.setMessage('The pulley chain rests slack at its lower stop.', 'info');
+                return;
+              }
+              api.setFlag('r4_lanyard_pulled', true);
+              api.play('playGearTurn');
+              api.setMessage('A brass pulley hums overhead, lowering a glowing blue optical lens!', 'success');
+            }
+          },
+          {
+            id: 'cobalt_pickup',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r4_lanyard_pulled || state.flags.r4_got_cobalt) return;
+              api.setFlag('r4_got_cobalt', true);
+              api.addItem('cobalt_filter');
+              api.setMessage('You unclip the Cobalt Glass Lens from the brass cradle.', 'success');
+            }
+          }
+        ]
+      },
+
+      /* === DOWN: INLAID FLOOR COMPASS === */
+      compass_floor: {
+        label: 'Inlaid Compass',
+        exits: { up: 'main' },
+        renderSvg: function (state) {
+          const dusted = Boolean(state.flags.r4_compass_dusted);
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Observatory Floor Compass">
+            ${defs()}
+            <rect width="960" height="540" fill="#a8b4b0"/>
+            <g class="hotspot" data-hotspot="compass_ring" aria-label="${dusted ? 'Brass directional compass' : 'Leaf-covered marble inlay'}">
+              <circle cx="480" cy="270" r="188" fill="#1e3138" stroke="url(#r4Brass)" stroke-width="12"/>
+              <circle cx="480" cy="270" r="154" fill="none" stroke="#d9a756" stroke-width="2" stroke-dasharray="8 6"/>
+              <polygon points="480,104 504,270 480,436 456,270" fill="#b88435" opacity="0.52"/>
+              <polygon points="314,270 480,246 646,270 480,294" fill="#d9a756" opacity="0.65"/>
+              <text x="480" y="138" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#fff2be">N</text>
+              <text x="618" y="280" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#fff2be">E</text>
+              <text x="480" y="422" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#fff2be">S</text>
+              <text x="342" y="280" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#8ca6ad">W</text>
+              ${dusted ? `
+                <circle cx="618" cy="222" r="18" fill="#d9a756"/><text x="618" y="229" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#1b2629">1</text>
+                <circle cx="536" cy="404" r="18" fill="#d9a756"/><text x="536" y="411" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#1b2629">2</text>
+                <circle cx="424" cy="134" r="18" fill="#d9a756"/><text x="424" y="141" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#1b2629">3</text>
+              ` : `
+                <ellipse cx="448" cy="220" rx="88" ry="52" fill="#6b5134" opacity="0.94"/>
+                <ellipse cx="556" cy="306" rx="96" ry="58" fill="#5e472b" opacity="0.94"/>
+                <ellipse cx="486" cy="382" rx="74" ry="38" fill="#755a3b" opacity="0.94"/>
+                <ellipse cx="598" cy="212" rx="52" ry="34" fill="#664f33" opacity="0.9"/>
+              `}
+              <rect class="hit-area" x="284" y="74" width="392" height="392" rx="196"/>
+              <circle class="hotspot-pulse-ring" cx="480" cy="270" r="176"/>
+            </g>
+            <rect width="960" height="540" fill="url(#r4Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'compass_ring',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r4_compass_dusted) {
+                api.setFlag('r4_compass_dusted', true);
+                api.play('playPaper');
+                api.addJournal({
+                  id: 'j4_compass', roomId: 4, title: 'Inlaid Floor Compass',
+                  text: 'Beneath the swept leaves, brass numerals mark the compass bearings: <strong>1: E → 2: S → 3: N</strong>.'
+                });
+                api.setMessage('You brush aside the dried leaves! Three stamped brass numerals mark E (1), S (2), and N (3).', 'success');
+              } else {
+                api.openInspect({
+                  eyebrow: 'Marble Inlay',
+                  title: 'Compass Bearing Sequence',
+                  badge: '1: E · 2: S · 3: N',
+                  html: 'Small brass rivets beside the cardinal letters read <strong>1 at East</strong>, <strong>2 at South</strong>, and <strong>3 at North</strong>.',
+                  journal: {
+                    id: 'j4_compass', roomId: 4, title: 'Inlaid Floor Compass',
+                    text: 'Beneath the swept leaves, brass numerals mark the compass bearings: <strong>1: E → 2: S → 3: N</strong>.'
+                  }
+                });
+              }
+            }
+          }
+        ]
+      },
+
+      /* === CLOSE-UP: CELESTIAL CHEST (6-Symbol Lock + False Bottom) === */
+      chest_closeup: {
+        label: 'Celestial Chest',
+        isCloseup: true,
+        parentView: 'main',
+        renderSvg: function (state) {
+          const f = state.flags;
+          const open = Boolean(f.r4_chest_open);
+          const fbOpen = Boolean(f.r4_false_bottom_open);
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Celestial Chest Close-up">
+            ${defs()}
+            <rect width="960" height="540" fill="#1b2c33"/>
+            ${!open ? `
+              <rect x="200" y="136" width="560" height="316" rx="18" fill="#2b4352" stroke="url(#r4Brass)" stroke-width="8"/>
+              <path d="M200 176 Q480 62 760 176 Z" fill="#223642" stroke="url(#r4Brass)" stroke-width="8"/>
+              <g class="hotspot" data-hotspot="chest_lock" aria-label="Three-ring celestial lock">
+                <rect x="318" y="254" width="324" height="106" rx="16" fill="#17242b" stroke="url(#r4Brass)" stroke-width="5"/>
+                <circle cx="388" cy="307" r="32" fill="#293d4a" stroke="#ebd08f" stroke-width="3"/>
+                <circle cx="480" cy="307" r="32" fill="#293d4a" stroke="#ebd08f" stroke-width="3"/>
+                <circle cx="572" cy="307" r="32" fill="#293d4a" stroke="#ebd08f" stroke-width="3"/>
+                <rect class="hit-area" x="308" y="244" width="344" height="126" rx="20"/>
+                <circle class="hotspot-pulse-ring" cx="480" cy="307" r="76"/>
+              </g>
+            ` : `
+              <!-- Open velvet tray -->
+              <rect x="174" y="84" width="612" height="378" rx="16" fill="#233742" stroke="url(#r4Brass)" stroke-width="8"/>
+              <rect x="206" y="116" width="548" height="314" rx="10" fill="${fbOpen ? '#18242b' : '#57242a'}" stroke="#8f6422" stroke-width="3"/>
+              ${!fbOpen ? `
+                <g class="hotspot" data-hotspot="silk_tab" aria-label="Silk pull-tab">
+                  <rect x="626" y="242" width="112" height="58" rx="12" fill="#d9a756" stroke="#5c3b10" stroke-width="3"/>
+                  <text x="682" y="277" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#241c15">Pull Tab</text>
+                  <rect class="hit-area" x="614" y="230" width="136" height="82" rx="16"/>
+                  <circle class="hotspot-pulse-ring" cx="682" cy="271" r="46"/>
+                </g>
+              ` : `
+                ${!f.r4_got_moon ? `
+                  <g class="hotspot" data-hotspot="moon_half_pickup" aria-label="Silver Moon Half">
+                    <path d="M368 188 A78 78 0 0 0 368 344 Z" fill="#c7d8e8" stroke="#eef6ff" stroke-width="4"/>
+                    <rect class="hit-area" x="280" y="176" width="110" height="180" rx="18"/>
+                    <circle class="hotspot-pulse-ring" cx="332" cy="266" r="56"/>
+                  </g>
+                ` : ''}
+                ${!f.r4_got_stencil ? `
+                  <g class="hotspot" data-hotspot="stencil_pickup" aria-label="Perforated Brass Stencil">
+                    <rect x="478" y="196" width="186" height="132" rx="8" fill="#cfa052" stroke="#5c3b10" stroke-width="4"/>
+                    <rect x="502" y="220" width="44" height="24" fill="#18242b"/><rect x="588" y="220" width="44" height="24" fill="#18242b"/>
+                    <rect x="502" y="272" width="44" height="24" fill="#18242b"/><rect x="588" y="272" width="44" height="24" fill="#18242b"/>
+                    <rect class="hit-area" x="466" y="186" width="210" height="152" rx="12"/>
+                    <circle class="hotspot-pulse-ring" cx="571" cy="262" r="62"/>
+                  </g>
+                ` : ''}
+              `}
+            `}
+            <rect width="960" height="540" fill="url(#r4Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'chest_lock',
+            onClick: function (state, _sel, api) {
+              if (state.flags.r4_chest_open) return;
+              api.openSymbolLock({
+                eyebrow: 'Celestial Chest',
+                title: 'Align the Three Bearings',
+                symbols: ['crescent', 'leaf', 'star', 'sun', 'acorn', 'snowflake'],
+                solution: ['leaf', 'star', 'crescent'],
+                onSuccess: function () {
+                  api.setFlag('r4_chest_open', true);
+                  api.setMessage('The chest lid unlocks over a crimson velvet tray—with a silk tab tucked at the edge.', 'success');
+                }
+              });
+            }
+          },
+          {
+            id: 'silk_tab',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r4_chest_open || state.flags.r4_false_bottom_open) return;
+              api.setFlag('r4_false_bottom_open', true);
+              api.play('playPaper');
+              api.setMessage('The velvet tray lifts clean away, revealing a hidden false bottom!', 'success');
+            }
+          },
+          {
+            id: 'moon_half_pickup',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r4_false_bottom_open || state.flags.r4_got_moon) return;
+              api.setFlag('r4_got_moon', true);
               api.addItem('moon_half');
-              api.addJournal({
-                id: 'j4_seasons_hint',
-                roomId: 4,
-                title: 'Crest Assembly Note',
-                badge: 'Combine',
-                text: 'Inside the Celestial Chest: <em>"Join the <strong>Sun</strong> and <strong>Moon Half-Crests</strong> to form the Conservatory Crest for the Grand Gate."</em>'
-              });
-              api.setMessage('The Celestial Chest opens! You found the Moon Half-Crest inside.', 'success');
+              api.setMessage('You lift the Silver Moon Half from the velvet recess.', 'success');
             }
-          });
-        }
-      },
-      {
-        id: 'garden_steps',
-        onClick: function (state, _selected, api) {
-          if (state.unlockedRooms.indexOf(5) !== -1) {
-            api.goToRoom(5);
-            return;
+          },
+          {
+            id: 'stencil_pickup',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r4_false_bottom_open || state.flags.r4_got_stencil) return;
+              api.setFlag('r4_got_stencil', true);
+              api.addItem('stencil_card');
+              api.setMessage('You recover the Perforated Brass Stencil from beneath the tray!', 'success');
+            }
           }
-          api.play('playError');
-          api.setMessage('The archway down to the Grand Garden Gate is sealed until the Crystal Receiver is lit.', 'info');
-        }
+        ]
+      },
+
+      /* === CLOSE-UP: MIRROR RELAY TABLE === */
+      mirror_closeup: {
+        label: 'Mirror Relay Table',
+        isCloseup: true,
+        parentView: 'main',
+        renderSvg: function (state) {
+          const f = state.flags;
+          const prismIn = Boolean(f.r4_prism_placed);
+          const solved = Boolean(f.r4_mirrors_solved);
+          const gotSun = Boolean(f.r4_got_sun);
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Mirror Relay Table Close-up">
+            ${defs()}
+            <rect width="960" height="540" fill="#182721"/>
+            <rect x="130" y="64" width="700" height="412" rx="18" fill="#1d3228" stroke="url(#r4Brass)" stroke-width="8"/>
+            <g class="hotspot" data-hotspot="relay_surface" aria-label="Optical relay board">
+              <rect x="172" y="106" width="616" height="328" rx="12" fill="#13221b" stroke="rgba(217,167,86,0.45)" stroke-width="3"/>
+              ${prismIn ? `<line x1="172" y1="224" x2="420" y2="224" stroke="rgba(255,220,115,0.48)" stroke-width="14"/><line x1="172" y1="224" x2="420" y2="224" stroke="#fff7cf" stroke-width="4"/>` : ''}
+              <polygon points="480,186 518,224 480,262 442,224" fill="#a2dde8" opacity="0.72" stroke="#fffbe0" stroke-width="3"/>
+              <circle cx="708" cy="284" r="32" fill="${solved ? '#ffe680' : '#9c7830'}" stroke="#fff7cf" stroke-width="4"/>
+              <circle cx="252" cy="284" r="32" fill="${solved ? '#8ad0ff' : '#4a647a'}" stroke="#e8f5ff" stroke-width="4"/>
+              ${solved && !gotSun ? '' : `<rect class="hit-area" x="166" y="100" width="628" height="340" rx="14"/>`}
+              <circle class="hotspot-pulse-ring" cx="480" cy="224" r="64"/>
+            </g>
+            ${solved && !gotSun ? `
+              <g class="hotspot" data-hotspot="sun_half_pickup" aria-label="Gold Sun Half">
+                <circle cx="480" cy="296" r="68" fill="#ffe680" opacity="0.22" class="anim-glow-pulse"/>
+                <path d="M480 226 A70 70 0 0 1 480 366 Z" fill="#f2be5c" stroke="#fff7cf" stroke-width="4"/>
+                <rect class="hit-area" x="458" y="216" width="112" height="160" rx="22"/>
+                <circle class="hotspot-pulse-ring" cx="516" cy="296" r="56"/>
+              </g>
+            ` : ''}
+            <rect width="960" height="540" fill="url(#r4Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'relay_surface',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r4_prism_placed) {
+                api.play('playError');
+                api.setMessage('The optical channels sit cold and dark. First seat a prism inside the Sun Projector.', 'info');
+                return;
+              }
+              if (state.flags.r4_mirrors_solved) {
+                api.play('playPrismBeam');
+                api.setMessage('Both crystal receptors blaze steadily under four aligned mirrors.', 'info');
+                return;
+              }
+              api.openMirrorModal({
+                onSuccess: function () {
+                  api.setFlag('r4_mirrors_solved', true);
+                  api.unlockRoom(5);
+                  api.addJournal({
+                    id: 'j4_mirrors', roomId: 4, title: 'Dual Relay Aligned',
+                    text: 'With the Cobalt Lens installed, <strong>4 moveable mirrors</strong> lit both the Sun and Moon crystals and unlocked Room 5.'
+                  });
+                  api.setMessage('Both crystals ignite! Room 5 unlocks and the Gold Sun Half rises in its cradle.', 'success');
+                }
+              });
+            }
+          },
+          {
+            id: 'sun_half_pickup',
+            onClick: function (state, _sel, api) {
+              if (!state.flags.r4_mirrors_solved || state.flags.r4_got_sun) return;
+              api.setFlag('r4_got_sun', true);
+              api.addItem('sun_half');
+              api.setMessage('You lift the radiant Gold Sun Half!', 'success');
+            }
+          }
+        ]
       }
-    ]
+    },
+
+    renderSvg: function (state) { return this.views[state.currentView] ? this.views[state.currentView].renderSvg(state) : this.views.main.renderSvg(state); }
   });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,4 +1,4 @@
-/* Room 5: The Grand Garden Gate (Cross-Room Finale) */
+/* Room 5: The Grand Garden Gate (v3 Finale — Zero Ugly Text Pills, 3 Iron Bolts, Perforated Stencil Overlay, Rotating Crest) */
 (function (root) {
   'use strict';
 
@@ -7,395 +7,390 @@
 
   root.GAME_HINTS.push(
     {
-      id: 'h5_plaque',
-      roomId: 5,
-      title: 'Read the Carved Stone Plaque',
+      id: 'h5_stencil', roomId: 5, title: 'Inspect the Carved Stone Plaque',
       prereqsMet: function () { return true; },
-      isSolved: function (s) { return Boolean(s.flags.r5_plaque_read); },
+      isSolved: function (s) { return Boolean(s.flags.r5_stencil_applied); },
       tiers: [
-        'A carved stone plaque stands on the left pillar beside the Grand Garden Gate.',
-        'It lists all three final seals and reminds you which clues to pull from Rooms 1–4.',
-        'Click the Stone Plaque on the left to read the three gate instructions and save them to your Clue Journal.'
+        'Use the left camera arrow to read the carved stone plaque beside the gate.',
+        'The dense verse hides four exact apertures when viewed through the Perforated Brass Stencil from Room 4.',
+        'Pan Left to the Plaque → click it → toggle Apply Brass Stencil (or use the stencil card directly on the stone).'
       ]
     },
     {
-      id: 'h5_crest',
-      roomId: 5,
-      title: 'Seat the Conservatory Crest',
-      prereqsMet: function () { return true; },
-      isSolved: function (s) { return Boolean(s.flags.r5_crest_placed); },
-      tiers: [
-        'The center medallion socket of the iron gate is waiting for a full Sun-and-Moon crest.',
-        'If you do not have the Conservatory Crest yet, check Room 4\'s Mirror Table and Celestial Chest and combine the two halves.',
-        'Select the Conservatory Crest in your satchel and click the round medallion socket in the center of the Grand Garden Gate.'
-      ]
-    },
-    {
-      id: 'h5_seasons',
-      roomId: 5,
-      title: 'Unlock the 4-Season Arch',
+      id: 'h5_seasons', roomId: 5, title: 'Unlock the Four-Season Seal',
       prereqsMet: function () { return true; },
       isSolved: function (s) { return Boolean(s.flags.r5_seasons_solved); },
       tiers: [
-        'The gate\'s upper arch holds four seasonal emblem dials.',
-        'Check your Clue Journal for all four seasonal emblems, then enter them in REVERSE order: Winter → Autumn → Summer → Spring.',
-        'Click the 4-Season Arch and set the dials to: Snowflake, Acorn, Sun, Leaf.'
+        'Remember the unlabeled motifs hidden overhead in Rooms 1 through 4 (Look UP in each room!).',
+        'Room 1: Leaf · Room 2: Sun · Room 3: Acorn · Room 4: Snowflake. The stone plaque asks for the reverse order.',
+        'Set the left emblem ring to Snowflake → Acorn → Sun → Leaf.'
       ]
     },
     {
-      id: 'h5_grand_code',
-      roomId: 5,
-      title: 'Enter the 4-Digit Grand Code',
+      id: 'h5_crest', roomId: 5, title: 'Seat & Align the Medallion',
+      prereqsMet: function (s) { return Boolean(s.flags.r4_crest_combined); },
+      isSolved: function (s) { return Boolean(s.flags.r5_crest_placed); },
+      tiers: [
+        'Place your joined Sun & Moon Crest into the center socket of the wrought-iron gates.',
+        'After seating it, the medallion sits tilted sideways.',
+        'Select Sun & Moon Crest → click the center medallion slot → click it again to rotate upright until the central bolt retracts.'
+      ]
+    },
+    {
+      id: 'h5_code', roomId: 5, title: 'Open the Four-Digit Brass Vault',
       prereqsMet: function () { return true; },
       isSolved: function (s) { return Boolean(s.flags.r5_code_solved); },
       tiers: [
-        'Each of the four digits comes from one of your earlier rooms in order (Room 1, Room 2, Room 3, Room 4).',
-        'Check your Clue Journal: [Wren chimes] · [Golden marigolds] · [Regulator hour] · [Mirrors aligned].',
-        '3 chimes (Room 1), 5 golden marigolds (Room 2), 7 o\'clock hour (Room 3), 4 mirrors (Room 4). Enter 3-5-7-4 on the brass tumbler lock!'
+        'Apply the Brass Stencil over the Stone Plaque to isolate each of the four conservatory figures.',
+        'R1 Skylight numeral = 3 · R2 Open golden marigolds = 5 · R3 Mirrored Regulator hour = 7 · R4 Moveable mirrors placed = 4.',
+        'Enter 3-5-7-4 on the right-hand brass digit tumbler to retract the final iron bolt.'
       ]
     }
   );
 
+  function defs() {
+    return `<defs>
+      <linearGradient id="r5Sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b2e4d"/><stop offset="48%" stop-color="#8b5a69"/><stop offset="82%" stop-color="#e59e67"/><stop offset="100%" stop-color="#fae09f"/></linearGradient>
+      <linearGradient id="r5Brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2d694"/><stop offset="50%" stop-color="#c9933c"/><stop offset="100%" stop-color="#7d5318"/></linearGradient>
+      <radialGradient id="r5Lantern" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe09e" stop-opacity="0.62"/><stop offset="100%" stop-color="#ffe09e" stop-opacity="0"/></radialGradient>
+      <radialGradient id="r5Vig" cx="50%" cy="46%" r="76%"><stop offset="58%" stop-color="#14111c" stop-opacity="0"/><stop offset="100%" stop-color="#14111c" stop-opacity="0.48"/></radialGradient>
+    </defs>`;
+  }
+
+  function fullPoemSvg() {
+    return `<svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
+      <rect width="420" height="230" rx="10" fill="#6b685f" stroke="#3c3a34" stroke-width="4"/>
+      <g font-family="Georgia,serif" font-size="13.5" fill="#2c2a26" text-anchor="middle">
+        <text x="210" y="34">Beneath glass and oak the keeper walked slow,</text>
+        <text x="210" y="58">Counting skylight numerals set high overhead (I),</text>
+        <text x="210" y="82">Pausing by marigolds blooming in gold (II),</text>
+        <text x="210" y="106">Setting the silent tower hour mirrored true (III),</text>
+        <text x="210" y="130">And laying each mirror to brighten two stars (IV).</text>
+        <text x="210" y="164" font-style="italic">Turn the four seals backward—</text>
+        <text x="210" y="186" font-style="italic">from frost back down to spring’s first bud.</text>
+        <text x="210" y="210" font-size="11.5" fill="#46443e">— Grandfather Aurelian</text>
+      </g>
+    </svg>`;
+  }
+
+  function stencilOverlaySvg() {
+    return `<svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
+      <rect width="420" height="230" rx="10" fill="#2b2113" stroke="#d9a756" stroke-width="5"/>
+      <g fill="#6b685f" stroke="#d9a756" stroke-width="2">
+        <rect x="28" y="24" width="168" height="38" rx="6"/>
+        <rect x="224" y="24" width="168" height="38" rx="6"/>
+        <rect x="28" y="82" width="168" height="38" rx="6"/>
+        <rect x="224" y="82" width="168" height="38" rx="6"/>
+        <rect x="44" y="150" width="332" height="46" rx="8"/>
+      </g>
+      <g font-family="Georgia,serif" font-size="12.5" font-weight="700" fill="#fff4cf" text-anchor="middle">
+        <text x="112" y="48">1 · Skylight Numeral</text>
+        <text x="308" y="48">2 · Open Gold Marigolds</text>
+        <text x="112" y="106">3 · Mirrored Dial Hour</text>
+        <text x="308" y="106">4 · Mirrors Placed</text>
+        <text x="210" y="178">REVERSE ORDER: Frost → Autumn → Summer → Spring</text>
+      </g>
+    </svg>`;
+  }
+
   root.GAME_LEVELS.push({
     id: 5,
     title: 'The Grand Garden Gate',
-    mapNote: 'Final three-seal gate to the blooming meadow',
-    enterMessage: 'Golden twilight warms the jasmine atrium. Only the Grand Garden Gate stands between you and the open meadow.',
+    mood: 'Golden twilight beyond three iron seals',
+    mapNote: 'Grand iron gate with three seals & carved stone plaque',
+    defaultView: 'main',
+    enterMessage: 'Cool twilight air drifts through wrought-iron scrollwork overlooking the sunset meadow.',
 
-    getObjective: function (state) {
-      if (state.won) {
-        return 'Congratulations! The Grand Garden Gate stands wide open — click it anytime for your summary.';
-      }
-      const done = [
-        state.flags.r5_crest_placed,
-        state.flags.r5_seasons_solved,
-        state.flags.r5_code_solved
-      ].filter(Boolean).length;
-      return 'Release all 3 seals on the Grand Garden Gate (' + done + '/3 complete). Check the Stone Plaque & Clue Journal!';
-    },
+    views: {
+      /* === MAIN GATE === */
+      main: {
+        label: 'Grand Garden Gate',
+        exits: { left: 'plaque_view' },
+        renderSvg: function (state) {
+          const f = state.flags;
+          const s1 = Boolean(f.r5_seasons_solved);
+          const s2 = Boolean(f.r5_crest_placed);
+          const crestSeated = Boolean(f.r5_crest_seated);
+          const crestRot = typeof f.r5_crest_rot === 'number' ? f.r5_crest_rot : 270;
+          const s3 = Boolean(f.r5_code_solved);
+          const open = Boolean(f.r5_gate_open);
 
-    renderSvg: function (state) {
-      const f = state.flags;
-      const crestIn = Boolean(f.r5_crest_placed);
-      const seasonsDone = Boolean(f.r5_seasons_solved);
-      const codeDone = Boolean(f.r5_code_solved);
-      const gateOpen = Boolean(f.r5_gate_open);
+          const ironShift = open ? 128 : 0;
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Grand Garden Gate">
+            ${defs()}
+            <!-- Twilight Sky & Meadow Beyond -->
+            <rect width="960" height="416" fill="url(#r5Sky)"/>
+            <circle cx="480" cy="242" r="78" fill="#fff0b5" opacity="0.46"/>
+            <path d="M0 330 Q180 268 380 318 T760 302 T960 326 L960 440 L0 440 Z" fill="#465e4d"/>
+            <path d="M0 368 Q240 316 480 362 T960 352 L960 440 L0 440 Z" fill="#2e4535"/>
+            <!-- Cypress silhouettes -->
+            <g fill="#223528" opacity="0.88">
+              <ellipse cx="290" cy="296" rx="18" ry="62"/><ellipse cx="676" cy="288" rx="18" ry="66"/>
+            </g>
+            <!-- Flagstone Path -->
+            <rect y="416" width="960" height="124" fill="#6b6355"/>
+            <polygon points="354,416 606,416 742,540 218,540" fill="#a89878" opacity="0.72"/>
 
-      return `
-      <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="The Grand Garden Gate">
-        <defs>
-          <linearGradient id="r5Sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2c4352"/>
-            <stop offset="46%" stop-color="#c98e57"/>
-            <stop offset="100%" stop-color="#fae0a2"/>
-          </linearGradient>
-          <linearGradient id="r5Meadow" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fae2a2"/>
-            <stop offset="38%" stop-color="#b4d48e"/>
-            <stop offset="100%" stop-color="#406b45"/>
-          </linearGradient>
-          <linearGradient id="r5Brass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f7dca0"/>
-            <stop offset="50%" stop-color="#cc943b"/>
-            <stop offset="100%" stop-color="#784f15"/>
-          </linearGradient>
-          <radialGradient id="r5Glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff6c7" stop-opacity="0.94"/>
-            <stop offset="50%" stop-color="#f2b84b" stop-opacity="0.32"/>
-            <stop offset="100%" stop-color="#f0b953" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="r5Vignette" cx="50%" cy="48%" r="74%">
-            <stop offset="56%" stop-color="#0d1512" stop-opacity="0"/>
-            <stop offset="100%" stop-color="#0d1512" stop-opacity="0.48"/>
-          </radialGradient>
-        </defs>
+            <!-- Floating Golden Fireflies (nested anim wrappers) -->
+            <g transform="translate(240,210)"><g class="anim-firefly"><circle r="3.5" fill="#fff0a6"/></g></g>
+            <g transform="translate(720,180)"><g class="anim-firefly" style="animation-delay:1.8s"><circle r="3" fill="#fff0a6"/></g></g>
+            <g transform="translate(480,126)"><g class="anim-firefly" style="animation-delay:3.2s"><circle r="2.8" fill="#ffe085"/></g></g>
 
-        <!-- Twilight-Gold Sky & Distant Meadow Vista -->
-        <rect width="960" height="420" fill="url(#r5Sky)"/>
-        <path d="M276 420 L276 178 Q480 86 684 178 L684 420 Z" fill="url(#r5Meadow)"/>
-        <!-- Distant layered hills & cypress trees -->
-        <path d="M276 318 Q390 264 495 304 Q595 270 684 310 L684 420 L276 420 Z" fill="#688f5f" opacity="0.48"/>
-        <circle cx="480" cy="240" r="${gateOpen ? 128 : 74}" fill="url(#r5Glow)" class="anim-glow-pulse"/>
-        <ellipse cx="366" cy="282" rx="9" ry="26" fill="#35573c" opacity="0.65"/>
-        <ellipse cx="598" cy="276" rx="10" ry="30" fill="#35573c" opacity="0.65"/>
-        <path d="M402 420 L452 292 L508 292 L558 420 Z" fill="#f3e5c3" opacity="0.9"/>
-        <!-- Meadow wildflowers -->
-        <g>
-          <circle cx="348" cy="368" r="5" fill="#e67e5e"/>
-          <circle cx="378" cy="382" r="4.5" fill="#f7d560"/>
-          <circle cx="592" cy="376" r="5" fill="#f7d560"/>
-          <circle cx="622" cy="366" r="4.5" fill="#e67e5e"/>
-          <circle cx="326" cy="390" r="3.8" fill="#fff4d6"/>
-          <circle cx="642" cy="392" r="3.8" fill="#fff4d6"/>
-        </g>
+            <!-- Stone Gate Piers & Lanterns -->
+            <rect x="136" y="138" width="92" height="288" rx="4" fill="#5b5851" stroke="#36342f" stroke-width="4"/>
+            <rect x="732" y="138" width="92" height="288" rx="4" fill="#5b5851" stroke="#36342f" stroke-width="4"/>
+            <circle cx="182" cy="112" r="74" fill="url(#r5Lantern)" pointer-events="none"/>
+            <circle cx="778" cy="112" r="74" fill="url(#r5Lantern)" pointer-events="none"/>
+            <rect x="164" y="92" width="36" height="46" rx="6" fill="#2c3533" stroke="#d9a756" stroke-width="3"/>
+            <circle cx="182" cy="115" r="9" fill="#ffebaa" class="anim-flicker"/>
+            <rect x="760" y="92" width="36" height="46" rx="6" fill="#2c3533" stroke="#d9a756" stroke-width="3"/>
+            <circle cx="778" cy="115" r="9" fill="#ffebaa" class="anim-flicker"/>
 
-        <!-- Ashlar Stone Masonry Side Pillars -->
-        <rect x="0" y="0" width="276" height="426" fill="#293630"/>
-        <rect x="684" y="0" width="276" height="426" fill="#293630"/>
-        <g stroke="#1b2420" stroke-width="2" opacity="0.45">
-          <line x1="0" y1="86" x2="276" y2="86"/>
-          <line x1="0" y1="172" x2="276" y2="172"/>
-          <line x1="0" y1="258" x2="276" y2="258"/>
-          <line x1="0" y1="344" x2="276" y2="344"/>
-          <line x1="684" y1="86" x2="960" y2="86"/>
-          <line x1="684" y1="172" x2="960" y2="172"/>
-          <line x1="684" y1="258" x2="960" y2="258"/>
-          <line x1="684" y1="344" x2="960" y2="344"/>
-        </g>
-        <path d="M0 420 L0 120 Q480 -20 960 120 L960 420 Z" fill="none" stroke="#1e2e25" stroke-width="18"/>
-        <rect x="252" y="138" width="32" height="288" fill="#726c5f" stroke="#36332c" stroke-width="3"/>
-        <rect x="676" y="138" width="32" height="288" fill="#726c5f" stroke="#36332c" stroke-width="3"/>
-        <!-- Subtle moss patches -->
-        <g fill="#4f7a55" opacity="0.42" pointer-events="none">
-          <ellipse cx="268" cy="186" rx="10" ry="5"/>
-          <ellipse cx="692" cy="242" rx="11" ry="6"/>
-        </g>
+            <!-- Three Top Iron Locking Bolts (retract green when solved) -->
+            <g pointer-events="none">
+              <rect x="332" y="96" width="84" height="16" rx="8" fill="#1e2426" stroke="#6d787a" stroke-width="2"/>
+              <rect x="${s1 ? 334 : 368}" y="98" width="46" height="12" rx="6" fill="${s1 ? '#6cd48c' : '#a3b0b2'}"/>
+              <rect x="438" y="96" width="84" height="16" rx="8" fill="#1e2426" stroke="#6d787a" stroke-width="2"/>
+              <rect x="${s2 ? 440 : 474}" y="98" width="46" height="12" rx="6" fill="${s2 ? '#6cd48c' : '#a3b0b2'}"/>
+              <rect x="544" y="96" width="84" height="16" rx="8" fill="#1e2426" stroke="#6d787a" stroke-width="2"/>
+              <rect x="${s3 ? 546 : 580}" y="98" width="46" height="12" rx="6" fill="${s3 ? '#6cd48c' : '#a3b0b2'}"/>
+            </g>
 
-        <!-- Flagstone Floor -->
-        <rect y="420" width="960" height="120" fill="#595348"/>
-        <rect y="420" width="960" height="14" fill="#181c18" opacity="0.32"/>
-        <g stroke="#3b362e" stroke-width="2" opacity="0.5">
-          <line x1="0" y1="458" x2="960" y2="458"/>
-          <line x1="0" y1="500" x2="960" y2="500"/>
-          <line x1="180" y1="420" x2="140" y2="540"/>
-          <line x1="400" y1="420" x2="390" y2="540"/>
-          <line x1="560" y1="420" x2="570" y2="540"/>
-          <line x1="780" y1="420" x2="820" y2="540"/>
-        </g>
+            <!-- Wrought-Iron Gate Leaves -->
+            <g stroke="#1b2224" stroke-width="8" fill="none">
+              <!-- Left Leaf -->
+              <g transform="translate(${-ironShift},0)">
+                <rect x="228" y="148" width="250" height="268" fill="rgba(22,30,32,0.18)"/>
+                <line x1="278" y1="148" x2="278" y2="416"/><line x1="328" y1="148" x2="328" y2="416"/>
+                <line x1="378" y1="148" x2="378" y2="416"/><line x1="428" y1="148" x2="428" y2="416"/>
+              </g>
+              <!-- Right Leaf -->
+              <g transform="translate(${ironShift},0)">
+                <rect x="482" y="148" width="250" height="268" fill="rgba(22,30,32,0.18)"/>
+                <line x1="532" y1="148" x2="532" y2="416"/><line x1="582" y1="148" x2="582" y2="416"/>
+                <line x1="632" y1="148" x2="632" y2="416"/><line x1="682" y1="148" x2="682" y2="416"/>
+              </g>
+            </g>
 
-        <!-- Climbing jasmine garlands -->
-        <g pointer-events="none">
-          <path d="M18 14 Q140 94 256 164 M942 14 Q820 94 704 164" fill="none" stroke="#457054" stroke-width="6.5"/>
-          <circle cx="90" cy="60" r="6" fill="#fcf7ea"/>
-          <circle cx="152" cy="100" r="6" fill="#fcf7ea"/>
-          <circle cx="212" cy="138" r="6" fill="#fcf7ea"/>
-          <circle cx="870" cy="60" r="6" fill="#fcf7ea"/>
-          <circle cx="808" cy="100" r="6" fill="#fcf7ea"/>
-          <circle cx="748" cy="138" r="6" fill="#fcf7ea"/>
-        </g>
-
-        <!-- Warm Glowing Stone Lanterns -->
-        <g pointer-events="none">
-          <circle cx="213" cy="332" r="46" fill="url(#r5Glow)" class="anim-glow-pulse"/>
-          <rect x="200" y="348" width="26" height="72" fill="#7c7567"/>
-          <rect x="192" y="318" width="42" height="30" rx="4" fill="#ffe9a6" stroke="#4f4a3f" stroke-width="4"/>
-          <polygon points="184,318 213,296 242,318" fill="#5b564c"/>
-
-          <circle cx="747" cy="332" r="46" fill="url(#r5Glow)" class="anim-glow-pulse"/>
-          <rect x="734" y="348" width="26" height="72" fill="#7c7567"/>
-          <rect x="726" y="318" width="42" height="30" rx="4" fill="#ffe9a6" stroke="#4f4a3f" stroke-width="4"/>
-          <polygon points="718,318 747,296 776,318" fill="#5b564c"/>
-        </g>
-
-        <!-- Drifting Twilight Golden Fireflies -->
-        <g pointer-events="none">
-          <g transform="translate(132, 146)"><g class="anim-firefly" style="animation-delay:0s"><circle r="3.4" fill="#fff09c"/><circle r="8" fill="#f7c84d" opacity="0.28"/></g></g>
-          <g transform="translate(244, 240)"><g class="anim-firefly" style="animation-delay:1.2s"><circle r="2.8" fill="#fff09c"/><circle r="7" fill="#f7c84d" opacity="0.25"/></g></g>
-          <g transform="translate(722, 188)"><g class="anim-firefly" style="animation-delay:2.4s"><circle r="3.2" fill="#fff09c"/><circle r="8" fill="#f7c84d" opacity="0.28"/></g></g>
-          <g transform="translate(838, 134)"><g class="anim-firefly" style="animation-delay:0.8s"><circle r="2.8" fill="#fff09c"/><circle r="7" fill="#f7c84d" opacity="0.25"/></g></g>
-          <g transform="translate(480, 122)"><g class="anim-firefly" style="animation-delay:1.8s"><circle r="3" fill="#fff09c"/><circle r="7.5" fill="#f7c84d" opacity="0.26"/></g></g>
-        </g>
-
-        <!-- Carved Stone Plaque (Hotspot) -->
-        <g class="hotspot" data-hotspot="gate_plaque" aria-label="Carved stone plaque with final gate instructions">
-          <rect x="49" y="201" width="142" height="178" rx="10" fill="rgba(10,14,12,0.34)"/>
-          <rect x="44" y="196" width="142" height="178" rx="10" fill="#7a7365" stroke="#464137" stroke-width="4"/>
-          <rect x="56" y="208" width="118" height="154" rx="6" fill="#d4ccb8" stroke="#99917e" stroke-width="2"/>
-          <text x="115" y="234" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="#2b241c">FINAL SEALS</text>
-          <line x1="72" y1="246" x2="158" y2="246" stroke="#857b66" stroke-width="1.5"/>
-          <text x="115" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#3a3126">I. Sun &amp; Moon Crest</text>
-          <text x="115" y="302" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#3a3126">II. Reverse Seasons</text>
-          <text x="115" y="332" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#3a3126">III. 4-Digit Code</text>
-          <rect class="hit-area" x="38" y="188" width="154" height="192" rx="12"/>
-          <circle class="hotspot-pulse-ring" cx="115" cy="285" r="52"/>
-        </g>
-
-        <!-- Grand Garden Gate Doors -->
-        ${gateOpen ? `
-          <g class="hotspot" data-hotspot="garden_gate" aria-label="Open Grand Garden Gate to Victory">
-            <path d="M276 420 L318 190 L318 420 Z" fill="#1e2d25" stroke="url(#r5Brass)" stroke-width="4"/>
-            <path d="M684 420 L642 190 L642 420 Z" fill="#1e2d25" stroke="url(#r5Brass)" stroke-width="4"/>
-            <rect x="372" y="290" width="216" height="46" rx="12" fill="rgba(24,44,34,0.9)" stroke="#ebd08f" stroke-width="2.5"/>
-            <text x="480" y="319" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#fff2be">Garden Open! Summary</text>
-            <rect class="hit-area" x="280" y="150" width="400" height="274" rx="16"/>
-          </g>
-        ` : `
-          <g stroke="#1e2622" stroke-width="7" fill="none">
-            <path d="M280 420 L280 180 Q480 94 680 180 L680 420"/>
-            <line x1="330" y1="166" x2="330" y2="420"/>
-            <line x1="380" y1="146" x2="380" y2="420"/>
-            <line x1="430" y1="136" x2="430" y2="420"/>
-            <line x1="480" y1="132" x2="480" y2="420"/>
-            <line x1="530" y1="136" x2="530" y2="420"/>
-            <line x1="580" y1="146" x2="580" y2="420"/>
-            <line x1="630" y1="166" x2="630" y2="420"/>
-            <line x1="280" y1="292" x2="680" y2="292"/>
-          </g>
-          <!-- Gilded finials along iron gate curve -->
-          <g fill="url(#r5Brass)" pointer-events="none">
-            <circle cx="330" cy="166" r="4.5"/>
-            <circle cx="380" cy="146" r="4.5"/>
-            <circle cx="430" cy="136" r="4.5"/>
-            <circle cx="480" cy="132" r="5.5"/>
-            <circle cx="530" cy="136" r="4.5"/>
-            <circle cx="580" cy="146" r="4.5"/>
-            <circle cx="630" cy="166" r="4.5"/>
-          </g>
-
-          <!-- Seal 1: 4-Season Arch Lock (Hotspot) -->
-          <g class="hotspot" data-hotspot="seasons_lock" aria-label="Four-Season Emblem Arch Lock">
-            <rect x="348" y="152" width="264" height="54" rx="26" fill="${seasonsDone ? '#28523a' : '#26302b'}" stroke="${seasonsDone ? '#8be0a2' : '#d9a756'}" stroke-width="3.5"/>
-            <text x="480" y="176" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="${seasonsDone ? '#d8ffdf' : '#ebd08f'}">${seasonsDone ? '✓ SEASONS ALIGNED' : '4-SEASON ARCH LOCK'}</text>
-            <text x="480" y="194" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" fill="#f6efe2">${seasonsDone ? 'Snowflake · Acorn · Sun · Leaf' : 'Click to turn the 4 emblems'}</text>
-            <rect class="hit-area" x="340" y="144" width="280" height="70" rx="28"/>
-            <circle class="hotspot-pulse-ring" cx="480" cy="179" r="44"/>
-          </g>
-
-          <!-- Seal 2: Center Conservatory Crest Socket (Hotspot) -->
-          <g class="hotspot" data-hotspot="gate_crest_slot" aria-label="Center Conservatory Crest Socket">
-            ${crestIn ? `<circle cx="480" cy="284" r="56" fill="url(#r5Glow)" class="anim-glow-pulse"/>` : ''}
-            <circle cx="480" cy="284" r="42" fill="${crestIn ? '#284a37' : '#1e2521'}" stroke="${crestIn ? '#8be0a2' : '#d9a756'}" stroke-width="5"/>
-            ${crestIn ? `
-              <path d="M480 250 A34 34 0 0 1 480 318 Z" fill="#f0b953"/>
-              <path d="M480 250 A34 34 0 0 0 480 318 Z" fill="#cbdbe0"/>
-              <circle cx="480" cy="284" r="8" fill="#fff7d4" stroke="#8f6422" stroke-width="2"/>
+            ${open ? `
+              <!-- Open Path to Victory -->
+              <g class="hotspot" data-hotspot="garden_gate" aria-label="Step into the meadow">
+                <circle cx="480" cy="296" r="108" fill="#ffeaa3" opacity="0.28" class="anim-glow-pulse"/>
+                <path d="M446 312 L480 264 L514 312" fill="none" stroke="#fff7cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect class="hit-area" x="358" y="176" width="244" height="240" rx="120"/>
+              </g>
             ` : `
-              <circle cx="480" cy="284" r="26" fill="none" stroke="#b88435" stroke-width="2" stroke-dasharray="5 4"/>
-              <text x="480" y="288" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" fill="#ebd08f">CREST</text>
+              <!-- Seal 1: Reverse Seasons Emblem Lock (left) -->
+              <g class="hotspot" data-hotspot="seasons_lock" aria-label="Four-season emblem lock">
+                <circle cx="312" cy="284" r="46" fill="#23312e" stroke="${s1 ? '#72d992' : 'url(#r5Brass)'}" stroke-width="6"/>
+                <g stroke="${s1 ? '#72d992' : '#ebd08f'}" stroke-width="3" fill="none">
+                  <circle cx="312" cy="284" r="24"/><line x1="312" y1="252" x2="312" y2="316"/><line x1="280" y1="284" x2="344" y2="284"/>
+                </g>
+                <rect class="hit-area" x="258" y="230" width="108" height="108" rx="54"/>
+                <circle class="hotspot-pulse-ring" cx="312" cy="284" r="52"/>
+              </g>
+
+              <!-- Seal 2: Sun & Moon Crest Socket (center) -->
+              <g class="hotspot" data-hotspot="gate_crest_slot" aria-label="Center medallion socket">
+                <circle cx="480" cy="284" r="54" fill="#1d2624" stroke="${s2 ? '#72d992' : 'url(#r5Brass)'}" stroke-width="7"/>
+                ${crestSeated ? `
+                  <g transform="rotate(${crestRot} 480 284)">
+                    <path d="M480 238 A46 46 0 0 0 480 330 Z" fill="#c7d8e8" stroke="#eef6ff" stroke-width="2"/>
+                    <path d="M480 238 A46 46 0 0 1 480 330 Z" fill="#f2be5c" stroke="#fff7cf" stroke-width="2"/>
+                    <circle cx="480" cy="284" r="10" fill="#fff7cf"/>
+                  </g>
+                ` : `<circle cx="480" cy="284" r="36" fill="none" stroke="#8f6422" stroke-width="2.5" stroke-dasharray="6 4"/>`}
+                <rect class="hit-area" x="420" y="224" width="120" height="120" rx="60"/>
+                <circle class="hotspot-pulse-ring" cx="480" cy="284" r="60"/>
+              </g>
+
+              <!-- Seal 3: 4-Digit Brass Vault Tumbler (right) -->
+              <g class="hotspot" data-hotspot="grand_code_lock" aria-label="Four-digit brass vault">
+                <rect x="602" y="242" width="96" height="84" rx="12" fill="#23312e" stroke="${s3 ? '#72d992' : 'url(#r5Brass)'}" stroke-width="6"/>
+                <g fill="${s3 ? '#72d992' : '#d9a756'}">
+                  <rect x="616" y="268" width="12" height="32" rx="3"/><rect x="634" y="268" width="12" height="32" rx="3"/>
+                  <rect x="652" y="268" width="12" height="32" rx="3"/><rect x="670" y="268" width="12" height="32" rx="3"/>
+                </g>
+                <rect class="hit-area" x="594" y="234" width="112" height="100" rx="16"/>
+                <circle class="hotspot-pulse-ring" cx="650" cy="284" r="54"/>
+              </g>
             `}
-            <rect class="hit-area" x="430" y="234" width="100" height="100" rx="50"/>
-            <circle class="hotspot-pulse-ring" cx="480" cy="284" r="48"/>
-          </g>
+            <rect width="960" height="540" fill="url(#r5Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'seasons_lock',
+            onClick: function (state, _sel, api) {
+              if (state.flags.r5_seasons_solved) {
+                api.play('playClick');
+                api.setMessage('The four-season bolt is already retracted.', 'info');
+                return;
+              }
+              api.openSymbolLock({
+                eyebrow: 'West Iron Seal',
+                title: 'Four-Season Emblem Ring',
+                symbols: ['leaf', 'sun', 'acorn', 'snowflake', 'crescent', 'star'],
+                solution: ['snowflake', 'acorn', 'sun', 'leaf'],
+                onSuccess: function () {
+                  api.setFlag('r5_seasons_solved', true);
+                  api.setMessage('The first iron bolt snaps clear!', 'success');
+                  api.checkVictory();
+                }
+              });
+            }
+          },
+          {
+            id: 'gate_crest_slot',
+            onClick: function (state, sel, api) {
+              if (state.flags.r5_crest_placed) {
+                api.play('playClick');
+                api.setMessage('The Sun & Moon Crest gleams upright; the central bolt is clear.', 'info');
+                return;
+              }
+              if (!state.flags.r5_crest_seated) {
+                if (sel === 'full_crest') {
+                  api.removeItem('full_crest');
+                  api.setFlag('r5_crest_seated', true);
+                  api.setFlag('r5_crest_rot', 270);
+                  api.play('playUnlock');
+                  api.setMessage('The crest catches inside the socket—tilted sideways! Click to rotate it upright.', 'success');
+                } else {
+                  api.play('playClick');
+                  api.setMessage('A circular brass recess waits at the heart of the wrought-iron gates.', 'info');
+                }
+                return;
+              }
+              const nextRot = ((typeof state.flags.r5_crest_rot === 'number' ? state.flags.r5_crest_rot : 270) + 90) % 360;
+              api.setFlag('r5_crest_rot', nextRot);
+              api.play('playGearTurn');
+              if (nextRot === 0) {
+                api.setFlag('r5_crest_placed', true);
+                api.play('playChime');
+                api.setMessage('The Sun & Moon Crest clicks upright and retracts the center bolt!', 'success');
+                api.checkVictory();
+              } else {
+                api.setMessage('The medallion clicks 90° clockwise.', 'info');
+              }
+            }
+          },
+          {
+            id: 'grand_code_lock',
+            onClick: function (state, _sel, api) {
+              if (state.flags.r5_code_solved) {
+                api.play('playClick');
+                api.setMessage('The four-digit brass vault bolt is already retracted.', 'info');
+                return;
+              }
+              api.openDigitLock({
+                eyebrow: 'East Iron Seal',
+                title: 'Grand Brass Vault',
+                digitsCount: 4,
+                solution: '3574',
+                onSuccess: function () {
+                  api.setFlag('r5_code_solved', true);
+                  api.setMessage('The east iron bolt retracts cleanly!', 'success');
+                  api.checkVictory();
+                }
+              });
+            }
+          },
+          {
+            id: 'garden_gate',
+            onClick: function (state, _sel, api) {
+              if (state.flags.r5_gate_open) {
+                api.play('playVictory');
+                api.openVictoryModal();
+              }
+            }
+          }
+        ]
+      },
 
-          <!-- Seal 3: 4-Digit Brass Tumbler Lock (Hotspot) -->
-          <g class="hotspot" data-hotspot="grand_code_lock" aria-label="4-Digit Grand Code Lock">
-            <rect x="378" y="348" width="204" height="58" rx="12" fill="${codeDone ? '#28523a' : '#26302b'}" stroke="${codeDone ? '#8be0a2' : '#d9a756'}" stroke-width="3.5"/>
-            <text x="480" y="374" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="${codeDone ? '#d8ffdf' : '#ebd08f'}">${codeDone ? '✓ CODE 3·5·7·4 UNLOCKED' : '4-DIGIT GRAND CODE'}</text>
-            <text x="480" y="393" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" fill="#f6efe2">${codeDone ? 'Brass bolt released' : 'Click to enter 4 digits'}</text>
-            <rect class="hit-area" x="370" y="340" width="220" height="74" rx="14"/>
-            <circle class="hotspot-pulse-ring" cx="480" cy="377" r="44"/>
-          </g>
-        `}
-
-        <rect width="960" height="540" fill="url(#r5Vignette)" pointer-events="none"/>
-      </svg>`;
+      /* === LEFT: CARVED STONE PLAQUE (Perforated Stencil Overlay) === */
+      plaque_view: {
+        label: 'Stone Plaque',
+        exits: { right: 'main' },
+        renderSvg: function (state) {
+          const applied = Boolean(state.flags.r5_stencil_applied);
+          return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-label="Carved Stone Gate Plaque">
+            ${defs()}
+            <rect width="960" height="540" fill="#2c292b"/>
+            <g class="hotspot" data-hotspot="stone_plaque" aria-label="Carved stone plaque">
+              <rect x="172" y="76" width="616" height="388" rx="18" fill="#6e6b62" stroke="#3c3a34" stroke-width="10"/>
+              <rect x="200" y="104" width="560" height="332" rx="10" fill="#7c786e" stroke="#4f4c45" stroke-width="3"/>
+              ${applied ? `
+                <!-- Brass stencil visibly seated -->
+                <rect x="218" y="122" width="524" height="296" rx="10" fill="rgba(184,132,53,0.42)" stroke="#ebd08f" stroke-width="5"/>
+                <g fill="#615e56" stroke="#ebd08f" stroke-width="3">
+                  <rect x="252" y="150" width="212" height="58" rx="8"/><rect x="496" y="150" width="212" height="58" rx="8"/>
+                  <rect x="252" y="230" width="212" height="58" rx="8"/><rect x="496" y="230" width="212" height="58" rx="8"/>
+                  <rect x="280" y="324" width="400" height="62" rx="8"/>
+                </g>
+                <g font-family="Georgia,serif" font-size="16" font-weight="700" fill="#fff4cf" text-anchor="middle">
+                  <text x="358" y="185">Skylight Numeral</text>
+                  <text x="602" y="185">Open Gold Marigolds</text>
+                  <text x="358" y="265">Mirrored Dial Hour</text>
+                  <text x="602" y="265">Mirrors Placed</text>
+                  <text x="480" y="361">Frost → Autumn → Summer → Spring</text>
+                </g>
+              ` : `
+                <g font-family="Georgia,serif" font-size="19" fill="#2c2924" text-anchor="middle">
+                  <text x="480" y="168">Beneath glass and oak the keeper walked slow,</text>
+                  <text x="480" y="206">Counting skylight numerals set high overhead,</text>
+                  <text x="480" y="244">Pausing by marigolds blooming in gold,</text>
+                  <text x="480" y="282">Setting the silent tower hour mirrored true,</text>
+                  <text x="480" y="320">And laying each mirror to brighten two stars.</text>
+                  <text x="480" y="368" font-style="italic">Turn the four seals backward—</text>
+                  <text x="480" y="398" font-style="italic">from frost back down to spring’s first bud.</text>
+                </g>
+              `}
+              <rect class="hit-area" x="166" y="70" width="628" height="400" rx="22"/>
+              <circle class="hotspot-pulse-ring" cx="480" cy="270" r="102"/>
+            </g>
+            <rect width="960" height="540" fill="url(#r5Vig)" pointer-events="none"/>
+          </svg>`;
+        },
+        hotspots: [
+          {
+            id: 'stone_plaque',
+            onClick: function (state, sel, api) {
+              if (sel === 'stencil_card') {
+                api.setFlag('r5_stencil_applied', true);
+                api.play('playPrismBeam');
+                api.addJournal({
+                  id: 'j5_stencil_revealed', roomId: 5, title: 'Brass Stencil Windows',
+                  text: 'Code apertures: <strong>(1) R1 Skylight numeral · (2) R2 Open gold marigolds · (3) R3 Mirrored dial hour · (4) R4 Mirrors placed</strong>. Seasons reversed: <strong>Frost → Autumn → Summer → Spring</strong>.'
+                });
+                api.setMessage('The Perforated Brass Stencil aligns over the stone, isolating the four exact code windows!', 'success');
+                return;
+              }
+              api.openInspect({
+                eyebrow: 'Gatehouse Inscription',
+                title: 'Carved Stone Plaque',
+                svg: fullPoemSvg(),
+                html: 'Seven lines of weathering verse are cut into the slate pier. Faint brass registration pins mark the four corners.',
+                overlay: {
+                  available: function (s) { return Boolean(api.hasItem('stencil_card') || s.flags.r5_stencil_applied); },
+                  label: 'Apply Perforated Brass Stencil',
+                  activeLabel: 'Lift Brass Stencil',
+                  svg: stencilOverlaySvg(),
+                  html: 'The brass stencil masks out every distractor word, leaving four bright apertures and the reverse-seasons order.',
+                  onApply: function (_s, a) {
+                    a.setFlag('r5_stencil_applied', true);
+                    a.addJournal({
+                      id: 'j5_stencil_revealed', roomId: 5, title: 'Brass Stencil Windows',
+                      text: 'Code apertures: <strong>(1) R1 Skylight numeral · (2) R2 Open gold marigolds · (3) R3 Mirrored dial hour · (4) R4 Mirrors placed</strong>. Seasons reversed: <strong>Frost → Autumn → Summer → Spring</strong>.'
+                    });
+                  }
+                }
+              });
+            }
+          }
+        ]
+      }
     },
 
-    hotspots: [
-      {
-        id: 'gate_plaque',
-        onClick: function (_state, _selected, api) {
-          api.setFlag('r5_plaque_read', true);
-          api.openInspect({
-            eyebrow: 'Room 5 · Final Gate Plaque',
-            title: 'The Three Final Seals',
-            badge: 'Finale',
-            html:
-              '<strong>I. The Crest:</strong> Seat the completed <strong>Conservatory Crest</strong> (Sun + Moon halves) in the center socket.<br><br>' +
-              '<strong>II. Reverse Seasons:</strong> Turn the four seasonal emblems from frost back to first bloom:<br>' +
-              '<strong>Winter → Autumn → Summer → Spring</strong>.<br><br>' +
-              '<strong>III. The 4-Digit Grand Code:</strong><br>' +
-              '• Digit 1 — <em>Room 1:</em> Brass Wren\'s chimes<br>' +
-              '• Digit 2 — <em>Room 2:</em> Golden marigolds on the shelf<br>' +
-              '• Digit 3 — <em>Room 3:</em> Hour on the Grandfather Regulator<br>' +
-              '• Digit 4 — <em>Room 4:</em> Brass mirrors aligned on the relay table',
-            journal: {
-              id: 'j5_plaque',
-              roomId: 5,
-              title: 'Final Gate Plaque',
-              badge: '3 Seals',
-              text:
-                '1) Place the Conservatory Crest. 2) Reverse seasons: <strong>Winter → Autumn → Summer → Spring</strong>. ' +
-                '3) Grand Code: <strong>[Wren chimes] · [Golden marigolds] · [Regulator hour] · [Mirrors aligned]</strong>.'
-            }
-          });
-        }
-      },
-      {
-        id: 'gate_crest_slot',
-        onClick: function (state, selected, api) {
-          if (state.flags.r5_crest_placed) {
-            api.play('playClick');
-            api.setMessage('The Conservatory Crest glows warmly inside the gate socket.', 'info');
-            return;
-          }
-          if (selected === 'full_crest') {
-            api.removeItem('full_crest');
-            api.setFlag('r5_crest_placed', true);
-            api.play('playGearTurn');
-            api.play('playUnlock');
-            const won = api.checkVictory();
-            if (!won) {
-              api.setMessage('The Conservatory Crest locks into the center medallion with a resonant chime!', 'success');
-            }
-            return;
-          }
-          if (selected === 'sun_half' || selected === 'moon_half') {
-            api.play('playError');
-            api.setMessage('One half alone won\'t stay in the socket. Combine the Sun and Moon Half-Crests in your satchel first!', 'info');
-            return;
-          }
-          api.play('playClick');
-          api.setMessage('A circular brass socket awaits the completed Sun-and-Moon Conservatory Crest.', 'info');
-        }
-      },
-      {
-        id: 'seasons_lock',
-        onClick: function (state, _selected, api) {
-          if (state.flags.r5_seasons_solved) {
-            api.play('playClick');
-            api.setMessage('The four seasonal emblems are already shining in reverse order!', 'info');
-            return;
-          }
-          api.openSymbolLock({
-            eyebrow: 'Room 5 · Gate Arch Seal',
-            title: 'Reverse Seasonal Order',
-            subtitle: 'Set the four emblems from frost back to first bloom: Winter → Autumn → Summer → Spring.',
-            slotsCount: 4,
-            symbols: ['leaf', 'sun', 'acorn', 'snowflake'],
-            solution: ['snowflake', 'acorn', 'sun', 'leaf'],
-            onSuccess: function () {
-              api.setFlag('r5_seasons_solved', true);
-              const won = api.checkVictory();
-              if (!won) {
-                api.setMessage('The seasonal arch chimes bright emerald! Only the remaining seals hold the gate.', 'success');
-              }
-            }
-          });
-        }
-      },
-      {
-        id: 'grand_code_lock',
-        onClick: function (state, _selected, api) {
-          if (state.flags.r5_code_solved) {
-            api.play('playClick');
-            api.setMessage('The 4-digit brass tumbler bolt is already released.', 'info');
-            return;
-          }
-          api.openDigitLock({
-            eyebrow: 'Room 5 · Brass Tumbler',
-            title: 'The 4-Digit Grand Code',
-            subtitle: '[Room 1: Wren chimes] · [Room 2: Golden marigolds] · [Room 3: Regulator hour] · [Room 4: Mirrors aligned]',
-            digitsCount: 4,
-            solution: '3574',
-            onSuccess: function () {
-              api.setFlag('r5_code_solved', true);
-              const won = api.checkVictory();
-              if (!won) {
-                api.setMessage('The heavy brass tumbler slides free! Complete the remaining seals to open the gate.', 'success');
-              }
-            }
-          });
-        }
-      },
-      {
-        id: 'garden_gate',
-        onClick: function (state, _selected, api) {
-          if (state.won) {
-            api.openVictoryModal();
-          }
-        }
-      }
-    ]
+    renderSvg: function (state) { return this.views[state.currentView] ? this.views[state.currentView].renderSvg(state) : this.views.main.renderSvg(state); }
   });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -3,12 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The Clockmaker's Conservatory — A cozy, family-friendly 5-room browser escape puzzle game with item combining, an automatic Clue Journal, and 3-tier contextual hints." />
+  <meta name="description" content="The Clockmaker's Conservatory — A cozy, multi-angle 5-room browser escape puzzle game with tactile contraptions, Clue Journal, and 3-tier hints." />
   <title>The Clockmaker's Conservatory — Escape Puzzle Game</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231f362b' stroke='%23d9a756' stroke-width='2'/%3E%3Cpath d='M16 8v8l5 3' fill='none' stroke='%23ebd08f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ebd08f'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Shared offline SVG filters usable by all room scenes -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="4" result="blur" />
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="glow-crystal" x="-45%" y="-45%" width="190%" height="190%">
+        <feGaussianBlur stdDeviation="5" result="blur" />
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="150%">
+        <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0d1410" flood-opacity="0.38" />
+      </filter>
+    </defs>
+  </svg>
+
   <div class="app-shell">
     <header class="hud-top" aria-label="Game controls">
       <div class="hud-title-group">
@@ -43,7 +60,7 @@
           <span>Hint</span>
         </button>
 
-        <button id="btn-hotspots" type="button" class="hud-btn" title="Highlight interactive objects (H)" aria-pressed="false" aria-label="Highlight hotspots">
+        <button id="btn-hotspots" type="button" class="hud-btn" title="Highlight interactive areas (H)" aria-pressed="false" aria-label="Highlight hotspots">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2.5 2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <span class="hide-xs">Show</span>
         </button>
@@ -59,14 +76,14 @@
       </nav>
     </header>
 
-    <section class="objective-strip" aria-live="polite">
-      <span class="objective-label">Objective</span>
-      <span id="objective-text" class="objective-text">Explore the Entry Vestibule and find a way to unlock the conservatory door.</span>
+    <section id="location-strip" class="objective-strip location-strip" aria-live="polite">
+      <div id="camera-breadcrumb" class="camera-breadcrumb"></div>
+      <span id="room-mood" class="room-mood">Quiet ticking behind sealed oak</span>
       <div class="room-progress" id="room-progress" aria-label="Rooms unlocked"></div>
     </section>
 
     <main class="stage-wrapper">
-      <div id="scene-stage" class="scene-stage" role="region" aria-label="Current room scene">
+      <div id="scene-stage" class="scene-stage" role="region" aria-label="Current room view">
         <div id="scene-canvas" class="scene-canvas"></div>
         <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
         <span class="stage-corner corner-tl" aria-hidden="true"></span>
@@ -74,17 +91,26 @@
         <span class="stage-corner corner-bl" aria-hidden="true"></span>
         <span class="stage-corner corner-br" aria-hidden="true"></span>
         <div id="hover-plaque" class="hover-plaque" aria-hidden="true"></div>
-        <button id="btn-prev-room" type="button" class="stage-nav-btn nav-prev" hidden aria-label="Previous room">
-          <span aria-hidden="true">‹</span> <span id="prev-room-label">Room 1</span>
+
+        <!-- Diegetic Multi-View Camera Chevrons -->
+        <button id="cam-up" type="button" class="cam-btn cam-up" hidden aria-label="Look up">
+          <span aria-hidden="true">▲</span> <span id="cam-up-label">Look Up</span>
         </button>
-        <button id="btn-next-room" type="button" class="stage-nav-btn nav-next" hidden aria-label="Next room">
-          <span id="next-room-label">Room 2</span> <span aria-hidden="true">›</span>
+        <button id="cam-down" type="button" class="cam-btn cam-down" hidden aria-label="Look down or step back">
+          <span id="cam-down-icon" aria-hidden="true">▼</span> <span id="cam-down-label">Look Down</span>
         </button>
+        <button id="cam-left" type="button" class="cam-btn cam-left" hidden aria-label="Turn left">
+          <span aria-hidden="true">‹</span> <span id="cam-left-label" class="cam-side-label"></span>
+        </button>
+        <button id="cam-right" type="button" class="cam-btn cam-right" hidden aria-label="Turn right">
+          <span id="cam-right-label" class="cam-side-label"></span> <span aria-hidden="true">›</span>
+        </button>
+
         <div id="room-transition-overlay" class="room-transition-overlay" aria-hidden="true"></div>
-        <div id="message-bar" class="message-bar" role="status" aria-live="polite">
-          <span id="message-text">Welcome to Grandfather Aurelian's conservatory. Click or tap objects in the room to investigate.</span>
-          <button id="message-dismiss" type="button" class="msg-dismiss" aria-label="Dismiss message">×</button>
-        </div>
+      </div>
+      <div id="message-bar" class="message-bar" role="status" aria-live="polite">
+        <span id="message-text">Quiet dust floats beneath a leaded skylight. Search every angle—up, down, and close.</span>
+        <button id="message-dismiss" type="button" class="msg-dismiss" aria-label="Dismiss message">×</button>
       </div>
     </main>
 

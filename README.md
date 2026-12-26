@@ -1,78 +1,59 @@
 # The Clockmaker's Conservatory
 
-A cozy, family-friendly (ages 13+) **5-room point-and-click escape puzzle game** built with crisp inline SVG scenes, Web Audio synthesized sound effects, item combination, an automatic **Clue Journal**, and a progressive **3-tier contextual hint system**.
+A cozy, family-friendly (ages 13+) **5-room multi-view escape puzzle game** built with crisp inline SVG scenes, Web Audio synthesized foley & ambient soundscapes, item flipping & combination, an automatic **Clue Journal**, and a progressive **3-tier contextual hint system**.
 
-No backend, no installs, no external assets or CDN dependencies — runs straight in any modern desktop or mobile browser.
+No backend, no installs, no external assets or CDN dependencies — runs 100% offline in any modern desktop or mobile browser.
 
 ---
 
-## Design Overview
+## What's New in v3 — Director's Cut
 
-**Theme:** *Grandfather Aurelian's Clockmaker's Conservatory* — a warm, sunlit world of brass gears, botanical shelves, musical tuning bells, mirror optics, and twilight garden gates.
+- **Multi-View Camera System (`▲ Look Up`, `▼ Look Down`, `‹/› Pan`, Close-Ups):** Explore ceilings, skylights, rafters, under-bench drawers, floor hatches, inlaid compasses, and zoomed-in contraptions inside the 16:9 stage using on-screen chevrons or **Arrow / WASD / Esc** keys.
+- **Zero Hand-Holding:** Removed the spoiler objective bar, item hint subtitles, wireframe hover boxes, and in-art text hints. Every deduction comes from genuine visual observation, audio pitch/resonance, and mechanical cause-and-effect.
+- **Tactile Contraptions Across All 5 Rooms:**
+  - **Live Candlelight Spotlight:** SVG `<mask>` beam inside Room 1's subfloor cavity.
+  - **Interactive Item Flipping & Overlays:** Flip the Matchbox in your satchel, toggle the **Ruby Glass Loupe** over red ink, and place the **Perforated Brass Stencil** over the carved gate poem.
+  - **Cistern Pipe Valves & Apothecary Beaker:** Reconnect rainwater pipes and precisely measure `2 Water · 1 Tonic · 1 Chalk`.
+  - **Enclosed Chime Housings & 5-Peg Gear Train:** Four identical oak boxes (audio + resonance bars, no size giveaway) and a tapered 3-gear escapement (`Large → Drive → Small`).
+  - **Dual-Beam Optical Splitter & Cobalt Filter:** Route split beams simultaneously through pillars — **Amber → Sun**, **Cobalt Blue → Moon** — with 4 moveable mirrors.
+  - **Pan-and-Focus Telescope & False-Bottom Chest:** Sharpen the brass eyepiece lens, cross-reference the dusted floor compass, and pull the hidden velvet silk tab.
 
-### Architecture (Modular SPA + Single-File Build)
-- `index.html` — Shared HUD, stage, inventory dock, and modal shell
-- `styles.css` — Responsive parchment-and-brass design system (desktop & mobile)
-- `js/audio.js` — Pure Web Audio API acoustic foley & per-room ambient soundscape engine (hall reverb, rain on glass, escapement tick-tock, match strike, water pour, parchment rustle, brass ratchets, cast-bronze bells)
-- `js/engine.js` — State engine, `localStorage` auto-save, item combining, 3-tier contextual hints, tactile FX ripples/sparkles, hover plaque, quick-nav room buttons, and 5 interactive puzzle widgets
-- `levels/level1.js` … `levels/level5.js` — One self-contained file per room (layered SVG artwork with ambient life, hotspots, items, recipes, journal notes, and hints)
-- `scripts/build-single.mjs` — Zero-dependency bundler producing a portable single-file HTML version (`dist/clockmakers-conservatory.html`)
-- `tests/verify-game.mjs` — Automated Node playthrough, ray-tracer, anti-softlock, persistence, and bundle check
+---
 
-### Atmosphere & Tactile Feel (v2)
-- **Visual Craft:** Per-room backdrop lighting moods, subtle paper-grain parchment panels, brass corner filigree, volumetric sunbeams with drifting dust motes/pollen, glass reflections & animated rain streaks, drifting clouds, swinging brass pendulum, compass-rose floor inlay, glowing lantern halos, twilight fireflies, and grounded contact shadows.
-- **Tactile Feedback:** Floating hotspot hover plaque, on-scene `‹ Room / Room ›` quick-nav edge pills, expanding click ripples & sparkle bursts, gentle error shakes, item pop-in animations, mobile haptics, and `prefers-reduced-motion` support.
-- **Acoustic Foley & Ambience:** Warm low-pass slapback reverb bus, crossfading per-room procedural soundscapes (hall tick-tock, rain patter + barrel drops, escapement clockwork, dome wind + crystal shimmer, twilight breeze), and bespoke interaction foley (paper rustle, match strike, water pour, gear ratchets, door creak, prism shimmer, muted wood knock on error, cast-bronze bells).
+## Architecture (Modular SPA + Single-File Build)
+- `index.html` — Shared HUD, 16:9 stage with diegetic camera chevrons, SVG filter defs, satchel dock, and modal shell
+- `styles.css` — Responsive parchment-and-brass design system with pan/zoom camera transitions
+- `js/audio.js` — Pure Web Audio API reverb bus, crossfading per-room procedural soundscapes, and acoustic foley (including camera pan, screw turn, shears snip, spring wind)
+- `js/engine.js` — v3 multi-view state engine (`clockmakers_conservatory_v3`), interactive widget suite, item flip/overlay viewer, 3-tier hints, and ray-tracer / gear validators
+- `levels/level1.js` … `levels/level5.js` — Self-contained room modules (26 camera views across 5 rooms)
+- `scripts/build-single.mjs` — Zero-dependency bundler producing `dist/clockmakers-conservatory.html`
+- `tests/verify-game.mjs` — Automated Node test covering all 26 views, anti-spoiler scans, validators, full playthrough, persistence, and bundle integrity
 
-### Puzzle Dependency Table
+### Puzzle Overview
 
-| Room | Title | Inputs / Clues | Core Logic | Reward / Unlock |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | **The Entry Vestibule** | Welcome Note (`Spring = Leaf`), Coat Rack, Lantern, Alcove, Birdcage | Light lantern with matches → illuminate dark alcove → wind mechanical wren (**3 chimes**) | Unlocks Room 2 + `j1_wren` (**3**) |
-| **2** | **The Potting Gallery** | Seed Chart (`Summer = Sun`, order Terracotta → Gold → Teal), Flower Shelves (`3 / 5 / 2`), Rain Barrel | Enter `352` on Herbarium Cabinet → combine `Watering Can` + `Golden Plant Tonic` → water Glassbud Vine | Unlocks Room 3 + `Small Brass Cog` + **5** marigolds |
-| **3** | **The Horology Workshop** | Blueprint (`Autumn = Acorn`), Pocket Watch (`1:45 + 5h 30m`), 4 Brass Bells | Strike bells smallest → largest (`II → IV → I → III`) → combine both cogs → install & set Regulator to **`7:15`** | Unlocks Room 4 + `Amber Prism` + hour **7** |
-| **4** | **The Glass Dome Observatory** | Star Chart (`Winter = Snowflake`), Sun Projector, Telescope (`Crescent → Leaf → Star`) | Place `Amber Prism` → align **4 brass mirrors** (`\ \ / \`) to hit Crystal; set chest dials → combine Sun & Moon halves | Unlocks Room 5 + `Conservatory Crest` + **4** mirrors |
-| **5** | **The Grand Garden Gate** | Final Gate Plaque + Clue Journal entries from Rooms 1–4 | Seat `Conservatory Crest` + Reverse Seasons (`Snowflake → Acorn → Sun → Leaf`) + Grand Code **`3574`** | Opens the gate & Victory Screen |
+| Room | Title | Views | Key Mechanics |
+| :--- | :--- | :--- | :--- |
+| **1** | **The Entry Vestibule** | 6 | Coat pocket, matchbox flip, skylight (`III` + **Leaf**), rug & 2-bolt hatch, live-lit cavity, 3-crank Brass Wren (`2-4-1-3`) |
+| **2** | **The Potting Gallery** | 7 | Glass roof (**Sun** + 2 bellflowers), under-bench drawer & chalk, ivy pruning, `352` cabinet, pipe valves, Ruby Loupe, beaker (`2-1-1`), Glassbud cog |
+| **3** | **The Horology Workshop** | 6 | Rafters (**Acorn**), 2-screw wainscot plate, enclosed oak chimes (`IV→III→II→I`), analog watch (`4:45`) & dust-cover mirror rule, 5-peg gear train, `7:15` Regulator |
+| **4** | **The Glass Dome Observatory** | 5 | Dome zenith (**Snowflake** + Cobalt Lens lanyard), dusted floor compass (`E→S→N`), focus telescope, false-bottom chest (`Leaf–Star–Crescent` + Brass Stencil), dual-beam splitter (**4 mirrors**) |
+| **5** | **The Grand Garden Gate** | 2 | Stone plaque + Brass Stencil overlay, reverse seasons (`Snowflake→Acorn→Sun→Leaf`), rotating Sun & Moon crest, vault code **`3574`** |
 
 ---
 
 ## How to Play
 
-1. **Explore:** Click or tap objects in each room to inspect clues, pick up tools, or open locks.
-2. **Use Items:** Tap an item in your **Satchel** to select it, then tap a scene object to use it.
-3. **Combine Items:** Tap one item in your **Satchel**, then tap a second item to combine them (in either order!).
-4. **Inspect Items:** Tap the small **`?`** corner button on any satchel item for a close-up description.
-5. **Backtrack & Review:**
-   - **Map (`M`):** Jump directly to any unlocked room at any time.
-   - **Journal (`J`):** Automatically logs every important clue, symbol, and number discovered.
-   - **Show (`H`):** Highlights all interactive objects in the room for accessibility.
-   - **Auto-Save:** Progress saves automatically to `localStorage` so you can close and resume anytime.
-
-### 3-Tier Contextual Hint System
-Click **Hint** whenever you feel stuck. The engine automatically finds your next unsolved step (even if it's in an earlier unlocked room) and reveals clues **one tier at a time**:
-1. **Tier 1 — Subtle Nudge:** Points toward the right area or object without spoiling the mechanic.
-2. **Tier 2 — Specific Clue:** Explains the pattern, order, or item pairing to look for.
-3. **Tier 3 — Step-by-Step Walkthrough:** Guides you through the solution clearly.
+1. **Move Your Camera:** Use the stage chevrons (`▲`, `▼`, `‹`, `›`) or **Arrow / WASD** keys to look at ceilings, floors, and side walls. Click objects to zoom into close-ups, and press **`↓ Step Back`** or **`Esc`** to pull back.
+2. **Use & Combine Items:** Tap a satchel item to hold it, then tap a scene object — or tap a second item to combine them (either order).
+3. **Inspect / Flip Items:** Tap the **`?`** button on a satchel item to examine it up close (some items can be flipped over!).
+4. **Shortcuts:** `M` Map · `J` Journal · `H` Show Hotspots · `Esc` Back / Close Modal.
+5. **3-Tier Contextual Hints:** Click **Hint** whenever stuck — clues reveal gradually (Nudge → Specific Clue → Walkthrough).
 
 ---
 
 ## Running Locally & Testing
 
-- **Play directly:** Open `index.html` in any browser (uses standard `<script>` tags, no server required).
-- **Single-file version:** Open `dist/clockmakers-conservatory.html` anywhere offline, or share it as a single file.
-- **Rebuild the single-file bundle:**
-  ```bash
-  node scripts/build-single.mjs
-  ```
-- **Run automated verification:**
-  ```bash
-  node tests/verify-game.mjs
-  ```
-- **Host on GitHub Pages:** In your GitHub repo go to **Settings → Pages**, choose **Deploy from a branch**, select `main` / `/ (root)`, and save.
-
----
-
-## Ideas for Easy Expansions
-- **Add Room 6 (The Rooftop Belfry):** Drop in `levels/level6.js`, add its `<script>` tag to `index.html`, and rebuild `dist/clockmakers-conservatory.html`.
-- **Bonus Collectible Stars:** Scatter 5 tiny golden star pins (one per room) for extra replayability.
-- **New Theme Packs:** Keep `js/engine.js` and `js/audio.js` unchanged and author a fresh set of `levels/*.js` for an *Abandoned Library*, *Rainy Train Station*, or *Alchemist's Apothecary*.
+- **Play online:** https://shazam3117.github.io/clockmakers-conservatory/
+- **Play directly:** Open `index.html` or the portable single-file bundle `dist/clockmakers-conservatory.html`.
+- **Rebuild bundle:** `node scripts/build-single.mjs`
+- **Verify:** `node tests/verify-game.mjs`

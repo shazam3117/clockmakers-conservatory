@@ -470,6 +470,30 @@
     });
   }
 
+  function playCameraMove() {
+    noiseBurst(0.14, 'bandpass', 580, 1150, 0.9, 0.14, 0, 0.12);
+    tone(190, 0.11, 'sine', 0.03, 0, 140, 0.12);
+  }
+
+  function playScrewTurn() {
+    noiseBurst(0.038, 'bandpass', 2600, 1600, 3.0, 0.18, 0, 0.15);
+    tone(720, 0.055, 'triangle', 0.06, 0, 520, 0.15);
+    noiseBurst(0.035, 'bandpass', 2900, 1800, 3.0, 0.16, 0.09, 0.15);
+    tone(790, 0.055, 'triangle', 0.055, 0.09, 590, 0.15);
+  }
+
+  function playSnip() {
+    noiseBurst(0.045, 'highpass', 3600, 2200, 1.4, 0.28, 0, 0.14);
+    tone(1480, 0.05, 'triangle', 0.07, 0, 620, 0.1);
+  }
+
+  function playSpringWind(step) {
+    const pitch = 360 + (step || 1) * 95;
+    noiseBurst(0.04, 'bandpass', 2100, 1400, 2.2, 0.18, 0, 0.15);
+    tone(pitch, 0.09, 'triangle', 0.085, 0, pitch * 1.18, 0.2);
+    tone(pitch * 2, 0.06, 'sine', 0.03, 0.02, undefined, 0.22);
+  }
+
   root.GameAudio = {
     unlock: unlock,
     setMuted: setMuted,
@@ -477,6 +501,10 @@
     setRoomAmbience: setRoomAmbience,
     playClick: playClick,
     playHover: playHover,
+    playCameraMove: playCameraMove,
+    playScrewTurn: playScrewTurn,
+    playSnip: playSnip,
+    playSpringWind: playSpringWind,
     playPaper: playPaper,
     playMatchStrike: playMatchStrike,
     playWaterPour: playWaterPour,
